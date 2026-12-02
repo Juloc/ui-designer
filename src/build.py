@@ -1,0 +1,20 @@
+# Builds site/index.html from the parts in src/: python3 -I src/build.py (run in the repository root)
+import json, re, glob, os
+S='src/'
+css=open(S+'base.css').read()+'\n'+open(S+'stage.css').read()
+css=re.sub(r'rgba\(76,50,170,([.\d]+)\)',r'oklch(from var(--shc) l c h / \1)',css).replace('rgba(var(--grgb),','oklch(from var(--shc) l c h / ')
+syms=open(S+'symbols.svg').read()
+syms=syms.replace('</svg>',''.join(re.findall(r'<symbol id="(?:check|warn|unplug|moon|globe)".*?</symbol>',open(S+'symbols-a.svg').read(),re.S))+'</svg>',1)
+k=open(S+'kit/icons.svg').read(); syms=syms.replace('</svg>',k[k.find('<symbol'):k.rfind('</svg>')]+'</svg>',1)
+ORDER=['anfragen','ki','julos','finance','todo','calendar','caddy','docker','pages']
+APPS={}
+for key in ORDER+sorted(os.path.basename(f)[:-5] for f in glob.glob(S+'apps/*.json')):
+    if key in APPS or not os.path.exists(S+'apps/%s.json'%key): continue
+    APPS[key]=json.load(open(S+'apps/%s.json'%key))
+html=open(S+'stage.html').read().replace('/*CSS*/',css).replace('<!--SYMS-->',syms).replace('/*APPS*/',json.dumps(APPS,ensure_ascii=False)).replace('`+"`"+`','')
+html=html.replace("const ELS=`"+"`;","")
+page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+html.split('\n',2)[0]+'</head><body>'+html+'</body></html>'
+os.makedirs('site',exist_ok=True); open('site/index.html','w').write(page)
+import shutil; shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True)
+for f in glob.glob(S+'img/*'): shutil.copy(f,'site/')
+print('site/index.html',len(page),list(APPS))
