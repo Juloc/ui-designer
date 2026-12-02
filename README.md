@@ -23,3 +23,4 @@ Then open `http://<your server>:8109`.
 ## More
 
 - [docs/HOW.md](docs/HOW.md): how an app's screens are added.
+- `scripts/deploy.sh <stack-repo>`: build and copy the site into a stack repository for a server.
