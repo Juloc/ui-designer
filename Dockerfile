@@ -4,6 +4,13 @@
 ARG APP_DIR=src/UiDesigner
 ARG BASE_DIR=base
 
+# The designer's pages (the stage, the kit, the live pages) are made from designer/src by build.py. Python lives in this stage only: the finished files
+# are copied into the build stage below and Python itself never reaches the image. (designer/site in the repository is not used here; .dockerignore leaves it out.)
+FROM python:3.15.2-alpine AS site
+WORKDIR /designer
+COPY designer/src src
+RUN python3 -I src/build.py
+
 # The SDK always runs on the platform of the builder, also when the image is built for arm64: the output is plain .NET.
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG APP_DIR
@@ -13,6 +20,8 @@ COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY ${BASE_DIR}/VERSION ${BASE_DIR}/VERSION
 COPY ${BASE_DIR}/src ${BASE_DIR}/src
 COPY ${APP_DIR} ${APP_DIR}
+# the designer's files: the csproj puts designer/site beside the app as stage/ (Pages/Stage/StageFiles.cs serves it behind the session)
+COPY --from=site /designer/site designer/site
 # The commit comes from the caller (CI); it only shows in "About". The version stands in Directory.Build.props.
 ARG COMMIT=
 RUN dotnet publish ${APP_DIR}/UiDesigner.csproj -c Release -o /app -p:SourceRevisionId=${COMMIT}

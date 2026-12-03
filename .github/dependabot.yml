@@ -1,6 +1,5 @@
-# New versions arrive as pull requests once a month (base rule OPS-07): one grouped pull request per kind
-# (packages, actions, images). The app holds the .NET LTS line of its base, so a new major version is never proposed (moving to
-# a new line comes with the base); patches and minor versions are.
+# New versions as one grouped pull request per kind, once a month (OPS-07). The app holds the base's .NET LTS line:
+# no major version of a package or an image is proposed; moving to a new line is the owner's decision.
 version: 2
 updates:
   - package-ecosystem: nuget
@@ -17,9 +16,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
     groups:
       actions:
         patterns: ["*"]
@@ -32,4 +28,16 @@ updates:
         update-types: ["version-update:semver-major"]
     groups:
       images:
+        patterns: ["*"]
+  # the production stack pins its database image to a minor version (deploy/stack/docker-compose.yml); the app's own image is raised by each release
+  - package-ecosystem: docker-compose
+    directory: /deploy/stack
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "ghcr.io/juloc/ui-designer"
+    groups:
+      compose:
         patterns: ["*"]
