@@ -98,7 +98,7 @@ img, svg { display: block; max-width: 100%; }
 .shell-head.scrolled .shell-title { display: block; }
 
 /* the head of a page, in the page: a big title, a second line, the main action at the right (the start page of an app) */
-.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: var(--s2) var(--s3) var(--s2); }
+.page-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin: var(--s2) 0; }     /* on the edge of the cards, as the reference's heading (round 3 of look-13: it stood 12 px inside) */
 .page-head-text { flex: 1 1 auto; min-width: 0; }
 .page-title { font: 400 var(--text-xl)/1.1 var(--font-head); letter-spacing: -0.035em; }
 .page-sub { margin-top: 1px; color: var(--text-2); font-size: var(--text-xs); line-height: 1.35; }
@@ -209,7 +209,6 @@ body:has(:is(textarea, [contenteditable]:not([contenteditable="false"]), input:n
   .page-back { display: block; }
   .shell-main { padding-inline: var(--s6); padding-top: var(--s5); padding-bottom: var(--s6); }
   body:has(.pill-act, .action-bar, .selection-bar) .shell-main { padding-bottom: calc(var(--s7) + 72px); }
-  .page-head { margin-inline: var(--s3); }
   /* the pill is only a frame: the places stand in the side list, the actions of the page float at the bottom as the bar of actions */
   .pill { display: contents; }
   .shell-tabs { display: none; }
@@ -695,15 +694,6 @@ body:has(.selection-bar) .action-bar, body:has(.selection-bar) .float-bar { disp
 .tabbar-item:hover, .capsule-item:hover { color: var(--text); background: none; }
 .tabbar-item[aria-current="page"], .tabbar-item[aria-selected="true"], .capsule-item[aria-current="page"] { background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
 .tabbar-item[aria-current="page"] { scroll-initial-target: nearest; }     /* a row of tabs that scrolls opens at the current one, with no script (as .tab) */
-/* a row that scrolls shows it: a soft shadow at the edge where more is hidden (scroll shadows, no script): the covers ride with the content, the shadows stand still, so a shadow shows only where the cover has moved away */
-.tabbar.swipe {
-  background:
-    linear-gradient(90deg, var(--seg-track) 30%, transparent) left center / 28px 100% no-repeat local,
-    linear-gradient(270deg, var(--seg-track) 30%, transparent) right center / 28px 100% no-repeat local,
-    linear-gradient(90deg, color-mix(in oklab, var(--text) 16%, transparent), transparent) left center / 12px 100% no-repeat scroll,
-    linear-gradient(270deg, color-mix(in oklab, var(--text) 16%, transparent), transparent) right center / 12px 100% no-repeat scroll,
-    var(--seg-track);
-}
 .tabbar-item:focus-visible, .capsule-item:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
 .tabbar-count { min-width: 20px; padding: 2px 6px; border-radius: 8px; background: color-mix(in oklab, currentColor 12%, transparent); font-size: 11px; text-align: center; }
 .tabbar.s .tabbar-item { min-height: 30px; padding: 0 var(--s3); font-size: 12px; }
@@ -2292,7 +2282,6 @@ body:has(.sheet.as-page) .shell-main { padding-bottom: var(--s6); }
  * Nothing has a border or a divider: a soft shadow does the work. Only single elements move (a button lifts, a switch knob springs), never a whole card; prefers-reduced-motion stops all of it.
  * ===================================================================== */
 :root { --tile: color-mix(in oklab, var(--accent-ink) 12%, var(--surface)); --tile-danger: color-mix(in oklab, var(--danger) 13%, var(--surface)); }
-@keyframes sheen { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
 @keyframes breathe { 50% { opacity: 0.3; transform: scale(0.7); } }
 @keyframes swpop { 40% { transform: scale(1.06); } }
 @keyframes numin { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -2317,7 +2306,7 @@ body { line-height: 1.45; }
 a.tile:hover, button.tile:hover { border: 0; box-shadow: var(--shadow-float); }
 .tile:focus-visible { outline: none; box-shadow: var(--ring); }
 
-/* ---- buttons: a surface on a soft shadow (.btn), the main one the colour itself in a calm gradient with a slow sheen (.go), a dangerous one a soft red surface with red text (.dgo); a light lift, a soft press ---- */
+/* ---- buttons: a surface on a soft shadow (.btn), the main one the colour itself in a calm gradient with no sheen (.go, decision 359), a dangerous one a soft red surface with red text (.dgo); a light lift, a soft press ---- */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0; height: 52px; min-height: 0; min-width: 52px; padding: 0 16px; border: 0; border-radius: 26px;
   background: var(--surface); color: var(--text); font: inherit; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; user-select: none; cursor: pointer;
@@ -2335,7 +2324,6 @@ a.tile:hover, button.tile:hover { border: 0; box-shadow: var(--shadow-float); }
 .btn.dgo { background: color-mix(in oklab, var(--danger) 13%, var(--surface)); color: var(--danger); box-shadow: 0 1px 2px oklch(0.6 0.2 27 / 0.1), 0 10px 22px -14px var(--danger-glow); }
 .btn.dgo:hover { background: color-mix(in oklab, var(--danger) 18%, var(--surface)); box-shadow: 0 1px 2px oklch(0.6 0.2 27 / 0.1), 0 10px 22px -14px var(--danger-glow); }
 .btn.dgo:active { box-shadow: 0 1px 2px oklch(0.6 0.2 27 / 0.1), 0 10px 22px -14px var(--danger-glow); }
-.btn.go:not(.sm)::after, .btn.dgo:not(.sm)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: sheen 3.6s var(--ease) 1.2s infinite; pointer-events: none; }
 .btn.ghost { background: transparent; box-shadow: none; color: var(--accent-ink); }
 .btn.ghost:hover { background: var(--accent-soft); box-shadow: none; transform: none; }
 .btn.ghost.dgo { background: color-mix(in oklab, var(--danger) 13%, var(--surface)); color: var(--danger); box-shadow: none; }
@@ -2429,6 +2417,8 @@ a.row:focus-visible, button.row:focus-visible, .row.link:focus-visible { outline
 .delrow .dot { color: var(--danger); background: color-mix(in oklab, var(--danger) 13%, var(--surface)); }
 .delrow .g { display: flex; flex-direction: column; }
 .delrow .rn { color: var(--danger); }
+.row > .chev { flex: none; width: 16px; height: 16px; color: var(--text-3); transition: transform 0.3s var(--spring); }
+a.row:hover > .chev { transform: translateX(3px); }
 .delrow .chev { flex: none; width: 16px; height: 16px; color: var(--text-3); transition: transform 0.3s var(--spring); }
 .delrow:hover .chev { transform: translateX(3px); }
 
@@ -2507,7 +2497,7 @@ a.row:focus-visible, button.row:focus-visible, .row.link:focus-visible { outline
 .bt { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 4px; color: var(--text-2); font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .bt span { color: var(--text-3); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
 .kv { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: baseline; padding: 9px 0; border-radius: 12px; transition: transform 0.3s var(--spring); }
-.kv .k { color: var(--text-2); font-size: 13px; }
+.kv .k { color: var(--text-2); font-size: 13px; white-space: nowrap; }     /* a long value must not crush the name into one letter per line (a token name on a phone) */
 .kv .v { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
 .quiet { display: flex; align-items: center; gap: 6px; margin: 8px 2px 0; color: var(--text-3); font-size: 12px; }
 .quiet .icon { width: 16px; height: 16px; }
@@ -2532,7 +2522,7 @@ a.row:focus-visible, button.row:focus-visible, .row.link:focus-visible { outline
 .s4 { --c: var(--cat-5); }
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 130px; padding: 8px 2px 0; }
 .bars > div { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; min-width: 0; }
-.bars i { display: block; width: 100%; height: 40%; border-radius: 10px; background: var(--accent-soft); animation: barup 0.9s var(--spring) backwards; transition: background 0.3s; }
+.bars i { display: block; width: 100%; height: 40%; border-radius: 10px; background: color-mix(in oklab, var(--accent) 28%, var(--surface)); animation: barup 0.9s var(--spring) backwards; transition: background 0.3s; }
 .bars .now i { background: var(--accent); box-shadow: 0 8px 18px -10px oklch(from var(--shc) l c h / 0.6); }
 .bars span { color: var(--text-2); font-size: 11px; }
 .bars i.h-10 { height: 10%; } .bars i.h-20 { height: 20%; } .bars i.h-30 { height: 30%; } .bars i.h-40 { height: 40%; } .bars i.h-50 { height: 50%; }
@@ -2703,12 +2693,12 @@ a.row.danger:hover, button.row.danger:hover { background: color-mix(in oklab, va
 
 /* ---- dark, as the reference redoes it: a plain button is a faint white surface on a black shadow, a card is solid (no blur), the field is a faint white, the pill a deep tone of the colour, a tag a little richer ---- */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-scheme="light"]) .btn:not(.go):not(.dgo):not(.ghost):not(.sm):not(.step > .btn) { background: oklch(1 0 0 / 0.06); box-shadow: 0 10px 24px -14px oklch(0 0 0 / 0.8); }
+  :root:not([data-scheme="light"]) .btn:not(.go):not(.dgo):not(.ghost):not(.sm):not(.step > .btn) { background: oklch(1 0 0 / 0.06); box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
   :root:not([data-scheme="light"]) :is(.card, .delrow, .resbox, .block, .side) { backdrop-filter: none; -webkit-backdrop-filter: none; }
   :root:not([data-scheme="light"]) .pill { background: oklch(from var(--accent-base) 0.25 min(c, 0.075) h); }
   :root:not([data-scheme="light"]) .badge { filter: saturate(1.1) brightness(1.08); }
 }
-:root[data-scheme="dark"] .btn:not(.go):not(.dgo):not(.ghost):not(.sm):not(.step > .btn) { background: oklch(1 0 0 / 0.06); box-shadow: 0 10px 24px -14px oklch(0 0 0 / 0.8); }
+:root[data-scheme="dark"] .btn:not(.go):not(.dgo):not(.ghost):not(.sm):not(.step > .btn) { background: oklch(1 0 0 / 0.06); box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
 :root[data-scheme="dark"] :is(.card, .delrow, .resbox, .block, .side) { backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root[data-scheme="dark"] .pill { background: oklch(from var(--accent-base) 0.25 min(c, 0.075) h); }
 :root[data-scheme="dark"] .badge { filter: saturate(1.1) brightness(1.08); }
@@ -2804,3 +2794,201 @@ html body .pillbox > nav.pill { display: flex !important; }
 .side > a.on { background: var(--accent-soft); color: var(--accent-ink); }
 .side > a.on:hover { color: var(--accent-ink); }
 .side > a.foot { margin-top: auto; }
+
+/* ---- dark (decision 357): the dangerous button is calm red glass, the danger colour at 14 % behind danger text, with the button's own shadow in that colour ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) .btn.dgo:not(.ghost), :root:not([data-scheme="light"]) .btn.dgo:not(.ghost):hover, :root:not([data-scheme="light"]) .btn.dgo:not(.ghost):active { background: oklch(from var(--danger) l c h / 0.14); color: var(--danger); box-shadow: 0 1px 2px oklch(0 0 0 / 0.25); }
+}
+:root[data-scheme="dark"] .btn.dgo:not(.ghost), :root[data-scheme="dark"] .btn.dgo:not(.ghost):hover, :root[data-scheme="dark"] .btn.dgo:not(.ghost):active { background: oklch(from var(--danger) l c h / 0.14); color: var(--danger); box-shadow: 0 1px 2px oklch(0 0 0 / 0.25); }
+
+/* ---- look-13, round 3 (the paddings, measured against "Reference parts"): a list of rows stands in a card with the card's own inner padding (a row reaches 10 px past its content, so a card with none cut the tiles and the tags at its edge); a second line wraps on a phone; a tab bar is as wide as its tabs on a wide screen; a sheet has one inset (blocks 22 px, text 24 px, as the reference's approval sheet) and two equal buttons ---- */
+.card.flush:has(> .list) { padding: 8px 18px 10px; overflow: visible; }
+.card.flush:has(> .list) > .card-head { padding: 0; }
+.row .rm { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+.row > .g { min-width: 0; }
+@media (min-width: 600px) { .tabbar, .capsule { align-self: flex-start; width: auto; min-width: 360px; } }
+.sheet.as-page.size-s { border-top: 0; }
+.sheet-body .stack { gap: 16px; }
+.sheet-body .stack > .say { margin: 0 2px; }
+.sheet-body p.muted { margin: 0 2px; font-size: 14px; line-height: 1.45; }
+.sheet-body .field > label, .sheet-body .field-label { margin-inline: 2px; }
+.field > .mini { align-self: stretch; }
+.sheet-foot .btn.ghost:not(.dgo):not(.icon-only) { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px oklch(from var(--shc) l c h / 0.08), 0 8px 22px -14px oklch(from var(--shc) l c h / 0.45); }
+.sheet-foot .btn.ghost:not(.dgo):not(.icon-only):hover { background: var(--surface); transform: translateY(-1px); box-shadow: 0 2px 4px oklch(from var(--shc) l c h / 0.08), 0 14px 28px -14px oklch(from var(--shc) l c h / 0.5); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) .sheet-foot .btn.ghost:not(.dgo):not(.icon-only), :root:not([data-scheme="light"]) .sheet-foot .btn.ghost:not(.dgo):not(.icon-only):hover { background: oklch(1 0 0 / 0.06); box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+}
+:root[data-scheme="dark"] .sheet-foot .btn.ghost:not(.dgo):not(.icon-only), :root[data-scheme="dark"] .sheet-foot .btn.ghost:not(.dgo):not(.icon-only):hover { background: oklch(1 0 0 / 0.06); box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+@media (prefers-color-scheme: dark) { :root:not([data-scheme="light"]) .sheet.as-page .sheet-foot { background: var(--lifted); } }     /* the foot is the sheet's own colour in dark (it was the page's, a darker band) */
+:root[data-scheme="dark"] .sheet.as-page .sheet-foot { background: var(--lifted); }
+.table.rich .t-acts .btn.sm:is(.tick, .done) { margin: 0; }     /* a ticked row stood 4 px wider than an open one: its button carried a 2 px margin of its own */
+.sheet-body > .block + p { margin: 16px 2px 0; }     /* the sentence under the values of a question (confirm dialogs) */
+
+/* ---- dark, the black whisper (decision 361): every shadow is black at a low alpha, the card keeps a trace of the accent (--sh in tokens.css); light is untouched ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) .chip:not([aria-pressed="true"]):not(.on):not(.add) { box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+  :root:not([data-scheme="light"]) .step > .btn.btn, :root:not([data-scheme="light"]) .step > .btn.btn:hover { box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+  :root:not([data-scheme="light"]) .mini .thumb, :root:not([data-scheme="light"]) .capsule-item[aria-current="page"], :root:not([data-scheme="light"]) .tabbar-item[aria-current="page"], :root:not([data-scheme="light"]) .tabbar-item[aria-selected="true"] { box-shadow: 0 4px 12px -8px oklch(0 0 0 / 0.22); }
+  :root:not([data-scheme="light"]) .btn.go, :root:not([data-scheme="light"]) .btn.go:hover, :root:not([data-scheme="light"]) .btn.go:active, :root:not([data-scheme="light"]) .btn-split > .split-more, :root:not([data-scheme="light"]) .pill .tab[aria-current="page"], :root:not([data-scheme="light"]) .pill > a.on { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22), 0 10px 22px -16px oklch(0 0 0 / 0.20); }
+  :root:not([data-scheme="light"]) .btn.go:focus-visible { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22), 0 10px 22px -16px oklch(0 0 0 / 0.20), 0 0 0 4px var(--accent-soft); }
+  :root:not([data-scheme="light"]) .pill { box-shadow: 0 14px 32px -20px oklch(0 0 0 / 0.30); }
+  :root:not([data-scheme="light"]) .switch input:checked + .sw, :root:not([data-scheme="light"]) .switch[aria-checked="true"] > .sw, :root:not([data-scheme="light"]) button.sw[aria-checked="true"] { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), 0 4px 12px -8px oklch(0 0 0 / 0.20); }
+  :root:not([data-scheme="light"]) .sheet, :root:not([data-scheme="light"]) .sheet.as-page, :root:not([data-scheme="light"]) .phone div.sheet { box-shadow: 0 -16px 50px -30px oklch(0 0 0 / 0.25); }
+  @media (min-width: 600px) { :root:not([data-scheme="light"]) :is(.sheet, .sheet.as-page) { box-shadow: 0 24px 70px -34px oklch(0 0 0 / 0.25); } }
+}
+:root[data-scheme="dark"] .chip:not([aria-pressed="true"]):not(.on):not(.add) { box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+:root[data-scheme="dark"] .step > .btn.btn, :root[data-scheme="dark"] .step > .btn.btn:hover { box-shadow: 0 8px 20px -16px oklch(0 0 0 / 0.22); }
+:root[data-scheme="dark"] .mini .thumb, :root[data-scheme="dark"] .capsule-item[aria-current="page"], :root[data-scheme="dark"] .tabbar-item[aria-current="page"], :root[data-scheme="dark"] .tabbar-item[aria-selected="true"] { box-shadow: 0 4px 12px -8px oklch(0 0 0 / 0.22); }
+:root[data-scheme="dark"] .btn.go, :root[data-scheme="dark"] .btn.go:hover, :root[data-scheme="dark"] .btn.go:active, :root[data-scheme="dark"] .btn-split > .split-more, :root[data-scheme="dark"] .pill .tab[aria-current="page"], :root[data-scheme="dark"] .pill > a.on { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22), 0 10px 22px -16px oklch(0 0 0 / 0.20); }
+:root[data-scheme="dark"] .btn.go:focus-visible { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22), 0 10px 22px -16px oklch(0 0 0 / 0.20), 0 0 0 4px var(--accent-soft); }
+:root[data-scheme="dark"] .pill { box-shadow: 0 14px 32px -20px oklch(0 0 0 / 0.30); }
+:root[data-scheme="dark"] .switch input:checked + .sw, :root[data-scheme="dark"] .switch[aria-checked="true"] > .sw, :root[data-scheme="dark"] button.sw[aria-checked="true"] { box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), 0 4px 12px -8px oklch(0 0 0 / 0.20); }
+:root[data-scheme="dark"] .sheet, :root[data-scheme="dark"] .sheet.as-page, :root[data-scheme="dark"] .phone div.sheet { box-shadow: 0 -16px 50px -30px oklch(0 0 0 / 0.25); }
+@media (min-width: 600px) { :root[data-scheme="dark"] :is(.sheet, .sheet.as-page) { box-shadow: 0 24px 70px -34px oklch(0 0 0 / 0.25); } }
+
+/* ---- kit parts 1 (1.4, CODE-07: the parts apps wrote themselves): the head of a page of one thing, the pair of fields, the mark on a meter, the eye of a password, the chip of a state, the late text, the tint dot, the weekday chips, the breadcrumb. Soft surfaces, no lines, tags at the right ---- */
+.title-row, .big-head { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+.title-row > .g, .big-head > .g { flex: 1 1 0; min-width: 0; }
+.title-row > .badge, .big-head > .badge { flex: none; margin-left: auto; }
+.big-head { gap: 16px; }
+.dot.big:not(.nav-badge) { width: 56px; height: 56px; border-radius: 18px; }
+.dot.big:not(.nav-badge) .icon { width: 26px; height: 26px; }
+.big-head .page-title { font-size: var(--text-xl); }
+.back-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 0 0 -6px; padding: 0 10px 0 4px; border-radius: 22px; color: var(--text-2); font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.25s, color 0.25s; }
+.back-link .icon { width: 18px; height: 18px; }
+.back-link:hover { background: var(--accent-soft); color: var(--text); }
+.back-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1.5px var(--accent-ink); }
+.fld-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fld-pair > * { min-width: 0; }
+.meter > i.mark { margin-left: -1px; }
+.pw { position: relative; }
+.pw > .input { padding-inline-end: 48px; }
+.pw-eye { position: absolute; inset-block: 0; inset-inline-end: 2px; display: none; place-items: center; width: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--text-2); cursor: pointer; }
+.pw[data-live] > .pw-eye { display: grid; }
+.pw-eye:hover { color: var(--text); }
+.pw-eye:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.pw-eye .pw-off, .pw-eye[aria-pressed="true"] .pw-on { display: none; }
+.pw-eye[aria-pressed="true"] .pw-off { display: block; }
+.schip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px 0 10px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.schip .icon { width: 14px; height: 14px; stroke-width: 2.2; }
+.schip > i { flex: none; width: 12px; height: 12px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.schip.ok { background: var(--ok-soft); color: var(--ok); }
+.schip.fail { background: var(--danger-tint); color: var(--danger); }
+@media (prefers-reduced-motion: reduce) { .schip > i { animation: none; } }
+.badge.countdown .icon { width: 13px; height: 13px; }
+.late-text { color: var(--danger); font-weight: 600; }
+.tint-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--cat, var(--text-3)); vertical-align: middle; }
+.wdays { flex-wrap: nowrap; gap: 6px; }
+.wdays .chip { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0; }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.crumbs li + li::before { content: "\203A"; margin: 0 8px; color: var(--text-3); }
+.crumbs a { color: var(--text-2); text-decoration: none; }
+.crumbs a:hover { color: var(--text); }
+.crumbs [aria-current="page"] { color: var(--text); font-weight: 600; }
+.meter-m-0 { left: 0%; }
+.meter-m-1 { left: 1%; }
+.meter-m-2 { left: 2%; }
+.meter-m-3 { left: 3%; }
+.meter-m-4 { left: 4%; }
+.meter-m-5 { left: 5%; }
+.meter-m-6 { left: 6%; }
+.meter-m-7 { left: 7%; }
+.meter-m-8 { left: 8%; }
+.meter-m-9 { left: 9%; }
+.meter-m-10 { left: 10%; }
+.meter-m-11 { left: 11%; }
+.meter-m-12 { left: 12%; }
+.meter-m-13 { left: 13%; }
+.meter-m-14 { left: 14%; }
+.meter-m-15 { left: 15%; }
+.meter-m-16 { left: 16%; }
+.meter-m-17 { left: 17%; }
+.meter-m-18 { left: 18%; }
+.meter-m-19 { left: 19%; }
+.meter-m-20 { left: 20%; }
+.meter-m-21 { left: 21%; }
+.meter-m-22 { left: 22%; }
+.meter-m-23 { left: 23%; }
+.meter-m-24 { left: 24%; }
+.meter-m-25 { left: 25%; }
+.meter-m-26 { left: 26%; }
+.meter-m-27 { left: 27%; }
+.meter-m-28 { left: 28%; }
+.meter-m-29 { left: 29%; }
+.meter-m-30 { left: 30%; }
+.meter-m-31 { left: 31%; }
+.meter-m-32 { left: 32%; }
+.meter-m-33 { left: 33%; }
+.meter-m-34 { left: 34%; }
+.meter-m-35 { left: 35%; }
+.meter-m-36 { left: 36%; }
+.meter-m-37 { left: 37%; }
+.meter-m-38 { left: 38%; }
+.meter-m-39 { left: 39%; }
+.meter-m-40 { left: 40%; }
+.meter-m-41 { left: 41%; }
+.meter-m-42 { left: 42%; }
+.meter-m-43 { left: 43%; }
+.meter-m-44 { left: 44%; }
+.meter-m-45 { left: 45%; }
+.meter-m-46 { left: 46%; }
+.meter-m-47 { left: 47%; }
+.meter-m-48 { left: 48%; }
+.meter-m-49 { left: 49%; }
+.meter-m-50 { left: 50%; }
+.meter-m-51 { left: 51%; }
+.meter-m-52 { left: 52%; }
+.meter-m-53 { left: 53%; }
+.meter-m-54 { left: 54%; }
+.meter-m-55 { left: 55%; }
+.meter-m-56 { left: 56%; }
+.meter-m-57 { left: 57%; }
+.meter-m-58 { left: 58%; }
+.meter-m-59 { left: 59%; }
+.meter-m-60 { left: 60%; }
+.meter-m-61 { left: 61%; }
+.meter-m-62 { left: 62%; }
+.meter-m-63 { left: 63%; }
+.meter-m-64 { left: 64%; }
+.meter-m-65 { left: 65%; }
+.meter-m-66 { left: 66%; }
+.meter-m-67 { left: 67%; }
+.meter-m-68 { left: 68%; }
+.meter-m-69 { left: 69%; }
+.meter-m-70 { left: 70%; }
+.meter-m-71 { left: 71%; }
+.meter-m-72 { left: 72%; }
+.meter-m-73 { left: 73%; }
+.meter-m-74 { left: 74%; }
+.meter-m-75 { left: 75%; }
+.meter-m-76 { left: 76%; }
+.meter-m-77 { left: 77%; }
+.meter-m-78 { left: 78%; }
+.meter-m-79 { left: 79%; }
+.meter-m-80 { left: 80%; }
+.meter-m-81 { left: 81%; }
+.meter-m-82 { left: 82%; }
+.meter-m-83 { left: 83%; }
+.meter-m-84 { left: 84%; }
+.meter-m-85 { left: 85%; }
+.meter-m-86 { left: 86%; }
+.meter-m-87 { left: 87%; }
+.meter-m-88 { left: 88%; }
+.meter-m-89 { left: 89%; }
+.meter-m-90 { left: 90%; }
+.meter-m-91 { left: 91%; }
+.meter-m-92 { left: 92%; }
+.meter-m-93 { left: 93%; }
+.meter-m-94 { left: 94%; }
+.meter-m-95 { left: 95%; }
+.meter-m-96 { left: 96%; }
+.meter-m-97 { left: 97%; }
+.meter-m-98 { left: 98%; }
+.meter-m-99 { left: 99%; }
+.meter-m-100 { left: 100%; }
+.title-row .page-title, .big-head .page-title { font-size: 26px; line-height: 1.15; }
+.row.wrap:has(> .schip) { flex-wrap: nowrap; }
+.row.wrap:has(> .schip) > .g { flex: 1 1 0; min-width: 0; }
+.row > .schip { flex: none; margin-left: auto; }
+.card.hero2 > .meter-row { margin-top: 16px; }
+.resbox + .resbox { margin-top: 12px; }
