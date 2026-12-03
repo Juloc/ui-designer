@@ -1108,15 +1108,11 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .rng::-moz-range-thumb{background:radial-gradient(circle at 50% 46%,oklch(.95 .003 0) 0 3px,oklch(.975 0 0) 4.5px,#fff 6.5px);box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28)}
 .rng:focus-visible::-webkit-slider-thumb,.rng:active::-webkit-slider-thumb{box-shadow:inset 0 1px 1px oklch(1 0 0),0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)!important}
 .rng:focus-visible::-moz-range-thumb,.rng:active::-moz-range-thumb{box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)}
-/* dark (owner 2026-12-03): every shadow carries the colour, like 0 1px 20px 3px of the accent at 30 %; the passkey button is a calm red glass, not a muddy block */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 1px 20px 3px oklch(from var(--accent) l c h / .22)}}
-:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 1px 20px 3px oklch(from var(--accent) l c h / .22)}
-:root[data-theme="dark"] .btn,:root[data-theme="dark"] .card,:root[data-theme="dark"] .hero2,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .dlg,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .chip{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .22)!important}
-:root[data-theme="dark"] .btn.go{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .4)!important}
-:root[data-theme="dark"] .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 20px 3px oklch(from var(--warn) l c h / .28)!important}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .hero2,:root:not([data-theme="light"]) .sheet,:root:not([data-theme="light"]) .dlg,:root:not([data-theme="light"]) .pill,:root:not([data-theme="light"]) .chip{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .22)!important}
-  :root:not([data-theme="light"]) .btn.go{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .4)!important}
-  :root:not([data-theme="light"]) .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 20px 3px oklch(from var(--warn) l c h / .28)!important}}
+/* dark (owner 2026-12-03): the shadows keep this style's own layered values, only their colour is the accent instead of black; the passkey button is calm red glass */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(from var(--accent) calc(l * .55) c h / .55),0 10px 34px -18px oklch(from var(--accent) l c h / .32)}}
+:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(from var(--accent) calc(l * .55) c h / .55),0 10px 34px -18px oklch(from var(--accent) l c h / .32)}
+:root[data-theme="dark"] .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}}
 </style>
 <svg width="0" height="0" style="position:absolute">
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
