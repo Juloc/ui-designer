@@ -7,146 +7,92 @@
  "pages": [
   {
    "name": "Start",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/start-phone-375.jpg",
-    "phoneDark": "real/finance/start-phone-dark-375.jpg",
-    "wide": "real/finance/start-wide-1440.jpg",
-    "wideDark": "real/finance/start-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/start.html"
   },
   {
    "name": "Konten",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/konten-phone-375.jpg",
-    "phoneDark": "real/finance/konten-phone-dark-375.jpg",
-    "wide": "real/finance/konten-wide-1440.jpg",
-    "wideDark": "real/finance/konten-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/konten.html"
   },
   {
    "name": "Buchungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/buchungen-phone-375.jpg",
-    "phoneDark": "real/finance/buchungen-phone-dark-375.jpg",
-    "wide": "real/finance/buchungen-wide-1440.jpg",
-    "wideDark": "real/finance/buchungen-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/buchungen.html"
   },
   {
    "name": "Verträge",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/vertraege-phone-375.jpg",
-    "phoneDark": "real/finance/vertraege-phone-dark-375.jpg",
-    "wide": "real/finance/vertraege-wide-1440.jpg",
-    "wideDark": "real/finance/vertraege-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/vertraege.html"
   },
   {
    "name": "Budgets",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/budgets-phone-375.jpg",
-    "phoneDark": "real/finance/budgets-phone-dark-375.jpg",
-    "wide": "real/finance/budgets-wide-1440.jpg",
-    "wideDark": "real/finance/budgets-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/budgets.html"
   },
   {
    "name": "Prognose",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/prognose-phone-375.jpg",
-    "phoneDark": "real/finance/prognose-phone-dark-375.jpg",
-    "wide": "real/finance/prognose-wide-1440.jpg",
-    "wideDark": "real/finance/prognose-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/prognose.html"
   },
   {
    "name": "Vermögen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/vermoegen-phone-375.jpg",
-    "phoneDark": "real/finance/vermoegen-phone-dark-375.jpg",
-    "wide": "real/finance/vermoegen-wide-1440.jpg",
-    "wideDark": "real/finance/vermoegen-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/vermoegen.html"
   },
   {
    "name": "Auswertung",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/analyse-phone-375.jpg",
-    "phoneDark": "real/finance/analyse-phone-dark-375.jpg",
-    "wide": "real/finance/analyse-wide-1440.jpg",
-    "wideDark": "real/finance/analyse-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/analyse.html"
   },
   {
    "name": "Einstellungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/einstellungen-phone-375.jpg",
-    "phoneDark": "real/finance/einstellungen-phone-dark-375.jpg",
-    "wide": "real/finance/einstellungen-wide-1440.jpg",
-    "wideDark": "real/finance/einstellungen-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/einstellungen.html"
   },
   {
    "name": "Kategorien",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/kategorien-phone-375.jpg",
-    "phoneDark": "real/finance/kategorien-phone-dark-375.jpg",
-    "wide": "real/finance/kategorien-wide-1440.jpg",
-    "wideDark": "real/finance/kategorien-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/kategorien.html"
   },
   {
    "name": "Import aus Datei",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/finance/import-phone-375.jpg",
-    "phoneDark": "real/finance/import-phone-dark-375.jpg",
-    "wide": "real/finance/import-wide-1440.jpg",
-    "wideDark": "real/finance/import-wide-dark-1440.jpg"
-   }
+   "src": "live/finance/import.html"
   }
- ]
+ ],
+ "accent": "light-dark(oklch(0.2 0 0), oklch(0.97 0 0))"
 }
