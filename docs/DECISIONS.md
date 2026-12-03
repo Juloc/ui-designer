@@ -1,0 +1,9 @@
+# Decisions
+
+One small decision is one sentence with its reason.
+
+- **2026-12-03: the designer is an app of the base like the others, not a static nginx site.** The owner decided it: one sign-in, one way to deploy and update, one place for the rules of the family, and the designs are no longer open to anyone who finds the address.
+- **The stage's files stay as they are, in `designer/`.** The stage, the kit and the live pages are made at build time by `designer/src/build.py` and served as files behind the session; they are not rewritten as C# pages, because the owner approved the stage as it is. They live outside `src/` because the file rules of the base (`scripts/check-app.sh`) read every `.html` and `.js` under `src/` as a page of the app, and the stage is not one.
+- **The designer's files carry their own content policy (an exception to SEC-02), for the files of `designer/` only.** The stage is one page with its script and styles written into it, and it shows the live pages in frames of its own origin with direct access to their documents; the base's policy (no inline script or style, no framing) would stop it. `Pages/Stage/StageFiles.cs` answers those files with `'unsafe-inline'` for script and style, frames of this origin only and no form target; every page of the base keeps the strict policy (`StageTests` holds both). The files are made at build time from the designer's own sources, never from what a person or a server sends.
+- **`designer/site/` stays in the repository** so that `dotnet build` and the tests need no Python. CI makes it again from `designer/src/` and fails when it differs; the image always makes it fresh in its own build stage (Python is in that stage only).
+- **Two roles: `admin` and `member`.** `member` may see the stage (`stage.read`), nothing else; the designer keeps no data, so it has no tables, no services and no tools (`Data/` and `Service/` hold only a `.gitkeep`, the folders the file rules ask for).

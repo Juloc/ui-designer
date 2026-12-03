@@ -14,7 +14,7 @@ Built on the shared base of the app family. base version: **1.3.0** (the copy in
 9. **Nothing private in the repository** (SEC-06). **Never type a real password**; test accounts are throwaway values on localhost.
 10. **Verify by running** (TEST-02): `docker compose up -d --build`, then look at the change at 375 px and wide, light and dark, with script and without. Say what was not checked. **Before every push run `base/tools/check.sh`** (TEST-03): the build, the file rules, the page budgets, the tests and the walkthrough (TEST-04); push when its last line is `check: green`, and look at the pictures it names when a page changed. Keep `scripts/walkthrough-seed.sql` and `scripts/walkthrough-pages.txt` in step with the app, so every list is walked with rows in it.
 11. **Docs change with behaviour.** Commits are small with a clear subject. One change is one result: small, on a branch that lives a day or two and is then merged into `dev` or dropped. While the build of `dev` or `main` is red nothing else is merged there; the fix goes first (TEST-03). A test that is red without a cause in the code is taken out the same day and gets a fix of its own (TEST-01). Work goes to `dev` without asking; a release (`dev` into `main`, tag, GitHub Release) needs the owner's yes (agent rules C-04). Build chats run on Sonnet, the chief on Opus (C-20).
-12. **The README is the product page** (DOC-01 to DOC-04): in English, written for the person who uses the app (what they get, not how it is built), screenshots with made-up data, how to install it, links to `docs/`. Work notes, plans, decisions, structure and anything the owner said go to `docs/`, never into the README. When the example feature is replaced, the README is rewritten for what the app is for.
+12. **The README is the product page** (DOC-01 to DOC-04): in English, written for the person who uses the app (what they get, not how it is built), screenshots with made-up data, how to install it, links to `docs/`. Work notes, plans, decisions, structure and anything the owner said go to `docs/`, never into the README. 
 13. **Read `base/LESSONS.md` and `docs/LESSONS.md` before work** (DOC-06). After a mishap write three lines in `docs/LESSONS.md` (what happened, why, what prevents it now); tell the base chief chat when other apps can learn from it.
 14. **A release renews the README and is a GitHub Release** (DOC-05): read the README against the version, make the screenshots again with `dev/screenshots.sh` when something visible changed, tag, then `gh release create vX.Y.Z --notes-file <notes>` with notes for the people who use the app, from `CHANGELOG.md`.
 
@@ -23,16 +23,17 @@ Built on the shared base of the app family. base version: **1.3.0** (the copy in
 | Where | What |
 |---|---|
 | `src/UiDesigner/UiDesignerHost.cs` | The app's definition (`BaseAppOptions`) and the four calls: `AddBase`, `StartBaseAsync`, `UseBase`, `MapBase`. |
-| `src/UiDesigner/Data/Items/` | Records: parameters, inputs, rows, one folder per topic. An input checks itself. |
+| `src/UiDesigner/Data/`, `Service/` | Empty (a `.gitkeep` each): the designer keeps no data. The folders stay because the file rules ask for them. |
 | `src/UiDesigner/Logic/` | Writes and rules of more than one statement; a method takes a transaction (made when the app needs it). |
-| `src/UiDesigner/Service/Items/` | One class per operation (area, operation, permission). The example feature's services; replace them by what the app is for and keep the pattern. |
-| `src/UiDesigner/Pages/Items/` | One class per page (`ItemsPage.cs`, with `ItemsPage.css` or `.js` beside it when it needs them). |
+| `src/UiDesigner/Pages/Stage/` | `StageFiles.cs` serves the designer behind the session (with its own content policy, see `docs/DECISIONS.md`); `SettingsPage.cs` is the settings page. |
+| `designer/` | The designer: `src/` (stage, kit, apps' screens, live pages, `build.py`) and `site/`, what `build.py` makes of it and the csproj copies beside the app. Run `python3 -I designer/src/build.py` and commit `site/` after a change in `src/`. |
 | `src/UiDesigner/Components/` | The app's own parts: stopgaps until the base has them (CODE-07), each with its `.css` and `.js` beside it. |
 | `src/UiDesigner/Integrations/`, `Workers/` | Only when needed: code that talks to another system; background and timed jobs. |
 | `src/UiDesigner/Texts/` | `de.txt` and `en.txt`: every text a person reads. |
-| `src/UiDesigner/Migrations/` | The app's numbered SQL scripts (`NNN_name.sql`). |
+| `src/UiDesigner/Migrations/` | None: the designer has no tables of its own. |
 | `src/UiDesigner/Assets/` | `app.css`: the accent and what is special to this app. |
-| `tests/UiDesigner.Tests/` | `PageBudgetTests` (calls, trips and size of every page) and the app's own tests. |
+| `tests/UiDesigner.Tests/` | `PageBudgetTests` (calls, trips and size of every page) and `StageTests`. |
 | `base/` | The copy of the base: the C# modules (`src/Base.*`), the tools (`tools/check.sh`, `tools/walkthrough.sh`), `RULES.md`, `GUIDE.md`, `LESSONS.md`, `VERSION`, `MANIFEST`. |
 | `scripts/` | `walkthrough-seed.sql` and `walkthrough-pages.txt`: made-up rows and deeper pages for the walkthrough (TEST-04). |
-| `Dockerfile`, `docker-compose.yml` | One container plus PostgreSQL, volumes `data` and `db` (OPS-01); the Compose file is minimal, the rest is in the image (OPS-02). |
+| `Dockerfile`, `docker-compose.yml` | One container plus PostgreSQL, volumes `data` and `db` (OPS-01); the Compose file is minimal, the rest is in the image (OPS-02). The Dockerfile makes `designer/site` fresh in a Python stage. |
+| `deploy/stack/docker-compose.yml`, `scripts/check-stack.sh` | The production stack for the owner's stack repository, and its check (`docs/DEPLOY.md`). |
