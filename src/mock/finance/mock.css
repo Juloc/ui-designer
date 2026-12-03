@@ -1,18 +1,20 @@
 /* Layout helpers of the Finanzen mocks. Nothing here restyles a kit part. */
-:root { --accent-hue: 165; }       /* Finanzen's own colour: one angle, every other colour derives from it (COLOR-01) */
+/* Finanzen's accent is neutral: black in light, near white in dark (the kit derives buttons, the active menu entry and the rings from --accent-color) */
+:root { --accent-color: light-dark(oklch(0.2 0 0), oklch(0.97 0 0)); }
 .sprite { position: absolute; }
-/* multicolour (categories, series, shares): ten colours around the accent, 36 degrees apart, same lightness and chroma as the kit's ten */
+/* multicolour (categories, series, shares): ten fixed hues, not derived from the accent; even lightness and chroma, readable in light and dark.
+ * Over-limit stays the kit's danger red (hue 27), so no series sits near it. */
 :root {
-  --cat-0: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 0)), oklch(0.78 0.13 calc(var(--accent-hue) + 0)));
-  --cat-1: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 36)), oklch(0.78 0.13 calc(var(--accent-hue) + 36)));
-  --cat-2: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 72)), oklch(0.78 0.13 calc(var(--accent-hue) + 72)));
-  --cat-3: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 108)), oklch(0.78 0.13 calc(var(--accent-hue) + 108)));
-  --cat-4: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 144)), oklch(0.78 0.13 calc(var(--accent-hue) + 144)));
-  --cat-5: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 180)), oklch(0.78 0.13 calc(var(--accent-hue) + 180)));
-  --cat-6: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 216)), oklch(0.78 0.13 calc(var(--accent-hue) + 216)));
-  --cat-7: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 252)), oklch(0.78 0.13 calc(var(--accent-hue) + 252)));
-  --cat-8: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 288)), oklch(0.78 0.13 calc(var(--accent-hue) + 288)));
-  --cat-9: light-dark(oklch(0.64 0.15 calc(var(--accent-hue) + 324)), oklch(0.78 0.13 calc(var(--accent-hue) + 324)));
+  --cat-0: light-dark(oklch(0.67 0.14 255), oklch(0.78 0.13 255));
+  --cat-1: light-dark(oklch(0.67 0.14 85), oklch(0.78 0.13 85));
+  --cat-2: light-dark(oklch(0.67 0.14 150), oklch(0.78 0.13 150));
+  --cat-3: light-dark(oklch(0.67 0.14 350), oklch(0.78 0.13 350));
+  --cat-4: light-dark(oklch(0.67 0.14 200), oklch(0.78 0.13 200));
+  --cat-5: light-dark(oklch(0.67 0.14 50), oklch(0.78 0.13 50));
+  --cat-6: light-dark(oklch(0.67 0.14 300), oklch(0.78 0.13 300));
+  --cat-7: light-dark(oklch(0.67 0.14 120), oklch(0.78 0.13 120));
+  --cat-8: light-dark(oklch(0.67 0.14 325), oklch(0.78 0.13 325));
+  --cat-9: light-dark(oklch(0.67 0.08 65), oklch(0.78 0.08 65));
 }
 .inc { color: var(--ok); font-weight: 700; }        /* incoming money is green (PAGES.md) */
 .out { color: var(--text); }
@@ -39,4 +41,5 @@
 .mt { margin-top: var(--s3); }
 /* a meter with a category colour fills in it (the kit sets --m-c but a later rule paints the fill with the accent) */
 .meter-row[class*="cat-"] .mfill { background: var(--cat); }
+.meter-row.danger[class*="cat-"] .mfill { background: var(--danger); }     /* over the limit stays the kit's red, never a category colour */
 .row.sub { padding-left: 52px; }

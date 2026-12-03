@@ -1,5 +1,5 @@
 # Makes the static mocks of the Finanzen pages: python3 -I src/mock/finance/gen.py (run in the repository root).
-# Kit markup only (classes of src/kit/kit.css); mock.css holds the few layout helpers and the accent-hue colours of the series.
+# Kit markup only (classes of src/kit/kit.css); mock.css holds the few layout helpers and the fixed series colours.
 # The structure of every page follows finance/docs/PAGES.md (what the app has), the data is made up.
 import re, os, math
 HERE = 'src/mock/finance/'
@@ -88,7 +88,7 @@ def lv(name, hint='', ctrl=''):
     return f'<div class="lv"><div><div class="rn">{name}</div>' + (f'<div class="rm">{hint}</div>' if hint else '') + f'</div>{ctrl}</div>'
 def sw(on): return f'<button class="sw" role="switch" aria-checked="{"true" if on else "false"}"></button>'
 
-# ---------- charts (the kit's chart look; series colours come from the accent hue in mock.css) ----------
+# ---------- charts (the kit's chart look; series colours are fixed hues in mock.css) ----------
 def smooth(pts):
     d = f'M{pts[0][0]:.2f} {pts[0][1]:.2f}'
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
