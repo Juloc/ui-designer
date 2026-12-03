@@ -242,3 +242,12 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .rng::-moz-range-thumb{background:radial-gradient(circle at 50% 46%,oklch(.95 .003 0) 0 3px,oklch(.975 0 0) 4.5px,#fff 6.5px);box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28)}
 .rng:focus-visible::-webkit-slider-thumb,.rng:active::-webkit-slider-thumb{box-shadow:inset 0 1px 1px oklch(1 0 0),0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)!important}
 .rng:focus-visible::-moz-range-thumb,.rng:active::-moz-range-thumb{box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)}
+/* dark (owner 2026-12-03): every shadow carries the colour, like 0 1px 20px 3px of the accent at 30 %; the passkey button is a calm red glass, not a muddy block */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 1px 20px 3px oklch(from var(--accent) l c h / .22)}}
+:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 1px 20px 3px oklch(from var(--accent) l c h / .22)}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .card,:root[data-theme="dark"] .hero2,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .dlg,:root[data-theme="dark"] .pill,:root[data-theme="dark"] .chip{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .22)!important}
+:root[data-theme="dark"] .btn.go{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .4)!important}
+:root[data-theme="dark"] .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 20px 3px oklch(from var(--warn) l c h / .28)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .hero2,:root:not([data-theme="light"]) .sheet,:root:not([data-theme="light"]) .dlg,:root:not([data-theme="light"]) .pill,:root:not([data-theme="light"]) .chip{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .22)!important}
+  :root:not([data-theme="light"]) .btn.go{box-shadow:0 1px 20px 3px oklch(from var(--accent) l c h / .4)!important}
+  :root:not([data-theme="light"]) .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 20px 3px oklch(from var(--warn) l c h / .28)!important}}
