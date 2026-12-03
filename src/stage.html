@@ -5,7 +5,7 @@
 <!--SYMS-->
 <header class="bar0"><div class="in">
   <h1><b>Family</b> Design</h1>
-  <div class="sw2" id="apps" role="group" aria-label="App"><button data-a="els" aria-pressed="true">Elemente</button><button data-a="kit">Base-Kit (echt)</button><span id="appbtns" style="display:contents"></span></div>
+  <div class="sw2" id="apps" role="group" aria-label="App"><button data-a="els" aria-pressed="true">Elemente</button><span id="appbtns" style="display:contents"></span></div>
   <span class="sp0"></span>
   <div class="sw2" id="view" role="group" aria-label="Ansicht"><button data-v="both" aria-pressed="true">Beide</button><button data-v="phone">Handy</button><button data-v="desk">Computer</button></div>
   <div class="cwrap"><button class="cbtn" id="cbtn" aria-label="Farbe wählen" aria-expanded="false"></button><div class="pop" id="pop" hidden><div class="grid0" id="favs"></div><label class="own">Eigene Farbe <input type="color" id="pick" value="#7c5ce6"></label><button class="reset own" id="creset">Zurück zu Lavendel</button></div></div>
@@ -59,10 +59,7 @@ function desk(p){
   return bg+'<div class="scrimd"></div><div class="dlg">'+p.body+'</div>'}
 function render(){
   tabs.innerHTML='';document.getElementById('view').hidden=(app==='els'||app==='kit'||ver==='v0');document.getElementById('apps').hidden=(ver==='v0');
-  if(app==='kit'){st.innerHTML='<div class="kitwrap"><p class="plabel">Base-Kit '+(window.KITV||'')+' · die echten Dateien aus base (Branch look-airy), mit deiner Farbe und Hell/Dunkel</p><iframe id="kitf" src="kit/demo.html" title="Base kit demo"></iframe></div>';const f=document.getElementById('kitf');f.onload=()=>{kitApply();fitKit()};return}
-  if(ver==='v0'){st.innerHTML='<div class="v0"><p class="plabel">Base 1.1, so sehen die Apps heute aus (Handy)</p><div class="v0g">'+['ai-top','todo-top'].map(n=>'<img src="v0-pixel7-light-'+n+'.jpg" alt="Base 1.1 hell"><img src="v0-pixel7-dark-'+n+'.jpg" alt="Base 1.1 dunkel">').join('')+'</div></div>';return}
   if(app==='els'){st.innerHTML='<div style="width:100%">'+ELS+'</div>';st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));return}
-  if(app==='base'){st.innerHTML='<div class="empty"><h2>Base 1.3 as built</h2><p>Still the old style with lines. Built without your sign-off; redone once you decide the base look.</p><img src="base-1-3-as-built.png" alt="Base 1.3 pages as built, administrator"><p style="margin-top:18px">As a member: the menu with three new entries, settings, own tokens only.</p><img src="base-1-3-member.jpg" alt="Base 1.3 member view"><p style="margin-top:18px;text-align:left">Open points for you: AI tools and Access tokens share one key icon · members get three new menu entries at once · read tools show a raw name (read_items) · a refused dangerous call shows the raw code step_up_needed.</p></div>';return}
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
   const p=PAGES[app][page];

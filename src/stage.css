@@ -247,3 +247,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 :root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(from var(--accent) calc(l * .55) c h / .55),0 10px 34px -18px oklch(from var(--accent) l c h / .32)}
 :root[data-theme="dark"] .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}}
+
+/* owner 2026-12-03: no white sheen on any button */
+.btn.go::after,.btn.dgo::after,.btn::after{content:none!important;animation:none!important}
