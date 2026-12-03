@@ -1,5 +1,6 @@
-# Builds site/index.html from the parts in src/: python3 -I src/build.py (run in the repository root)
+# Builds designer/site from the parts in designer/src/: python3 -I designer/src/build.py (from anywhere)
 import json, re, glob, os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))   # always works in designer/, wherever it is called from
 S='src/'
 css=open(S+'base.css').read()+'\n'+open(S+'stage.css').read()
 css=re.sub(r'rgba\(76,50,170,([.\d]+)\)',r'oklch(from var(--shc) l c h / \1)',css).replace('rgba(var(--grgb),','oklch(from var(--shc) l c h / ')

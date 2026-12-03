@@ -1,3 +1,5 @@
+/* the stage's own font comes from this server (the kit's file), never from another one; JetBrains Mono and Roboto fall back to the system fonts until their files are added */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url("kit/fonts/InterTightVariable.woff2") format("woff2")}
 /* ===== the design stage: app switcher, options, phone next to computer ===== */
 body{min-height:100%}
 .top,.board{display:none}

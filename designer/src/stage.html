@@ -1,6 +1,5 @@
 <title>Family Design</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500&display=swap">
 <style>/*CSS*/</style>
 <!--SYMS-->
 <header class="bar0"><div class="in">
@@ -12,7 +11,7 @@
   <div class="sw2" id="theme" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="auto" aria-pressed="true">Auto</button><button data-t="dark">Dunkel</button></div>
 </div>
 <div class="tabs" id="tabs"></div></header>
-<main class="stage" id="stage" data-view="both"></main>
+<main class="stage" id="stage" data-view="both"><noscript><p class="plabel">Die Bühne braucht JavaScript.</p></noscript></main>
 <script>
 const APPS=/*APPS*/;const PAGES={};Object.entries(APPS).forEach(([k,v])=>PAGES[k]=v.pages);
 document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+k+'">'+v.name+'</button>').join("");
