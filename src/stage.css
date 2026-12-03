@@ -256,3 +256,8 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .realph .realimg{width:100%;display:block}
 .realwide{max-height:740px;overflow-y:auto;border-radius:24px;box-shadow:var(--sh);scrollbar-width:none}
 .realwide .realimg{width:100%;display:block}
+/* owner 2026-12-03: dark shadow C, minimal like B: a black whisper with a faint accent trace; the red glass only a tiny close shadow */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .04),0 12px 30px -22px oklch(0 0 0 / .3),0 8px 24px -18px oklch(from var(--accent) l c h / .06)}
+  :root:not([data-theme="light"]) .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}}
+:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .04),0 12px 30px -22px oklch(0 0 0 / .3),0 8px 24px -18px oklch(from var(--accent) l c h / .06)}
+:root[data-theme="dark"] .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}
