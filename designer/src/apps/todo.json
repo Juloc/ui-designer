@@ -52,6 +52,14 @@
    "wide": "",
    "body": "",
    "src": "live/todo/settings-areas.html"
+  },
+  {
+   "name": "Google",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/todo/google.html"
   }
  ]
 }
