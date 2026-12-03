@@ -7,107 +7,67 @@
  "pages": [
   {
    "name": "Start",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/start-phone-375.jpg",
-    "phoneDark": "real/julos/start-phone-dark-375.jpg",
-    "wide": "real/julos/start-wide-1440.jpg",
-    "wideDark": "real/julos/start-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/start.html"
   },
   {
    "name": "Verbindungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/connections-phone-375.jpg",
-    "phoneDark": "real/julos/connections-phone-dark-375.jpg",
-    "wide": "real/julos/connections-wide-1440.jpg",
-    "wideDark": "real/julos/connections-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/connections.html"
   },
   {
    "name": "Hosts",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/hosts-phone-375.jpg",
-    "phoneDark": "real/julos/hosts-phone-dark-375.jpg",
-    "wide": "real/julos/hosts-wide-1440.jpg",
-    "wideDark": "real/julos/hosts-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/hosts.html"
   },
   {
    "name": "Dateien",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/files-phone-375.jpg",
-    "phoneDark": "real/julos/files-phone-dark-375.jpg",
-    "wide": "real/julos/files-wide-1440.jpg",
-    "wideDark": "real/julos/files-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/files.html"
   },
   {
    "name": "Terminal",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/terminal-phone-375.jpg",
-    "phoneDark": "real/julos/terminal-phone-dark-375.jpg",
-    "wide": "real/julos/terminal-wide-1440.jpg",
-    "wideDark": "real/julos/terminal-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/terminal.html"
   },
   {
    "name": "Sicherheit",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/security-phone-375.jpg",
-    "phoneDark": "real/julos/security-phone-dark-375.jpg",
-    "wide": "real/julos/security-wide-1440.jpg",
-    "wideDark": "real/julos/security-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/security.html"
   },
   {
    "name": "Mitteilungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/notifications-phone-375.jpg",
-    "phoneDark": "real/julos/notifications-phone-dark-375.jpg",
-    "wide": "real/julos/notifications-wide-1440.jpg",
-    "wideDark": "real/julos/notifications-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/notifications.html"
   },
   {
    "name": "App verbinden",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/julos/link-phone-375.jpg",
-    "phoneDark": "real/julos/link-phone-dark-375.jpg",
-    "wide": "real/julos/link-wide-1440.jpg",
-    "wideDark": "real/julos/link-wide-dark-1440.jpg"
-   }
+   "src": "live/julos/link.html"
   },
   {
    "name": "Neu starten",

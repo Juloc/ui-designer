@@ -7,107 +7,68 @@
  "pages": [
   {
    "name": "Übersicht",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/overview-phone-375.jpg",
-    "phoneDark": "real/caddy/overview-phone-dark-375.jpg",
-    "wide": "real/caddy/overview-wide-1440.jpg",
-    "wideDark": "real/caddy/overview-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/overview.html"
   },
   {
    "name": "Routen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/routes-phone-375.jpg",
-    "phoneDark": "real/caddy/routes-phone-dark-375.jpg",
-    "wide": "real/caddy/routes-wide-1440.jpg",
-    "wideDark": "real/caddy/routes-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/routes.html"
   },
   {
    "name": "Domains",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/domains-phone-375.jpg",
-    "phoneDark": "real/caddy/domains-phone-dark-375.jpg",
-    "wide": "real/caddy/domains-wide-1440.jpg",
-    "wideDark": "real/caddy/domains-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/domains.html"
   },
   {
    "name": "Apps",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/apps-phone-375.jpg",
-    "phoneDark": "real/caddy/apps-phone-dark-375.jpg",
-    "wide": "real/caddy/apps-wide-1440.jpg",
-    "wideDark": "real/caddy/apps-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/apps.html"
   },
   {
    "name": "Schutz",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/protection-phone-375.jpg",
-    "phoneDark": "real/caddy/protection-phone-dark-375.jpg",
-    "wide": "real/caddy/protection-wide-1440.jpg",
-    "wideDark": "real/caddy/protection-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/protection.html"
   },
   {
    "name": "Statistik",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/statistics-phone-375.jpg",
-    "phoneDark": "real/caddy/statistics-phone-dark-375.jpg",
-    "wide": "real/caddy/statistics-wide-1440.jpg",
-    "wideDark": "real/caddy/statistics-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/statistics.html"
   },
   {
    "name": "Anwenden",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/apply-phone-375.jpg",
-    "phoneDark": "real/caddy/apply-phone-dark-375.jpg",
-    "wide": "real/caddy/apply-wide-1440.jpg",
-    "wideDark": "real/caddy/apply-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/apply.html"
   },
   {
    "name": "Einstellungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/caddy/settings-phone-375.jpg",
-    "phoneDark": "real/caddy/settings-phone-dark-375.jpg",
-    "wide": "real/caddy/settings-wide-1440.jpg",
-    "wideDark": "real/caddy/settings-wide-dark-1440.jpg"
-   }
+   "src": "live/caddy/settings.html"
   }
- ]
+ ],
+ "accent": "#23a6a4"
 }

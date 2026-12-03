@@ -263,3 +263,9 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 :root[data-theme="dark"] .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}
 :root[data-theme="dark"]{--glow:oklch(from var(--ab) .7 min(c,.18) h / .25)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glow:oklch(from var(--ab) .7 min(c,.18) h / .25)}}
+
+/* live pages: the real page as HTML in a frame (phone 375, computer 1440 scaled), switched by the stage */
+.liveframe{border:0;display:block;background:transparent}
+.livep .liveframe{width:100%;height:100%}
+.lwrap{height:740px;border-radius:24px;overflow:hidden;box-shadow:var(--sh);position:relative}
+.lwrap .liveframe{width:1440px;transform-origin:0 0}

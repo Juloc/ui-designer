@@ -7,94 +7,59 @@
  "pages": [
   {
    "name": "Was läuft",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/machine-phone-375.jpg",
-    "phoneDark": "real/docker/machine-phone-dark-375.jpg",
-    "wide": "real/docker/machine-wide-1440.jpg",
-    "wideDark": "real/docker/machine-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/machine.html"
   },
   {
    "name": "Stack",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/stack-phone-375.jpg",
-    "phoneDark": "real/docker/stack-phone-dark-375.jpg",
-    "wide": "real/docker/stack-wide-1440.jpg",
-    "wideDark": "real/docker/stack-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/stack.html"
   },
   {
    "name": "Container",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/container-phone-375.jpg",
-    "phoneDark": "real/docker/container-phone-dark-375.jpg",
-    "wide": "real/docker/container-wide-1440.jpg",
-    "wideDark": "real/docker/container-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/container.html"
   },
   {
    "name": "Updates & Backups",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/updates-phone-375.jpg",
-    "phoneDark": "real/docker/updates-phone-dark-375.jpg",
-    "wide": "real/docker/updates-wide-1440.jpg",
-    "wideDark": "real/docker/updates-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/updates.html"
   },
   {
    "name": "Datenbanken",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/databases-phone-375.jpg",
-    "phoneDark": "real/docker/databases-phone-dark-375.jpg",
-    "wide": "real/docker/databases-wide-1440.jpg",
-    "wideDark": "real/docker/databases-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/databases.html"
   },
   {
    "name": "Datenbank anlegen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/databases-new-phone-375.jpg",
-    "phoneDark": "real/docker/databases-new-phone-dark-375.jpg",
-    "wide": "real/docker/databases-new-wide-1440.jpg",
-    "wideDark": "real/docker/databases-new-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/databases-new.html"
   },
   {
    "name": "Einstellungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/docker/settings-phone-375.jpg",
-    "phoneDark": "real/docker/settings-phone-dark-375.jpg",
-    "wide": "real/docker/settings-wide-1440.jpg",
-    "wideDark": "real/docker/settings-wide-dark-1440.jpg"
-   }
+   "src": "live/docker/settings.html"
   }
  ]
 }

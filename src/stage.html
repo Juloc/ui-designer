@@ -63,6 +63,9 @@ function render(){
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
   const p=PAGES[app][page];
+  if(p.kind==='live'){const fx=APPS[app].accent?' · feste Farbe':'';
+    st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Computer)"></iframe></div></div>';
+    st.querySelectorAll('iframe.liveframe').forEach(f=>{f.addEventListener('load',()=>liveHook(f));liveApply(f)});fit();return}
   if(p.kind==='real'){const dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const I=p.img;
     st.innerHTML='<div class="pcol"><p class="plabel">Handy · echte Seite</p><div class="phone realph"><img class="realimg" src="'+(dk?I.phoneDark:I.phone)+'" alt=""></div></div><div class="dcol"><p class="plabel">Computer · echte Seite</p><div class="realwide"><img class="realimg" src="'+(dk?I.wideDark:I.wide)+'" alt=""></div></div>';return}
   st.innerHTML='<div class="pcol"><p class="plabel">Handy</p><div class="phone">'+p.phone+'</div></div><div class="dcol"><p class="plabel">Computer</p><div class="dwrap"><div class="dscale"><div class="dframe">'+desk(p)+'</div></div></div></div>';
@@ -71,12 +74,13 @@ function render(){
   st.querySelectorAll('.phone,.dframe').forEach(f=>{f.classList.remove('play');void f.offsetWidth;f.classList.add('play')});
   fit()}
 function place(m){const bs=[...m.querySelectorAll('button')];const i=Math.max(0,bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'));m.querySelector('.thumb').style.transform='translateX('+(i*100)+'%)'}
-function fit(){const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
+function fit(){const lw=st.querySelector('.lwrap');if(lw){const s=Math.min(1,lw.clientWidth/1440),f=lw.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
+  const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
 addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
 grp('apps','a',a=>{app=a;page=0;render()});
 grp('view','v',v=>{st.dataset.view=v;fit()});
-grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;kitApply();if(PAGES[app]&&PAGES[app][page]&&PAGES[app][page].kind==='real')render()});
+grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;kitApply();liveAll();if(PAGES[app]&&PAGES[app][page]&&PAGES[app][page].kind==='real')render()});
 // colour: favourites of all basic colours plus a free picker; sets the accent tokens for every screen
 const FAV=[['Lavendel','#7c5ce6'],['Indigo','#4f46e5'],['Blau','#2f7fd8'],['Himmel','#0ea5e9'],['Cyan','#0891b2'],['Petrol','#0f9488'],
   ['Grün','#2b9a74'],['Limette','#65a30d'],['Gelb','#ca9a04'],['Bernstein','#d97706'],['Orange','#ea580c'],['Rot','#dc2626'],
@@ -85,15 +89,25 @@ function hexRgb(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i
 function rgbHsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b);let h=0,s=0,l=(M+m)/2;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s*100,l*100]}
 function hsl(h,s,l){return 'hsl('+((h%360+360)%360).toFixed(0)+' '+s.toFixed(0)+'% '+l.toFixed(0)+'%)'}
 function mixHue(from,to,t){let d=((to-from+540)%360)-180;return from+d*t}
-let curHex='#7c5ce6';
+let curHex='#7c5ce6', picked=false;
+// live pages: the page inside the frame gets the stage's scheme and colour; an app with its own "accent" in its json keeps it; before a colour is picked the page keeps its own (e.g. Kalender orange)
+function liveApply(f){try{const r=f.contentDocument.documentElement,t=R.dataset.theme;
+  if(t){r.setAttribute('data-scheme',t);r.setAttribute('data-theme',t)}else{r.removeAttribute('data-scheme');r.removeAttribute('data-theme')}
+  const c=(APPS[app]||{}).accent||(picked?curHex:'');
+  c?r.style.setProperty('--accent-color',c):r.style.removeProperty('--accent-color')}catch(e){}}
+function liveAll(){st.querySelectorAll('iframe.liveframe').forEach(liveApply)}
+// links between live pages drive the stage's own tabs; everything else in the frame stays put
+function liveHook(f){liveApply(f);try{f.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  const h=a.getAttribute('href');if(h&&h.charAt(0)!=='#'&&!/\.html$/.test(h.split('?')[0]))return;e.preventDefault();
+  const i=PAGES[app].findIndex(p=>p.src&&p.src.split('/').pop()===h.split('?')[0]);if(i>=0&&i!==page){page=i;render()}})}catch(x){}}
 function kitApply(){const f=document.getElementById('kitf');if(!f||!f.contentDocument)return;const r=f.contentDocument.documentElement;r.style.setProperty('--accent-color',curHex);const t=R.dataset.theme;t?r.setAttribute('data-scheme',t):r.removeAttribute('data-scheme')}
 function fitKit(){const f=document.getElementById('kitf');try{f.style.height=Math.max(900,f.contentDocument.documentElement.scrollHeight)+'px'}catch(e){}}
-function setAccent(hex){curHex=hex||'#7c5ce6';R.style.setProperty('--ab',curHex);kitApply()}
+function setAccent(hex){curHex=hex||'#7c5ce6';R.style.setProperty('--ab',curHex);kitApply();liveAll()}
 const favs=document.getElementById('favs'),pop=document.getElementById('pop'),cbtn=document.getElementById('cbtn'),pick=document.getElementById('pick');
 FAV.forEach(([n,hx],i)=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.style.setProperty('--c',hx);b.setAttribute('aria-pressed',i===0);
-  b.onclick=()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setAccent(hx);pick.value=hx};favs.appendChild(b)});
-pick.addEventListener('input',()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));setAccent(pick.value)});
-document.getElementById('creset').onclick=()=>{setAccent('#7c5ce6');pick.value='#7c5ce6';favs.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0))};
+  b.onclick=()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));picked=true;setAccent(hx);pick.value=hx};favs.appendChild(b)});
+pick.addEventListener('input',()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));picked=true;setAccent(pick.value)});
+document.getElementById('creset').onclick=()=>{picked=false;setAccent('#7c5ce6');pick.value='#7c5ce6';favs.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0))};
 cbtn.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;cbtn.setAttribute('aria-expanded',!pop.hidden)};
 document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('.cwrap')){pop.hidden=true;cbtn.setAttribute('aria-expanded','false')}});
 const X='M7 7l10 10M17 7L7 17', V='M5 12.5l4.5 4.5L19 7.5';

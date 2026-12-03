@@ -7,107 +7,67 @@
  "pages": [
   {
    "name": "Tag",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/day-phone-375.jpg",
-    "phoneDark": "real/calendar/day-phone-dark-375.jpg",
-    "wide": "real/calendar/day-wide-1440.jpg",
-    "wideDark": "real/calendar/day-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/day.html"
   },
   {
    "name": "Woche",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/week-phone-375.jpg",
-    "phoneDark": "real/calendar/week-phone-dark-375.jpg",
-    "wide": "real/calendar/week-wide-1440.jpg",
-    "wideDark": "real/calendar/week-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/week.html"
   },
   {
    "name": "Plan: Routinen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/plan-phone-375.jpg",
-    "phoneDark": "real/calendar/plan-phone-dark-375.jpg",
-    "wide": "real/calendar/plan-wide-1440.jpg",
-    "wideDark": "real/calendar/plan-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/plan.html"
   },
   {
    "name": "Plan: Aufgaben",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/tasks-phone-375.jpg",
-    "phoneDark": "real/calendar/tasks-phone-dark-375.jpg",
-    "wide": "real/calendar/tasks-wide-1440.jpg",
-    "wideDark": "real/calendar/tasks-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/tasks.html"
   },
   {
    "name": "Plan: Google Tasks",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/import-phone-375.jpg",
-    "phoneDark": "real/calendar/import-phone-dark-375.jpg",
-    "wide": "real/calendar/import-wide-1440.jpg",
-    "wideDark": "real/calendar/import-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/import.html"
   },
   {
    "name": "Änderungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/changes-phone-375.jpg",
-    "phoneDark": "real/calendar/changes-phone-dark-375.jpg",
-    "wide": "real/calendar/changes-wide-1440.jpg",
-    "wideDark": "real/calendar/changes-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/changes.html"
   },
   {
    "name": "Änderung (Durchlauf)",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/run-phone-375.jpg",
-    "phoneDark": "real/calendar/run-phone-dark-375.jpg",
-    "wide": "real/calendar/run-wide-1440.jpg",
-    "wideDark": "real/calendar/run-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/run.html"
   },
   {
    "name": "Einstellungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/calendar/settings-phone-375.jpg",
-    "phoneDark": "real/calendar/settings-phone-dark-375.jpg",
-    "wide": "real/calendar/settings-wide-1440.jpg",
-    "wideDark": "real/calendar/settings-wide-dark-1440.jpg"
-   }
+   "src": "live/calendar/settings.html"
   }
  ]
 }

@@ -7,81 +7,51 @@
  "pages": [
   {
    "name": "Heute",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/home-phone-375.jpg",
-    "phoneDark": "real/todo/home-phone-dark-375.jpg",
-    "wide": "real/todo/home-wide-1440.jpg",
-    "wideDark": "real/todo/home-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/home.html"
   },
   {
    "name": "Alle",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/items-phone-375.jpg",
-    "phoneDark": "real/todo/items-phone-dark-375.jpg",
-    "wide": "real/todo/items-wide-1440.jpg",
-    "wideDark": "real/todo/items-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/items.html"
   },
   {
    "name": "Eintrag",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/items-00000000-0000-7000-8000-000000000111-phone-375.jpg",
-    "phoneDark": "real/todo/items-00000000-0000-7000-8000-000000000111-phone-dark-375.jpg",
-    "wide": "real/todo/items-00000000-0000-7000-8000-000000000111-wide-1440.jpg",
-    "wideDark": "real/todo/items-00000000-0000-7000-8000-000000000111-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/items-00000000-0000-7000-8000-000000000111.html"
   },
   {
    "name": "Neu",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/items-new-phone-375.jpg",
-    "phoneDark": "real/todo/items-new-phone-dark-375.jpg",
-    "wide": "real/todo/items-new-wide-1440.jpg",
-    "wideDark": "real/todo/items-new-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/items-new.html"
   },
   {
    "name": "Löschen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-phone-375.jpg",
-    "phoneDark": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-phone-dark-375.jpg",
-    "wide": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-wide-1440.jpg",
-    "wideDark": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/items-00000000-0000-7000-8000-000000000111-delete.html"
   },
   {
    "name": "Bereiche",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/todo/settings-areas-phone-375.jpg",
-    "phoneDark": "real/todo/settings-areas-phone-dark-375.jpg",
-    "wide": "real/todo/settings-areas-wide-1440.jpg",
-    "wideDark": "real/todo/settings-areas-wide-dark-1440.jpg"
-   }
+   "src": "live/todo/settings-areas.html"
   }
  ]
 }
