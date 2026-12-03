@@ -102,7 +102,7 @@ def switch(label, name, checked=False, hint=None, disabled=False):
 
 
 def pair(*fields):
-    return '<div class="cluster">%s</div>' % ''.join('<div class="grow">%s</div>' % f for f in fields)
+    return '<div class="fld-pair">%s</div>' % ''.join(fields)
 
 
 def form(*parts):

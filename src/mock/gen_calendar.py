@@ -131,7 +131,7 @@ def tasks():
                                     btn('Hinzufügen', 'go', 'plus')))
 
     def task(title, sub, area=None):
-        tick = '<button class="tick" type="button" aria-label="Als erledigt markieren">%s</button>' % ic('circle')
+        tick = '<button class="tick-button" type="button" aria-label="Als erledigt markieren">%s</button>' % ic('circle')
         return '<li><div class="row wrap item">%s<div class="g"><span class="rn">%s</span><span class="rm">%s</span></div>%s</div></li>' % (tick, esc(title), esc(sub), badge(area, 'wait') if area else '')
     rows = [task('Projektbericht schreiben', '45 Min · fällig Mi. 9. Dez.', 'Arbeit'), task('Steuerunterlagen sortieren', '45 Min · fällig Fr. 11. Dez. · 20 Min erledigt', 'Haus'),
             task('Keller aufräumen', '90 Min', 'Haus'), task('Zahnarzttermin für Mia ausmachen', '10 Min · fällig Di. 8. Dez. · von notes'),
@@ -200,7 +200,7 @@ def settings():
                   '<div class="cluster">%s%s</div>' % (btn('Jetzt abgleichen', 'outline', 'refresh'), btn('Trennen', 'ghost dgo', 'power')))
 
     def cal(name, hint, on, own=False, ai='busy', share='off'):
-        return ('<li class="cal-row stack s">%s<div class="cluster"><div class="grow">%s</div><div class="grow">%s</div></div></li>' % (
+        return ('<li class="stack s">%s<div class="fld-pair">%s%s</div></li>' % (
             switch(name, 'c-' + name[:4], on, hint, disabled=own),
             select('Was die KI sehen darf', 'ai-' + name[:4], [('none', 'nichts'), ('busy', 'nur belegt'), ('all', 'alles')], ai, disabled=not on),
             select('Mit der Familie teilen', 'sh-' + name[:4], [('off', 'nicht geteilt'), ('busy', 'als belegt'), ('all', 'mit Titeln')], share, disabled=not on)))

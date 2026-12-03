@@ -23,7 +23,7 @@ def sites():
 
 def site(draft):
     state = badge('Entwurf', 'wait') if draft else badge('Veröffentlicht', 'ok')
-    route = badge('Keine Route') if draft else badge('Route aktiv', 'ok')
+    route = badge('Keine Route') if draft else '<span class="schip ok">%s Route aktiv</span>' % ic('check')
     lines = '' if draft else '<p class="muted">Die Seite ist im Netz.</p><p class="muted">Zertifikat gültig bis 3. März 2027</p>'
     buttons = (btn('Veröffentlichen', 'go', 'check') if draft else btn('Zurücknehmen', 'outline')) + btn('Vorschau', 'outline', 'external')
     publishing = card(None, '<div class="cluster between"><h2 class="ct">Veröffentlichen</h2><span class="cluster">%s%s</span></div>' % (state, route),

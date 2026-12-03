@@ -50,12 +50,7 @@
 .daynav { justify-content: space-between; }
 .daynav .btn.outline { min-width: 120px; }
 .chips.tight { margin: 0; }
-.mt { margin-top: var(--s3); }
 .side-col { display: flex; flex-direction: column; gap: var(--s3); }
-.row-form { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.cal-row { padding-block: var(--s3); }
-.tick { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-left: 0; border: 0; background: none; border-radius: 50%; color: var(--text-2); }
-.sheet-note { max-width: 40rem; }
 
 .tl-ev { background: none; box-shadow: none; }
 .tl-ev::before, .tl-ev::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-s); }
