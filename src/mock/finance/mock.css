@@ -39,3 +39,4 @@
 .mt { margin-top: var(--s3); }
 /* a meter with a category colour fills in it (the kit sets --m-c but a later rule paints the fill with the accent) */
 .meter-row[class*="cat-"] .mfill { background: var(--cat); }
+.row.sub { padding-left: 52px; }

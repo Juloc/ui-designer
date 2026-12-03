@@ -101,8 +101,8 @@ bgt = G(capsule(PLAN, 'Budgets'), toolbar('Budgets suchen', None),
 page('budgets', 'planung', 'Planung', bgt, ('Budget', None))
 
 # ============ Planung: Prognose ============
-plan = [3412, 3000, 2300, 1500, 700, -120, 400, 2300, 1900, 1500, 1000, 700, 300, 2900]
-fixed = [3412, 3250, 2900, 2500, 2100, 1700, 1500, 3500, 3300, 3100, 2900, 2700, 2500, 4100]
+plan = [2800, 2500, 2000, 1400, 700, -120, 400, 1900, 1600, 1300, 900, 600, 300, 2300]
+fixed = [2800, 2700, 2500, 2200, 1900, 1600, 1400, 2800, 2700, 2600, 2400, 2300, 2100, 2900]
 ch = chart_frame('Kontostand, voraussichtlich', [(1, 'Nur Verträge und Einnahmen'), (0, 'Mit Budgets bis zum Rand')],
     area(fixed, 3000, 1, -1000) + area(plan, 3000, 0, -1000), ['2.000 €', '1.000 €', '0 €'], ['Heute', '15. Dez.', '1. Jan.', '15. Jan.', '1. Feb.'], 220)
 bew = lambda a, s: s
@@ -126,7 +126,7 @@ comp = card(
     meter('Konten', '13.567 € · 28 %', 28, '', 0).replace('class="meter-row', 'class="meter-row') +
     meter('Depots', '14.871 € · 31 %', 31, '', 1) + meter('Sachwerte', '38.000 € · 79 %', 79, '', 2) +
     f'<div class="meter-head"><span class="meter-label">Schulden</span><span class="meter-text">−18.223 €</span></div>', 'card pad stack', 'Zusammensetzung')
-sach = card('<p class="section-title">Immobilien</p>' + lst(row(M("house-loan", 3), 'Wohnung Beispielstadt', 'bewertet am 12. Mai 2026', amt('38.000 €'), badge('älter als 12 Monate', 'wait'))) +
+sach = card('<p class="section-title">Immobilien</p>' + lst(row(M("house-loan", 3), 'Wohnung Beispielstadt', 'bewertet am 12. Mai 2026 · älter als 12 Monate', amt('38.000 €'))) +
   '<p class="section-title">Fahrzeuge</p>' + lst(row(M("car", 4), 'Kleinwagen', 'bewertet am 3. Nov. 2026', amt('9.200 €'))), 'card pad stack', 'Sachwerte')
 depot = fold('Wertpapierdepot', 'Beispiel-Direktbank · Bericht 2. Dez.', chips(['1 Monat', '3 Monate', 'seit Jahresbeginn', '1 Jahr', 'Gesamt'], '1 Jahr') +
   trio([('+4,2 %', 'Zeitgewichtet'), ('nicht verfügbar', 'Geldgewichtet')]) + '<p class="quiet">Geldgewichtet braucht alle Käufe.</p>' +
@@ -153,7 +153,7 @@ def bars(a, b, top, ws=(0, 1)):
 bch = chart_frame('Einnahmen und Ausgaben', [(0, 'Einnahmen'), (4, 'Ausgaben')], bars(inc_v, out_v, 3000, (0, 4)), ['2.250 €', '1.500 €', '750 €'], months, 200)
 def cr(i, c, name, a, pct, kids=''):
     return f'<li><div class="row wrap tall">{M(i, c)}<div class="g"><span class="rn">{name}</span>{meter("", str(pct) + " %", pct, "", c).replace("<span class=\"meter-label\"></span>", "")}</div>{amt(a)}</div>{kids}</li>'
-def ck(name, a): return f'<div class="row wrap"><span class="avatar av-row" aria-hidden="true"></span><div class="g"><span class="rm">{name}</span></div><span class="rm">{a}</span></div>'
+def ck(name, a): return f'<div class="row wrap sub"><div class="g"><span class="rm">{name}</span></div><span class="rm">{a}</span></div>'
 cat_t = card('<ul class="list">' + cr('house-loan', 3, 'Wohnen', '866,00 €', 54, ck('Miete', '780,00 €') + ck('Strom', '86,00 €')) + cr('cart', 0, 'Lebensmittel', '362,10 €', 22, ck('Supermarkt', '298,30 €') + ck('Bäckerei', '63,80 €')) +
              cr('ticket', 6, 'Freizeit', '168,00 €', 10) + cr('car', 4, 'Mobilität', '92,00 €', 6) + cr('tag', 8, 'Ohne Kategorie', '123,90 €', 8) + '</ul>', 'card pad stack', 'Ausgaben nach Kategorie')
 mer = card(lst(row(M('cart', 0), 'Supermarkt Beispiel', '9 Buchungen', amt('298,30 €')), row(M('house-loan', 3), 'Hausverwaltung Beispiel', '1 Buchung', amt('780,00 €')),
