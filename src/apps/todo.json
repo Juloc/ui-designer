@@ -1,70 +1,87 @@
 {
  "name": "Todo",
  "brand": "Todo",
- "icon": "check",
- "side": [
-  [
-   "clock",
-   "Heute"
-  ],
-  [
-   "list",
-   "Alle"
-  ],
-  [
-   "home",
-   "Bereiche"
-  ]
- ],
+ "icon": "home",
+ "side": [],
+ "real": true,
  "pages": [
   {
    "name": "Heute",
-   "nav": "Heute",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lh\">Heute</div><div class=\"ls\">Dienstag, 2. Dezember</div><div class=\"hero2\"><div class=\"hs\">Heute fällig · 4 offen</div><div class=\"trio\"><div><b>4</b><span>offen</span></div><div><b>3</b><span>erledigt</span></div><div><b>1</b><span>zu spät</span></div></div><div class=\"meter\"><div class=\"mfill\" style=\"--v:43%\"></div></div></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Bad putzen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Bad putzen</div><div class=\"rm\">Alle 2 Wochen · Bad · Haushalt</div></div><span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Müll rausbringen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Müll rausbringen</div><div class=\"rm\">Jede Woche · Küche · Haushalt</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Pflanzen gießen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Pflanzen gießen</div><div class=\"rm\">Alle 3 Tage · Wohnzimmer · meins</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Zahnarzt anrufen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Zahnarzt anrufen</div><div class=\"rm\">Einmal · meins</div></div><span class=\"badge wait\">heute fällig</span></div></div><div class=\"ct\">Heute erledigt</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg></div><div class=\"g\"><div class=\"rn\">Spülmaschine ausräumen</div><div class=\"rm\">Erledigt von Mia</div></div><span class=\"badge ok\">erledigt</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg></div><div class=\"g\"><div class=\"rn\">Wäsche aufhängen</div><div class=\"rm\">Erledigt von Jonas</div></div><span class=\"badge ok\">erledigt</span></div></div><button class=\"wideb btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neu</button></div><nav class=\"pill\"><a class=\"on\"><svg class=\"ic\"><use href=\"#clock\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#home\"/></svg></a></nav>",
-   "body": "<div class=\"lh\">Heute</div><div class=\"ls\">Dienstag, 2. Dezember</div><div class=\"hero2\"><div class=\"hs\">Heute fällig · 4 offen</div><div class=\"trio\"><div><b>4</b><span>offen</span></div><div><b>3</b><span>erledigt</span></div><div><b>1</b><span>zu spät</span></div></div><div class=\"meter\"><div class=\"mfill\" style=\"--v:43%\"></div></div></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Bad putzen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Bad putzen</div><div class=\"rm\">Alle 2 Wochen · Bad · Haushalt</div></div><span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Müll rausbringen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Müll rausbringen</div><div class=\"rm\">Jede Woche · Küche · Haushalt</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Pflanzen gießen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Pflanzen gießen</div><div class=\"rm\">Alle 3 Tage · Wohnzimmer · meins</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><button class=\"btn\" aria-label=\"Zahnarzt anrufen abhaken\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></button><div class=\"g\"><div class=\"rn\">Zahnarzt anrufen</div><div class=\"rm\">Einmal · meins</div></div><span class=\"badge wait\">heute fällig</span></div></div><div class=\"ct\">Heute erledigt</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg></div><div class=\"g\"><div class=\"rn\">Spülmaschine ausräumen</div><div class=\"rm\">Erledigt von Mia</div></div><span class=\"badge ok\">erledigt</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg></div><div class=\"g\"><div class=\"rn\">Wäsche aufhängen</div><div class=\"rm\">Erledigt von Jonas</div></div><span class=\"badge ok\">erledigt</span></div></div><button class=\"wideb btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neu</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/home-phone-375.jpg",
+    "phoneDark": "real/todo/home-phone-dark-375.jpg",
+    "wide": "real/todo/home-wide-1440.jpg",
+    "wideDark": "real/todo/home-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Alle",
-   "nav": "Alle",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lhrow\"><div class=\"lh\">Alle</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neu</button></div><div class=\"chips\"><span class=\"chip on\">Alle</span><span class=\"chip\">Wiederkehrend</span><span class=\"chip\">Einmalig</span></div><div class=\"chips\"><span class=\"chip on\">Jeder Bereich</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#home\"/></svg>Küche</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#drop\"/></svg>Bad</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg>Garten</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Bad putzen</div><div class=\"rm\">Alle 2 Wochen · Bad · Haushalt</div></div><span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Müll rausbringen</div><div class=\"rm\">Jede Woche · Küche · Haushalt</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Pflanzen gießen</div><div class=\"rm\">Alle 3 Tage · Wohnzimmer · meins</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Rasen mähen</div><div class=\"rm\">1 Woche nach dem letzten Mal · Garten · Haushalt</div></div><span class=\"badge no\">pausiert</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">Steuerunterlagen sortieren</div><div class=\"rm\">Einmal · meins</div></div><span class=\"rm\">Fr., 5. Dez.</span></div></div></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#clock\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#home\"/></svg></a></nav>",
-   "body": "<div class=\"lhrow\"><div class=\"lh\">Alle</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neu</button></div><div class=\"chips\"><span class=\"chip on\">Alle</span><span class=\"chip\">Wiederkehrend</span><span class=\"chip\">Einmalig</span></div><div class=\"chips\"><span class=\"chip on\">Jeder Bereich</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#home\"/></svg>Küche</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#drop\"/></svg>Bad</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg>Garten</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Bad putzen</div><div class=\"rm\">Alle 2 Wochen · Bad · Haushalt</div></div><span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Müll rausbringen</div><div class=\"rm\">Jede Woche · Küche · Haushalt</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Pflanzen gießen</div><div class=\"rm\">Alle 3 Tage · Wohnzimmer · meins</div></div><span class=\"badge wait\">heute fällig</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">Rasen mähen</div><div class=\"rm\">1 Woche nach dem letzten Mal · Garten · Haushalt</div></div><span class=\"badge no\">pausiert</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">Steuerunterlagen sortieren</div><div class=\"rm\">Einmal · meins</div></div><span class=\"rm\">Fr., 5. Dez.</span></div></div>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/items-phone-375.jpg",
+    "phoneDark": "real/todo/items-phone-dark-375.jpg",
+    "wide": "real/todo/items-wide-1440.jpg",
+    "wideDark": "real/todo/items-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Eintrag",
-   "nav": "Alle",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Alle</button><div class=\"lhrow\"><div class=\"lh\">Bad putzen</div><button class=\"btn\" aria-label=\"Bearbeiten\"><svg class=\"ic sm\"><use href=\"#edit\"/></svg></button></div><div class=\"ls\">Hausarbeit · Bad · Haushalt</div><div class=\"say\">Kommt wieder <b>Alle 2 Wochen</b> · <span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"block vals\"><div class=\"kv\"><div class=\"k\">Zuletzt</div><div class=\"v\">vor 16 Tagen</div></div><div class=\"kv\"><div class=\"k\">Üblicher Abstand</div><div class=\"v\">15 Tage</div></div><div class=\"kv\"><div class=\"k\">Letzte 30 Tage</div><div class=\"v\">2-mal</div></div></div><div class=\"card pad\"><div class=\"ct\">Die letzten 12 Monate</div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Ein Feld pro Woche. Gefüllt: in dieser Woche erledigt, in der Farbe der Person.</div><div class=\"bars\"><div style=\"--h:90%\"><i></i><span>Jan</span></div><div style=\"--h:60%\"><i></i><span>Mär</span></div><div style=\"--h:75%\"><i></i><span>Mai</span></div><div style=\"--h:40%\"><i></i><span>Jul</span></div><div style=\"--h:85%\"><i></i><span>Sep</span></div><div class=\"now\" style=\"--h:55%\"><i></i><span>Dez</span></div></div></div><button class=\"wideb btn go\"><svg class=\"ic sm\"><use href=\"#check\"/></svg>Heute erledigt</button><button class=\"wideb btn\"><svg class=\"ic sm\"><use href=\"#clock\"/></svg>Früher erledigt</button><div class=\"ct\">Verlauf</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">16. Nov.</div><div class=\"rm\">Mia · 1 Tag zu spät</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">1. Nov.</div><div class=\"rm\">Jonas · nachgetragen</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">18. Okt.</div><div class=\"rm\">Mia</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div></div><button class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Löschen</button></div>",
-   "body": "<button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Alle</button><div class=\"lhrow\"><div class=\"lh\">Bad putzen</div><button class=\"btn\" aria-label=\"Bearbeiten\"><svg class=\"ic sm\"><use href=\"#edit\"/></svg></button></div><div class=\"ls\">Hausarbeit · Bad · Haushalt</div><div class=\"say\">Kommt wieder <b>Alle 2 Wochen</b> · <span class=\"badge danger\">2 Tage zu spät</span></div><div class=\"block vals\"><div class=\"kv\"><div class=\"k\">Zuletzt</div><div class=\"v\">vor 16 Tagen</div></div><div class=\"kv\"><div class=\"k\">Üblicher Abstand</div><div class=\"v\">15 Tage</div></div><div class=\"kv\"><div class=\"k\">Letzte 30 Tage</div><div class=\"v\">2-mal</div></div></div><div class=\"card pad\"><div class=\"ct\">Die letzten 12 Monate</div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Ein Feld pro Woche. Gefüllt: in dieser Woche erledigt, in der Farbe der Person.</div><div class=\"bars\"><div style=\"--h:90%\"><i></i><span>Jan</span></div><div style=\"--h:60%\"><i></i><span>Mär</span></div><div style=\"--h:75%\"><i></i><span>Mai</span></div><div style=\"--h:40%\"><i></i><span>Jul</span></div><div style=\"--h:85%\"><i></i><span>Sep</span></div><div class=\"now\" style=\"--h:55%\"><i></i><span>Dez</span></div></div></div><button class=\"wideb btn go\"><svg class=\"ic sm\"><use href=\"#check\"/></svg>Heute erledigt</button><button class=\"wideb btn\"><svg class=\"ic sm\"><use href=\"#clock\"/></svg>Früher erledigt</button><div class=\"ct\">Verlauf</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">16. Nov.</div><div class=\"rm\">Mia · 1 Tag zu spät</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">1. Nov.</div><div class=\"rm\">Jonas · nachgetragen</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#check\"/></svg></div><div class=\"g\"><div class=\"rn\">18. Okt.</div><div class=\"rm\">Mia</div></div><button class=\"btn\" aria-label=\"Zurücknehmen\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg></button></div></div><button class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Löschen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/items-00000000-0000-7000-8000-000000000111-phone-375.jpg",
+    "phoneDark": "real/todo/items-00000000-0000-7000-8000-000000000111-phone-dark-375.jpg",
+    "wide": "real/todo/items-00000000-0000-7000-8000-000000000111-wide-1440.jpg",
+    "wideDark": "real/todo/items-00000000-0000-7000-8000-000000000111-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Neu",
-   "nav": "Alle",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Alle</button><div class=\"lh\">Neu</div><div class=\"card pad\"><label class=\"fld\"><span>Titel</span><input value=\"Fenster putzen\"></label><div class=\"lv\"><span>Wem</span><div class=\"mini\"><button aria-pressed=\"true\">Haushalt</button><button aria-pressed=\"false\">Mir</button></div></div><label class=\"fld\"><span>Bereich</span><input value=\"Wohnzimmer\"></label><div class=\"ct\">Kommt wieder</div><div class=\"chips\"><span class=\"chip on\">Nach dem letzten Mal</span><span class=\"chip\">Im Rhythmus</span><span class=\"chip\">An Wochentagen</span><span class=\"chip\">Einmal</span></div><div class=\"two\"><label class=\"fld\"><span>Alle</span><input value=\"4\"></label><label class=\"fld\"><span>Einheit</span><input value=\"Wochen\"></label></div><label class=\"fld\"><span>Erster Tag</span><input value=\"Samstag, 6. Dez.\"></label><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Wann es zuerst fällig ist und wo ein Rhythmus beginnt. Leer: heute.</div><label class=\"fld\"><span>Dauer in Minuten</span><input value=\"45\"></label><label class=\"fld\"><span>Notiz</span><input value=\"Auch die Rahmen\"></label></div><button class=\"wideb btn go\">Anlegen</button></div>",
-   "body": "<button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Alle</button><div class=\"lh\">Neu</div><div class=\"card pad\"><label class=\"fld\"><span>Titel</span><input value=\"Fenster putzen\"></label><div class=\"lv\"><span>Wem</span><div class=\"mini\"><button aria-pressed=\"true\">Haushalt</button><button aria-pressed=\"false\">Mir</button></div></div><label class=\"fld\"><span>Bereich</span><input value=\"Wohnzimmer\"></label><div class=\"ct\">Kommt wieder</div><div class=\"chips\"><span class=\"chip on\">Nach dem letzten Mal</span><span class=\"chip\">Im Rhythmus</span><span class=\"chip\">An Wochentagen</span><span class=\"chip\">Einmal</span></div><div class=\"two\"><label class=\"fld\"><span>Alle</span><input value=\"4\"></label><label class=\"fld\"><span>Einheit</span><input value=\"Wochen\"></label></div><label class=\"fld\"><span>Erster Tag</span><input value=\"Samstag, 6. Dez.\"></label><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Wann es zuerst fällig ist und wo ein Rhythmus beginnt. Leer: heute.</div><label class=\"fld\"><span>Dauer in Minuten</span><input value=\"45\"></label><label class=\"fld\"><span>Notiz</span><input value=\"Auch die Rahmen\"></label></div><button class=\"wideb btn go\">Anlegen</button>"
-  },
-  {
-   "name": "Früher erledigt",
-   "nav": "Alle",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Bad putzen</button><div class=\"lh\">Früher erledigt</div><div class=\"card pad\"><label class=\"fld\"><span>Der Tag, an dem es erledigt wurde</span><input value=\"Samstag, 29. Nov.\"></label></div><button class=\"wideb btn go\">Eintragen</button></div>",
-   "body": "<button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Bad putzen</button><div class=\"lh\">Früher erledigt</div><div class=\"card pad\"><label class=\"fld\"><span>Der Tag, an dem es erledigt wurde</span><input value=\"Samstag, 29. Nov.\"></label></div><button class=\"wideb btn go\">Eintragen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/items-new-phone-375.jpg",
+    "phoneDark": "real/todo/items-new-phone-dark-375.jpg",
+    "wide": "real/todo/items-new-wide-1440.jpg",
+    "wideDark": "real/todo/items-new-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Löschen",
-   "nav": "Alle",
-   "kind": "sheet",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scrim\"></div><div class=\"sheet\"><div class=\"lh\">Diesen Eintrag löschen?</div><div class=\"say\">„Bad putzen“ und sein Verlauf mit 12 Erledigungen werden endgültig gelöscht.</div><button class=\"wideb btn dgo\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Löschen</button><button class=\"wideb btn\">Abbrechen</button></div>",
-   "body": "<div class=\"lh\">Diesen Eintrag löschen?</div><div class=\"say\">„Bad putzen“ und sein Verlauf mit 12 Erledigungen werden endgültig gelöscht.</div><button class=\"wideb btn dgo\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Löschen</button><button class=\"wideb btn\">Abbrechen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-phone-375.jpg",
+    "phoneDark": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-phone-dark-375.jpg",
+    "wide": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-wide-1440.jpg",
+    "wideDark": "real/todo/items-00000000-0000-7000-8000-000000000111-delete-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Bereiche",
-   "nav": "Bereiche",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lh\">Bereiche</div><div class=\"ls\">Die Bereiche des Haushalts und deine eigenen.</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#home\"/></svg></div><div class=\"g\"><div class=\"rn\">Küche</div><div class=\"rm\">7 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#drop\"/></svg></div><div class=\"g\"><div class=\"rn\">Bad</div><div class=\"rm\">4 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg></div><div class=\"g\"><div class=\"rn\">Garten</div><div class=\"rm\">3 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#home\"/></svg></div><div class=\"g\"><div class=\"rn\">Wohnzimmer</div><div class=\"rm\">5 Einträge</div></div></div><button class=\"addrow\"><span class=\"dot\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg></span>Neuer Bereich</button></div><div class=\"card pad\"><div class=\"ct\">Neuer Bereich</div><label class=\"fld\"><span>Name</span><input value=\"Keller\"></label><div class=\"chips\"><span class=\"chip on\"><svg class=\"ic sm\"><use href=\"#home\"/></svg>Zuhause</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#bolt\"/></svg>Heizung</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg>Garten</span></div><button class=\"btn go\">Anlegen</button></div><button class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Den Bereich entfernen</button></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#clock\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#home\"/></svg></a></nav>",
-   "body": "<div class=\"lh\">Bereiche</div><div class=\"ls\">Die Bereiche des Haushalts und deine eigenen.</div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#home\"/></svg></div><div class=\"g\"><div class=\"rn\">Küche</div><div class=\"rm\">7 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#drop\"/></svg></div><div class=\"g\"><div class=\"rn\">Bad</div><div class=\"rm\">4 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg></div><div class=\"g\"><div class=\"rn\">Garten</div><div class=\"rm\">3 Einträge</div></div></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot\"><svg class=\"ic sm\"><use href=\"#home\"/></svg></div><div class=\"g\"><div class=\"rn\">Wohnzimmer</div><div class=\"rm\">5 Einträge</div></div></div><button class=\"addrow\"><span class=\"dot\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg></span>Neuer Bereich</button></div><div class=\"card pad\"><div class=\"ct\">Neuer Bereich</div><label class=\"fld\"><span>Name</span><input value=\"Keller\"></label><div class=\"chips\"><span class=\"chip on\"><svg class=\"ic sm\"><use href=\"#home\"/></svg>Zuhause</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#bolt\"/></svg>Heizung</span><span class=\"chip\"><svg class=\"ic sm\"><use href=\"#sun\"/></svg>Garten</span></div><button class=\"btn go\">Anlegen</button></div><button class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Den Bereich entfernen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/todo/settings-areas-phone-375.jpg",
+    "phoneDark": "real/todo/settings-areas-phone-dark-375.jpg",
+    "wide": "real/todo/settings-areas-wide-1440.jpg",
+    "wideDark": "real/todo/settings-areas-wide-dark-1440.jpg"
+   }
   }
  ]
 }

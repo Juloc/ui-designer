@@ -250,3 +250,9 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 
 /* owner 2026-12-03: no white sheen on any button */
 .btn.go::after,.btn.dgo::after,.btn::after{content:none!important;animation:none!important}
+
+/* real pages (pictures of the running app in the kit) */
+.realph{overflow-y:auto;scrollbar-width:none}
+.realph .realimg{width:100%;display:block}
+.realwide{max-height:740px;overflow-y:auto;border-radius:24px;box-shadow:var(--sh);scrollbar-width:none}
+.realwide .realimg{width:100%;display:block}

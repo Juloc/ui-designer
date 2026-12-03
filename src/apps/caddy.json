@@ -1,104 +1,113 @@
 {
  "name": "Caddy",
  "brand": "Caddy",
- "icon": "shield",
- "side": [
-  [
-   "home",
-   "Übersicht"
-  ],
-  [
-   "list",
-   "Routen"
-  ],
-  [
-   "globe",
-   "Domains"
-  ],
-  [
-   "key",
-   "Anbieter"
-  ],
-  [
-   "grid",
-   "Apps"
-  ],
-  [
-   "shield",
-   "Schutz"
-  ],
-  [
-   "activity",
-   "Statistik"
-  ],
-  [
-   "sliders",
-   "Einstellungen"
-  ]
- ],
+ "icon": "home",
+ "side": [],
+ "real": true,
  "pages": [
   {
    "name": "Übersicht",
-   "nav": "Übersicht",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lh\">Übersicht</div><div class=\"hero2\"><div class=\"hs\">Der Proxy läuft und antwortet wie eingestellt.</div><div class=\"trio\"><div><b>12</b><span>Routen</span></div><div><b>4</b><span>Domains</span></div><div><b>2</b><span>Gesperrt</span></div></div></div><div class=\"card\"><div class=\"ct\">Wartet auf dich</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">2 Änderungen</div><div class=\"rm\">Route app.example.com, Domain example.com</div></div><span class=\"badge wait\">prüfen</span></div><button class=\"wideb\">Prüfen und anwenden</button></div><div class=\"card\"><div class=\"ct\">Zertifikate</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">*.example.com</div><div class=\"rm\">gültig bis 14. Februar</div></div><span class=\"badge ok\">noch 74 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com</div><div class=\"rm\">wird bestellt</div></div><span class=\"badge wait\">ausstehend</span></div></div><div class=\"card pad\"><div class=\"ct\">Anfragen heute</div><div class=\"bars\"><div style=\"--h:40%\"><i></i><span>Mo</span></div><div style=\"--h:55%\"><i></i><span>Di</span></div><div style=\"--h:35%\"><i></i><span>Mi</span></div><div style=\"--h:70%\"><i></i><span>Do</span></div><div style=\"--h:60%\"><i></i><span>Fr</span></div><div style=\"--h:30%\"><i></i><span>Sa</span></div><div style=\"--h:45%\" class=\"now\"><i></i><span>So</span></div></div></div></div><nav class=\"pill\"><a class=\"on\"><svg class=\"ic\"><use href=\"#home\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lh\">Übersicht</div><div class=\"hero2\"><div class=\"hs\">Der Proxy läuft und antwortet wie eingestellt.</div><div class=\"trio\"><div><b>12</b><span>Routen</span></div><div><b>4</b><span>Domains</span></div><div><b>2</b><span>Gesperrt</span></div></div></div><div class=\"card\"><div class=\"ct\">Wartet auf dich</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#refresh\"/></svg></div><div class=\"g\"><div class=\"rn\">2 Änderungen</div><div class=\"rm\">Route app.example.com, Domain example.com</div></div><span class=\"badge wait\">prüfen</span></div><button class=\"wideb\">Prüfen und anwenden</button></div><div class=\"card\"><div class=\"ct\">Zertifikate</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">*.example.com</div><div class=\"rm\">gültig bis 14. Februar</div></div><span class=\"badge ok\">noch 74 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com</div><div class=\"rm\">wird bestellt</div></div><span class=\"badge wait\">ausstehend</span></div></div><div class=\"card pad\"><div class=\"ct\">Anfragen heute</div><div class=\"bars\"><div style=\"--h:40%\"><i></i><span>Mo</span></div><div style=\"--h:55%\"><i></i><span>Di</span></div><div style=\"--h:35%\"><i></i><span>Mi</span></div><div style=\"--h:70%\"><i></i><span>Do</span></div><div style=\"--h:60%\"><i></i><span>Fr</span></div><div style=\"--h:30%\"><i></i><span>Sa</span></div><div style=\"--h:45%\" class=\"now\"><i></i><span>So</span></div></div></div>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/overview-phone-375.jpg",
+    "phoneDark": "real/caddy/overview-phone-dark-375.jpg",
+    "wide": "real/caddy/overview-wide-1440.jpg",
+    "wideDark": "real/caddy/overview-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Routen",
-   "nav": "Routen",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lhrow\"><div class=\"lh\">Routen</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neue Route</button></div><div class=\"chips\"><span class=\"chip on\">Alle</span><span class=\"chip\">Aus</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">app.example.com</div><div class=\"rm\">Dienst 192.0.2.10:8080 · Wildcard</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com</div><div class=\"rm\">Dienst 192.0.2.11:3000 · mit Anmeldung</div></div><span class=\"badge wait\">Anmeldung</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#arrows\"/></svg></div><div class=\"g\"><div class=\"rn\">alt.example.com</div><div class=\"rm\">Weiterleitung auf app.example.com</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">status.example.com</div><div class=\"rm\">Feste Antwort 200</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">test.example.com</div><div class=\"rm\">Dienst 192.0.2.12:9000</div></div><span class=\"badge no\">aus</span></div></div></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#home\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lhrow\"><div class=\"lh\">Routen</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neue Route</button></div><div class=\"chips\"><span class=\"chip on\">Alle</span><span class=\"chip\">Aus</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">app.example.com</div><div class=\"rm\">Dienst 192.0.2.10:8080 · Wildcard</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#lock\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com</div><div class=\"rm\">Dienst 192.0.2.11:3000 · mit Anmeldung</div></div><span class=\"badge wait\">Anmeldung</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#arrows\"/></svg></div><div class=\"g\"><div class=\"rn\">alt.example.com</div><div class=\"rm\">Weiterleitung auf app.example.com</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">status.example.com</div><div class=\"rm\">Feste Antwort 200</div></div><span class=\"badge ok\">aktiv</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">test.example.com</div><div class=\"rm\">Dienst 192.0.2.12:9000</div></div><span class=\"badge no\">aus</span></div></div>"
-  },
-  {
-   "name": "Route bearbeiten",
-   "nav": "Routen",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Routen</button><div class=\"lh\">app.example.com</div><div class=\"card pad\"><div class=\"ct\">Ziel</div><label class=\"fld\"><span>Adresse des Dienstes</span><input value=\"192.0.2.10\" placeholder=\"\"></label><div class=\"two\"><label class=\"fld\"><span>Port</span><input value=\"8080\" placeholder=\"\"></label><label class=\"fld\"><span>Pfad</span><input value=\"/\" placeholder=\"\"></label></div><div class=\"lv\"><span>HTTPS zum Dienst</span><button class=\"sw\" role=\"switch\" aria-checked=\"false\"></button></div></div><div class=\"card pad\"><div class=\"ct\">Zertifikat</div><div class=\"kv\"><span class=\"k\">Quelle</span><span class=\"v\">Aus dem Wildcard der Domain</span></div><div class=\"kv\"><span class=\"k\">Gültig bis</span><span class=\"v\">14. Februar</span></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg>Alle Zertifikate sind gedeckt.</div></div><div class=\"card pad\"><div class=\"ct\">Schutz</div><div class=\"lv\"><span>Anmeldung verlangen</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Aktiv</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#shield\"/></svg>Nur Konten mit Zugriff öffnen diese Seite.</div></div><button class=\"btn go wideb\">Speichern</button><div class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Route löschen</div></div>",
-   "body": "<div class=\"lh\">app.example.com</div><div class=\"card pad\"><div class=\"ct\">Ziel</div><label class=\"fld\"><span>Adresse des Dienstes</span><input value=\"192.0.2.10\" placeholder=\"\"></label><div class=\"two\"><label class=\"fld\"><span>Port</span><input value=\"8080\" placeholder=\"\"></label><label class=\"fld\"><span>Pfad</span><input value=\"/\" placeholder=\"\"></label></div><div class=\"lv\"><span>HTTPS zum Dienst</span><button class=\"sw\" role=\"switch\" aria-checked=\"false\"></button></div></div><div class=\"card pad\"><div class=\"ct\">Zertifikat</div><div class=\"kv\"><span class=\"k\">Quelle</span><span class=\"v\">Aus dem Wildcard der Domain</span></div><div class=\"kv\"><span class=\"k\">Gültig bis</span><span class=\"v\">14. Februar</span></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#check-circle\"/></svg>Alle Zertifikate sind gedeckt.</div></div><div class=\"card pad\"><div class=\"ct\">Schutz</div><div class=\"lv\"><span>Anmeldung verlangen</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Aktiv</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#shield\"/></svg>Nur Konten mit Zugriff öffnen diese Seite.</div></div><button class=\"btn go wideb\">Speichern</button><div class=\"delrow\"><svg class=\"ic sm\"><use href=\"#trash\"/></svg>Route löschen</div>"
-  },
-  {
-   "name": "Neue Route",
-   "nav": "Routen",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><button class=\"backl\"><svg class=\"ic sm\"><use href=\"#left\"/></svg>Routen</button><div class=\"lh\">Neue Route</div><div class=\"card pad\"><label class=\"fld\"><span>Name</span><input value=\"app\" placeholder=\"\"></label><label class=\"fld\"><span>Domain</span><input value=\"example.com\" placeholder=\"\"></label><div class=\"ct\">Art</div><div class=\"mini\"><button aria-pressed=\"true\">Dienst</button><button aria-pressed=\"false\">Weiterleitung</button><button aria-pressed=\"false\">Antwort</button></div><div class=\"two\"><label class=\"fld\"><span>Adresse des Dienstes</span><input value=\"192.0.2.10\" placeholder=\"\"></label><label class=\"fld\"><span>Port</span><input value=\"8080\" placeholder=\"\"></label></div><div class=\"ct\">Zertifikat</div><div class=\"chips\"><span class=\"chip on\">Aus dem Plan der Domain</span><span class=\"chip\">Eigenes Zertifikat</span></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Der Proxy ändert sich erst beim Anwenden.</div></div><button class=\"btn go wideb\">Route anlegen</button></div>",
-   "body": "<div class=\"lh\">Neue Route</div><div class=\"card pad\"><label class=\"fld\"><span>Name</span><input value=\"app\" placeholder=\"\"></label><label class=\"fld\"><span>Domain</span><input value=\"example.com\" placeholder=\"\"></label><div class=\"ct\">Art</div><div class=\"mini\"><button aria-pressed=\"true\">Dienst</button><button aria-pressed=\"false\">Weiterleitung</button><button aria-pressed=\"false\">Antwort</button></div><div class=\"two\"><label class=\"fld\"><span>Adresse des Dienstes</span><input value=\"192.0.2.10\" placeholder=\"\"></label><label class=\"fld\"><span>Port</span><input value=\"8080\" placeholder=\"\"></label></div><div class=\"ct\">Zertifikat</div><div class=\"chips\"><span class=\"chip on\">Aus dem Plan der Domain</span><span class=\"chip\">Eigenes Zertifikat</span></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Der Proxy ändert sich erst beim Anwenden.</div></div><button class=\"btn go wideb\">Route anlegen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/routes-phone-375.jpg",
+    "phoneDark": "real/caddy/routes-phone-dark-375.jpg",
+    "wide": "real/caddy/routes-wide-1440.jpg",
+    "wideDark": "real/caddy/routes-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Domains",
-   "nav": "Domains",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lhrow\"><div class=\"lh\">Domains</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neue Domain</button></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.com</div><div class=\"rm\">Wildcard · DNS-Nachweis · 7 Routen</div></div><span class=\"badge ok\">noch 74 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.org</div><div class=\"rm\">Einzeln · HTTP-Nachweis · 2 Routen</div></div><span class=\"badge wait\">noch 9 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.net</div><div class=\"rm\">Wildcard · DNS-Nachweis · 0 Routen</div></div><span class=\"badge fail\">abgelaufen</span></div><button class=\"addrow\"><span class=\"dot\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg></span>Neue Domain</button></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#clock\"/></svg>Zuletzt geprüft vor 4 Minuten.</div><button class=\"btn wideb\">Jetzt prüfen</button></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#home\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lhrow\"><div class=\"lh\">Domains</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Neue Domain</button></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot c\"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.com</div><div class=\"rm\">Wildcard · DNS-Nachweis · 7 Routen</div></div><span class=\"badge ok\">noch 74 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.org</div><div class=\"rm\">Einzeln · HTTP-Nachweis · 2 Routen</div></div><span class=\"badge wait\">noch 9 Tage</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">example.net</div><div class=\"rm\">Wildcard · DNS-Nachweis · 0 Routen</div></div><span class=\"badge fail\">abgelaufen</span></div><button class=\"addrow\"><span class=\"dot\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg></span>Neue Domain</button></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#clock\"/></svg>Zuletzt geprüft vor 4 Minuten.</div><button class=\"btn wideb\">Jetzt prüfen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/domains-phone-375.jpg",
+    "phoneDark": "real/caddy/domains-phone-dark-375.jpg",
+    "wide": "real/caddy/domains-wide-1440.jpg",
+    "wideDark": "real/caddy/domains-wide-dark-1440.jpg"
+   }
+  },
+  {
+   "name": "Apps",
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/apps-phone-375.jpg",
+    "phoneDark": "real/caddy/apps-phone-dark-375.jpg",
+    "wide": "real/caddy/apps-wide-1440.jpg",
+    "wideDark": "real/caddy/apps-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Schutz",
-   "nav": "Schutz",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lhrow\"><div class=\"lh\">Schutz</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Sperren</button></div><div class=\"chips\"><span class=\"chip on\">Sperren</span><span class=\"chip\">Vorschläge</span><span class=\"chip\">Ereignisse</span><span class=\"chip\">Regeln</span><span class=\"chip\">Ausnahmen</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">198.51.100.23</div><div class=\"rm\">30 Anfragen pro Minute, 5 Minuten lang</div></div><span class=\"badge danger\">noch 42 Min.</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">203.0.113.77</div><div class=\"rm\">12 Anfragen nach Pfaden, die nur Scanner abfragen</div></div><span class=\"badge danger\">noch 3 Std.</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">192.0.2.99</div><div class=\"rm\">von Hand · Notiz: Test</div></div><span class=\"badge no\">unbefristet</span></div></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Sperren sind kurz und haben ein Ende.</div></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#home\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lhrow\"><div class=\"lh\">Schutz</div><button class=\"btn go\"><svg class=\"ic sm\"><use href=\"#plus\"/></svg>Sperren</button></div><div class=\"chips\"><span class=\"chip on\">Sperren</span><span class=\"chip\">Vorschläge</span><span class=\"chip\">Ereignisse</span><span class=\"chip\">Regeln</span><span class=\"chip\">Ausnahmen</span></div><div class=\"card\"><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">198.51.100.23</div><div class=\"rm\">30 Anfragen pro Minute, 5 Minuten lang</div></div><span class=\"badge danger\">noch 42 Min.</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">203.0.113.77</div><div class=\"rm\">12 Anfragen nach Pfaden, die nur Scanner abfragen</div></div><span class=\"badge danger\">noch 3 Std.</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#shield\"/></svg></div><div class=\"g\"><div class=\"rn\">192.0.2.99</div><div class=\"rm\">von Hand · Notiz: Test</div></div><span class=\"badge no\">unbefristet</span></div></div><div class=\"quiet\"><svg class=\"ic sm\"><use href=\"#info\"/></svg>Sperren sind kurz und haben ein Ende.</div>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/protection-phone-375.jpg",
+    "phoneDark": "real/caddy/protection-phone-dark-375.jpg",
+    "wide": "real/caddy/protection-wide-1440.jpg",
+    "wideDark": "real/caddy/protection-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Statistik",
-   "nav": "Statistik",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lh\">Statistik</div><div class=\"chips\"><span class=\"chip on\">Heute</span><span class=\"chip\">7 Tage</span><span class=\"chip\">30 Tage</span></div><div class=\"hero2\"><div class=\"hs\">Anfragen</div><div class=\"trio\"><div><b>18.420</b><span>Anfragen</span></div><div><b>3.105</b><span>Seitenaufrufe</span></div><div><b>1,2 GB</b><span>Datenmenge</span></div></div></div><div class=\"card\"><div class=\"ct\">Meistgefragte Pfade</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">app.example.com /</div><div class=\"rm\">1.204 Aufrufe</div></div><span class=\"badge ok\">ok</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com /start</div><div class=\"rm\">411 Aufrufe</div></div><span class=\"badge ok\">ok</span></div></div><div class=\"card\"><div class=\"ct\">Lauteste Clients</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">198.51.100.23</div><div class=\"rm\">2.940 Anfragen</div></div><span class=\"badge danger\">gesperrt</span></div></div><div class=\"card pad\"><div class=\"lv\"><span>Meine Zugriffe ausblenden</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Blockierte ausblenden</span><button class=\"sw\" role=\"switch\" aria-checked=\"false\"></button></div></div></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#home\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lh\">Statistik</div><div class=\"chips\"><span class=\"chip on\">Heute</span><span class=\"chip\">7 Tage</span><span class=\"chip\">30 Tage</span></div><div class=\"hero2\"><div class=\"hs\">Anfragen</div><div class=\"trio\"><div><b>18.420</b><span>Anfragen</span></div><div><b>3.105</b><span>Seitenaufrufe</span></div><div><b>1,2 GB</b><span>Datenmenge</span></div></div></div><div class=\"card\"><div class=\"ct\">Meistgefragte Pfade</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">app.example.com /</div><div class=\"rm\">1.204 Aufrufe</div></div><span class=\"badge ok\">ok</span></div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot f\"><svg class=\"ic sm\"><use href=\"#file\"/></svg></div><div class=\"g\"><div class=\"rn\">wiki.example.com /start</div><div class=\"rm\">411 Aufrufe</div></div><span class=\"badge ok\">ok</span></div></div><div class=\"card\"><div class=\"ct\">Lauteste Clients</div><div class=\"row tall\" tabindex=\"0\"><div class=\"dot \"><svg class=\"ic sm\"><use href=\"#globe\"/></svg></div><div class=\"g\"><div class=\"rn\">198.51.100.23</div><div class=\"rm\">2.940 Anfragen</div></div><span class=\"badge danger\">gesperrt</span></div></div><div class=\"card pad\"><div class=\"lv\"><span>Meine Zugriffe ausblenden</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Blockierte ausblenden</span><button class=\"sw\" role=\"switch\" aria-checked=\"false\"></button></div></div>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/statistics-phone-375.jpg",
+    "phoneDark": "real/caddy/statistics-phone-dark-375.jpg",
+    "wide": "real/caddy/statistics-wide-1440.jpg",
+    "wideDark": "real/caddy/statistics-wide-dark-1440.jpg"
+   }
+  },
+  {
+   "name": "Anwenden",
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/apply-phone-375.jpg",
+    "phoneDark": "real/caddy/apply-phone-dark-375.jpg",
+    "wide": "real/caddy/apply-wide-1440.jpg",
+    "wideDark": "real/caddy/apply-wide-dark-1440.jpg"
+   }
   },
   {
    "name": "Einstellungen",
-   "nav": "Einstellungen",
-   "kind": "app",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scroll\"><div class=\"lh\">Einstellungen</div><div class=\"card pad\"><div class=\"ct\">Zertifikate</div><label class=\"fld\"><span>E-Mail für Zertifikate</span><input value=\"admin@example.com\" placeholder=\"\"></label><label class=\"fld\"><span>Adresse dieser App</span><input value=\"caddy.example.com\" placeholder=\"\"></label></div><div class=\"card pad\"><div class=\"ct\">Schutz</div><div class=\"lv\"><span>Tempolimit</span><div class=\"step\"><button>−</button><b>120</b><button>+</button></div></div><div class=\"lv\"><span>Sperrdauer</span><div class=\"mini\"><button aria-pressed=\"false\">15 Min.</button><button aria-pressed=\"true\">1 Std.</button><button aria-pressed=\"false\">1 Tag</button></div></div></div><div class=\"card pad\"><div class=\"ct\">Statistik</div><div class=\"lv\"><span>Zählen</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Einzelanfragen behalten</span><div class=\"step\"><button>−</button><b>14</b><button>+</button></div></div></div><button class=\"btn go wideb\">Speichern</button></div><nav class=\"pill\"><a><svg class=\"ic\"><use href=\"#home\"/></svg></a><a><svg class=\"ic\"><use href=\"#list\"/></svg></a><a><svg class=\"ic\"><use href=\"#globe\"/></svg></a><a><svg class=\"ic\"><use href=\"#shield\"/></svg></a><a class=\"on\"><svg class=\"ic\"><use href=\"#more\"/></svg></a></nav>",
-   "body": "<div class=\"lh\">Einstellungen</div><div class=\"card pad\"><div class=\"ct\">Zertifikate</div><label class=\"fld\"><span>E-Mail für Zertifikate</span><input value=\"admin@example.com\" placeholder=\"\"></label><label class=\"fld\"><span>Adresse dieser App</span><input value=\"caddy.example.com\" placeholder=\"\"></label></div><div class=\"card pad\"><div class=\"ct\">Schutz</div><div class=\"lv\"><span>Tempolimit</span><div class=\"step\"><button>−</button><b>120</b><button>+</button></div></div><div class=\"lv\"><span>Sperrdauer</span><div class=\"mini\"><button aria-pressed=\"false\">15 Min.</button><button aria-pressed=\"true\">1 Std.</button><button aria-pressed=\"false\">1 Tag</button></div></div></div><div class=\"card pad\"><div class=\"ct\">Statistik</div><div class=\"lv\"><span>Zählen</span><button class=\"sw\" role=\"switch\" aria-checked=\"true\"></button></div><div class=\"lv\"><span>Einzelanfragen behalten</span><div class=\"step\"><button>−</button><b>14</b><button>+</button></div></div></div><button class=\"btn go wideb\">Speichern</button>"
-  },
-  {
-   "name": "Nie wieder sperren",
-   "nav": "Schutz",
-   "kind": "sheet",
-   "phone": "<div class=\"sbar\"><span>9:41</span><span>●●●</span></div><div class=\"scrim\"></div><div class=\"sheet\"><div class=\"lh\">Diese Adresse nie wieder sperren?</div><div class=\"say\">198.51.100.23 wird jetzt freigegeben und nicht mehr gesperrt, weder von Hand noch durch eine Regel, bis du sie unter Schutz von der Liste nimmst.</div><button class=\"btn dgo wideb\">Nie wieder sperren</button><button class=\"btn wideb\">Abbrechen</button></div>",
-   "body": "<div class=\"lh\">Diese Adresse nie wieder sperren?</div><div class=\"say\">198.51.100.23 wird jetzt freigegeben und nicht mehr gesperrt, weder von Hand noch durch eine Regel, bis du sie unter Schutz von der Liste nimmst.</div><button class=\"btn dgo wideb\">Nie wieder sperren</button><button class=\"btn wideb\">Abbrechen</button>"
+   "kind": "real",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "img": {
+    "phone": "real/caddy/settings-phone-375.jpg",
+    "phoneDark": "real/caddy/settings-phone-dark-375.jpg",
+    "wide": "real/caddy/settings-wide-1440.jpg",
+    "wideDark": "real/caddy/settings-wide-dark-1440.jpg"
+   }
   }
  ]
 }

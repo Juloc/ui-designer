@@ -15,5 +15,5 @@ html=open(S+'stage.html').read().replace('/*CSS*/',css).replace('<!--SYMS-->',sy
 html=html.replace("const ELS=`"+"`;","")
 page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+html.split('\n',2)[0]+'</head><body>'+html+'</body></html>'
 os.makedirs('site',exist_ok=True); open('site/index.html','w').write(page)
-import shutil; shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True)
+import shutil; shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True); shutil.copytree(S+'real','site/real',dirs_exist_ok=True)
 print('site/index.html',len(page),list(APPS))

@@ -63,6 +63,8 @@ function render(){
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
   const p=PAGES[app][page];
+  if(p.kind==='real'){const dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const I=p.img;
+    st.innerHTML='<div class="pcol"><p class="plabel">Handy · echte Seite</p><div class="phone realph"><img class="realimg" src="'+(dk?I.phoneDark:I.phone)+'" alt=""></div></div><div class="dcol"><p class="plabel">Computer · echte Seite</p><div class="realwide"><img class="realimg" src="'+(dk?I.wideDark:I.wide)+'" alt=""></div></div>';return}
   st.innerHTML='<div class="pcol"><p class="plabel">Handy</p><div class="phone">'+p.phone+'</div></div><div class="dcol"><p class="plabel">Computer</p><div class="dwrap"><div class="dscale"><div class="dframe">'+desk(p)+'</div></div></div></div>';
   st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});
   st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));
@@ -74,7 +76,7 @@ addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
 grp('apps','a',a=>{app=a;page=0;render()});
 grp('view','v',v=>{st.dataset.view=v;fit()});
-grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;kitApply()});
+grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;kitApply();if(PAGES[app]&&PAGES[app][page]&&PAGES[app][page].kind==='real')render()});
 // colour: favourites of all basic colours plus a free picker; sets the accent tokens for every screen
 const FAV=[['Lavendel','#7c5ce6'],['Indigo','#4f46e5'],['Blau','#2f7fd8'],['Himmel','#0ea5e9'],['Cyan','#0891b2'],['Petrol','#0f9488'],
   ['Grün','#2b9a74'],['Limette','#65a30d'],['Gelb','#ca9a04'],['Bernstein','#d97706'],['Orange','#ea580c'],['Rot','#dc2626'],
