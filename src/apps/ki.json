@@ -7,94 +7,59 @@
  "pages": [
   {
    "name": "Übersicht",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/home-phone-375.jpg",
-    "phoneDark": "real/ki/home-phone-dark-375.jpg",
-    "wide": "real/ki/home-wide-1440.jpg",
-    "wideDark": "real/ki/home-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/home.html"
   },
   {
    "name": "Anbieter",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/providers-phone-375.jpg",
-    "phoneDark": "real/ki/providers-phone-dark-375.jpg",
-    "wide": "real/ki/providers-wide-1440.jpg",
-    "wideDark": "real/ki/providers-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/providers.html"
   },
   {
    "name": "Apps",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/apps-phone-375.jpg",
-    "phoneDark": "real/ki/apps-phone-dark-375.jpg",
-    "wide": "real/ki/apps-wide-1440.jpg",
-    "wideDark": "real/ki/apps-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/apps.html"
   },
   {
    "name": "Eine App",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/app-phone-375.jpg",
-    "phoneDark": "real/ki/app-phone-dark-375.jpg",
-    "wide": "real/ki/app-wide-1440.jpg",
-    "wideDark": "real/ki/app-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/app.html"
   },
   {
    "name": "Nutzung",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/usage-phone-375.jpg",
-    "phoneDark": "real/ki/usage-phone-dark-375.jpg",
-    "wide": "real/ki/usage-wide-1440.jpg",
-    "wideDark": "real/ki/usage-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/usage.html"
   },
   {
    "name": "KI-Agenten",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/mcp-phone-375.jpg",
-    "phoneDark": "real/ki/mcp-phone-dark-375.jpg",
-    "wide": "real/ki/mcp-wide-1440.jpg",
-    "wideDark": "real/ki/mcp-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/mcp.html"
   },
   {
    "name": "Personen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/ki/people-phone-375.jpg",
-    "phoneDark": "real/ki/people-phone-dark-375.jpg",
-    "wide": "real/ki/people-wide-1440.jpg",
-    "wideDark": "real/ki/people-wide-dark-1440.jpg"
-   }
+   "src": "live/ki/people.html"
   }
  ]
 }
