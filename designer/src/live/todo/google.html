@@ -4,7 +4,7 @@
 <section class="card pad stack" aria-labelledby="g-conn"><h2 class="ct" id="g-conn">Connection</h2>
 <div class="list"><div class="row"><span class="dot"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#cloud"></use></svg></span><span class="g"><span class="rn">Connected</span><span class="rm">Last sync 2 minutes ago · next in about 5 minutes</span></span><span class="row-end"><span class="badge ok">connected</span></span></div></div>
 <div class="cluster"><button class="btn" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"></use></svg>Sync now</button><button class="btn ghost dgo" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#power"></use></svg>Disconnect</button></div>
-<p class="field-hint">Only your own private items in a linked area are sent. Household items, the history and the numbers never leave Todo. Disconnecting takes Todo's access back at Google; the items and the tasks stay where they are.</p>
+<p class="field-hint">Only your own private items in a linked area are sent. Household items, the history and the numbers never leave Todo. Disconnecting takes Todo's access back at Google; the items and the tasks stay where they are. <a href="privacy.html">Privacy</a></p>
 </section>
 
 <section class="card pad stack" aria-labelledby="g-lists"><h2 class="ct" id="g-lists">Lists to sync</h2>
@@ -59,12 +59,23 @@
 <div class="notice" role="note"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg><div class="notice-text">Google is busy. Todo tries again later (next try in 4 minutes).</div></div>
 </section>
 
-<section class="card pad stack" aria-labelledby="g-admin"><h2 class="ct" id="g-admin">Set up (administrators)</h2>
+<section class="card pad stack" aria-labelledby="g-admin"><h2 class="ct" id="g-admin">Set up Google (administrators)</h2>
+<p class="field-hint">Todo needs the client file of your Google project. In the Google console choose "Download JSON" for the web client and upload that file here. The file is read once; only the id is kept readable.</p>
+<div class="drop"><span class="drop-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#upload"></use></svg></span><p class="drop-title">Upload the client file (.json)</p><p class="drop-hint">One file, the one Google lets you download.</p><label class="btn go"><input type="file" accept=".json,application/json" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#upload"></use></svg>Choose file</label></div>
+<h3 class="ct">After the upload</h3>
+<div class="block vals">
+<div class="row"><span class="g"><span class="rn">Client ID</span><span class="rm">4821&hellip;6f3q.apps.googleusercontent.com</span></span></div>
+<div class="row"><span class="g"><span class="rn">Client secret</span><span class="rm">Never shown again</span></span><span class="row-end"><span class="badge ok">stored, encrypted</span></span></div>
+<div class="row"><span class="g"><span class="rn">Return address</span><span class="rm">https://todo.example.com/google/callback</span></span><span class="row-end"><span class="badge ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>matches this Todo</span></span></div>
+</div>
+<div class="notice warn" role="alert"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#alert"></use></svg><div class="notice-text"><b>The return address does not match.</b> The file lists https://other.example.com/google/callback, but this Todo is at https://todo.example.com. Add this Todo's address as an authorised redirect URI in the Google console, or Google will refuse the sign-in.</div></div>
+<div class="cluster"><button class="btn" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"></use></svg>Replace file</button><button class="btn ghost dgo" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#trash"></use></svg>Remove</button></div>
+<details class="stack"><summary class="field-hint">Or enter the id and secret by hand</summary>
 <form class="stack" onsubmit="return false">
 <div class="field"><label for="g-cid">Client ID</label><input class="input" id="g-cid" type="text" value="" placeholder="from the Google console" autocomplete="off"></div>
 <div class="field"><label for="g-sec">Client secret</label><input class="input" id="g-sec" type="password" value="" autocomplete="off"><p class="field-hint">Stored encrypted and never shown again.</p></div>
-<div class="field"><label for="g-red">Return address to enter in the Google console</label><input class="input" id="g-red" type="text" value="https://todo.example.com/google/callback" readonly></div>
-<div class="cluster"><button class="btn go" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Save</button></div></form>
+<div class="cluster"><button class="btn" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>Save</button></div></form></details>
+<p class="field-hint">Todo's own return address, for the Google console: https://todo.example.com/google/callback</p>
 </section>
 
 <section class="card pad stack" aria-labelledby="g-marks"><h2 class="ct" id="g-marks">Marks on an item</h2>

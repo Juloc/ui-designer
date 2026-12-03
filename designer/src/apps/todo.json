@@ -60,6 +60,14 @@
    "wide": "",
    "body": "",
    "src": "live/todo/google.html"
+  },
+  {
+   "name": "Privacy",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/todo/privacy.html"
   }
  ]
 }
