@@ -17,6 +17,7 @@ page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="vie
 os.makedirs('site',exist_ok=True); open('site/index.html','w').write(page)
 import shutil
 for d in ('site/real','site/live'): shutil.rmtree(d,ignore_errors=True)   # no stale pictures or pages
-shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True); shutil.copytree(S+'real','site/real',dirs_exist_ok=True)
+shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True)
+if os.path.isdir(S+'real'): shutil.copytree(S+'real','site/real',dirs_exist_ok=True)   # pictures: none left, every app page is live
 if os.path.isdir(S+'live'): shutil.copytree(S+'live','site/live',dirs_exist_ok=True)   # live pages (HTML); the kit lies next to them in site/kit
 print('site/index.html',len(page),list(APPS))

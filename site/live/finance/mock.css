@@ -1,0 +1,45 @@
+/* Layout helpers of the Finanzen mocks. Nothing here restyles a kit part. */
+/* Finanzen's accent is neutral: black in light, near white in dark (the kit derives buttons, the active menu entry and the rings from --accent-color) */
+:root { --accent-color: light-dark(oklch(0.2 0 0), oklch(0.97 0 0)); }
+.sprite { position: absolute; }
+/* multicolour (categories, series, shares): ten fixed hues, not derived from the accent; even lightness and chroma, readable in light and dark.
+ * Over-limit stays the kit's danger red (hue 27), so no series sits near it. */
+:root {
+  --cat-0: light-dark(oklch(0.67 0.14 255), oklch(0.78 0.13 255));
+  --cat-1: light-dark(oklch(0.67 0.14 85), oklch(0.78 0.13 85));
+  --cat-2: light-dark(oklch(0.67 0.14 150), oklch(0.78 0.13 150));
+  --cat-3: light-dark(oklch(0.67 0.14 350), oklch(0.78 0.13 350));
+  --cat-4: light-dark(oklch(0.67 0.14 200), oklch(0.78 0.13 200));
+  --cat-5: light-dark(oklch(0.67 0.14 50), oklch(0.78 0.13 50));
+  --cat-6: light-dark(oklch(0.67 0.14 300), oklch(0.78 0.13 300));
+  --cat-7: light-dark(oklch(0.67 0.14 120), oklch(0.78 0.13 120));
+  --cat-8: light-dark(oklch(0.67 0.14 325), oklch(0.78 0.13 325));
+  --cat-9: light-dark(oklch(0.67 0.08 65), oklch(0.78 0.08 65));
+}
+.inc { color: var(--ok); font-weight: 700; }        /* incoming money is green (PAGES.md) */
+.out { color: var(--text); }
+/* a column of cards on a phone, two or three columns on a wide screen */
+.cols { display: grid; gap: var(--s4); grid-template-columns: 1fr; align-items: start; }
+.cols > * { min-width: 0; }
+.cols.stackcards > .stack { display: flex; flex-direction: column; gap: var(--s4); }
+@media (min-width: 900px) {
+  .cols.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols.c32 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .cols.c23 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .span2 { grid-column: span 2; }
+}
+.wide-only { display: none; }
+@media (min-width: 900px) { .wide-only { display: revert; } .phone-only { display: none; } }
+.head2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+.big { font: 600 34px/1.1 var(--font-head, var(--font)); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tail { text-align: right; font-variant-numeric: tabular-nums; }
+.tail .rm { display: block; }
+.cols .card, .cols .panel { margin: 0; }
+.stack > .day-list, .day-list .day-days { display: flex; flex-direction: column; gap: var(--s3); }
+.page-gap { display: flex; flex-direction: column; gap: var(--s4); }
+.mt { margin-top: var(--s3); }
+/* a meter with a category colour fills in it (the kit sets --m-c but a later rule paints the fill with the accent) */
+.meter-row[class*="cat-"] .mfill { background: var(--cat); }
+.meter-row.danger[class*="cat-"] .mfill { background: var(--danger); }     /* over the limit stays the kit's red, never a category colour */
+.row.sub { padding-left: 52px; }

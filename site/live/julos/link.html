@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JulOS - Link an app</title>
+<link rel="stylesheet" href="../../kit/tokens.css">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><a class="brand" href="start.html"><span class="btile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#play"></use></svg></span><b>JulOS</b></a>
+<nav class="nav" aria-label="Places"><a class="nav-item" href="start.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#home"></use></svg><span>Home</span></a><a class="nav-item" href="connections.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#grid"></use></svg><span>Connections</span></a><a class="nav-item" href="files.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#folder"></use></svg><span>Files</span></a><a class="nav-item" href="hosts.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#database"></use></svg><span>Hosts</span></a><a class="nav-item" href="profile.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#user"></use></svg><span>Profile</span></a></nav>
+<nav class="nav nav-foot" aria-label="Places"><a class="nav-item" href="settings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#sliders"></use></svg><span>Settings</span></a></nav>
+<button class="person" type="button"><span class="avatar">A</span><span class="person-name">alex</span><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#more"></use></svg></button></aside>
+<div class="shell-body">
+<header class="shell-head"><a class="head-brand" href="start.html"><span class="btile"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#play"></use></svg></span><b>JulOS</b></a><div class="shell-title" aria-hidden="true">Link an app</div><span class="grow"></span><a class="btn ghost icon-only" href="notifications.html" aria-label="Notifications"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#bell"></use></svg></a><button class="person-button" type="button" aria-label="Account"><span class="avatar">A</span></button></header>
+<main class="shell-main" id="main" tabindex="-1">
+<dialog class="sheet as-page" aria-labelledby="sheet-title" open><div class="sheet-head"><h1 class="sheet-title" id="sheet-title">Link an app</h1><a class="btn ghost icon-only" href="start.html" aria-label="Close" title="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#x"></use></svg></a></div>
+<div class="sheet-body stack">
+<div class="block vals"><div class="bt">The app asks from</div><div class="kv"><span class="k">Address</span><span class="v mono">https://notes.example.com</span></div><div class="kv"><span class="k">Return address</span><span class="v mono">/connect/done</span></div></div>
+<p class="muted">Name as given by the app: &ldquo;Notes&rdquo;. That is only its claim; trust the address above.</p>
+<div class="stack"><span class="field-label">What the app may do</span>
+<label class="check"><input type="checkbox" checked><span>AI through the AI app<br><span class="field-hint">The app gets an entry there with a key of its own and the limits below. You can change this later in the AI app.</span></span></label>
+<label class="check"><input type="checkbox" checked><span>Sign in with JulOS<br><span class="field-hint">Roles the app knows: editor, viewer. You decide who gets which role afterwards in Settings, Security.</span></span></label>
+<label class="check"><input type="checkbox" checked><span>Tools for AI agents (through the AI app)<br><span class="field-hint">The AI app may use the tools of JulOS for this app.</span></span></label>
+<label class="check"><input type="checkbox" checked><span>Messages from the app<br><span class="field-hint">The app may send people with a role in it a message (at most 5 per hour).</span></span></label>
+<label class="check"><input type="checkbox" disabled><span>Bindings<br><span class="field-hint">coming later</span></span></label>
+</div>
+<div class="stack"><span class="field-label">AI limits (tokens, empty: none)</span>
+<div class="sheet-cols"><div class="sheet-col"><div class="field"><label>per day</label><input class="input" inputmode="numeric" value="100000"></div></div><div class="sheet-col"><div class="field"><label>per month</label><input class="input" inputmode="numeric" value="2000000"></div></div></div></div>
+</div>
+<div class="sheet-foot"><div class="sheet-foot-end"><a class="btn ghost" href="start.html">Cancel</a><a class="btn go" href="start.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#check"></use></svg>Link</a></div></div></dialog>
+</main>
+</div>
+<div class="pill"><nav class="shell-tabs" aria-label="Places"><div class="tabs-scroll"><a class="tab" href="start.html" aria-current="page"><span class="tab-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#home"></use></svg></span><span>Home</span></a><a class="tab" href="connections.html"><span class="tab-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#grid"></use></svg></span><span>Connections</span></a><a class="tab" href="files.html"><span class="tab-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#folder"></use></svg></span><span>Files</span></a><a class="tab" href="hosts.html"><span class="tab-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#database"></use></svg></span><span>Hosts</span></a><a class="tab" href="profile.html"><span class="tab-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="../../kit/icons.svg#user"></use></svg></span><span>Profile</span></a></div></nav></div>
+</div>
+</body>
+</html>
