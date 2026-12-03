@@ -7,55 +7,35 @@
  "pages": [
   {
    "name": "Seiten",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/pages/sites-phone-375.jpg",
-    "phoneDark": "real/pages/sites-phone-dark-375.jpg",
-    "wide": "real/pages/sites-wide-1440.jpg",
-    "wideDark": "real/pages/sites-wide-dark-1440.jpg"
-   }
+   "src": "live/pages/sites.html"
   },
   {
    "name": "Seite (Entwurf)",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/pages/site-draft-phone-375.jpg",
-    "phoneDark": "real/pages/site-draft-phone-dark-375.jpg",
-    "wide": "real/pages/site-draft-wide-1440.jpg",
-    "wideDark": "real/pages/site-draft-wide-dark-1440.jpg"
-   }
+   "src": "live/pages/site-draft.html"
   },
   {
    "name": "Seite (live)",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/pages/site-live-phone-375.jpg",
-    "phoneDark": "real/pages/site-live-phone-dark-375.jpg",
-    "wide": "real/pages/site-live-wide-1440.jpg",
-    "wideDark": "real/pages/site-live-wide-dark-1440.jpg"
-   }
+   "src": "live/pages/site-live.html"
   },
   {
    "name": "Einstellungen",
-   "kind": "real",
+   "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "img": {
-    "phone": "real/pages/settings-phone-375.jpg",
-    "phoneDark": "real/pages/settings-phone-dark-375.jpg",
-    "wide": "real/pages/settings-wide-1440.jpg",
-    "wideDark": "real/pages/settings-wide-dark-1440.jpg"
-   }
+   "src": "live/pages/settings.html"
   }
  ]
 }
