@@ -8,19 +8,32 @@ The look of the app family in one place: every part and every screen of every ap
 - **Any colour:** pick one colour and every surface, tag, chart and shadow follows it, as in every app.
 - **Phone and computer side by side**, light and dark.
 - **The real kit:** the parts come from base's look kit, so an approved screen is built exactly as shown.
+- **Private:** you sign in like in every app of the family; nobody else sees the designs.
 
-## Run it
+## Install
 
-It is a static site. Build it and serve the `site` folder with any web server:
+You need Docker with Compose. In the folder of this repository:
 
+```bash
+docker compose up -d --build
 ```
-python3 -I src/build.py
-docker run --rm -p 8109:80 -v "$PWD/site:/usr/share/nginx/html:ro" nginx:1.31.10-alpine
+
+```bash
+docker compose logs app
 ```
 
-Then open `http://<your server>:8109`.
+Open `http://localhost:8080`. At the first start the setup asks for the setup code from the log, then creates the first account
+(password, authenticator app, recovery codes). After signing in you see the stage. There is nothing to configure in files.
+
+For anything but this machine, put a reverse proxy with HTTPS in front and set its address in the app (Settings, Installation, trusted proxies).
+
+**Update:** get the new version of the repository and run `docker compose up -d --build` again.
+
+**Backup:** the accounts are in two volumes, `db` (the database) and `data` (the server's key file). Back up both.
 
 ## More
 
-- [docs/HOW.md](docs/HOW.md): how an app's screens are added.
-- `scripts/deploy.sh <stack-repo>`: build and copy the site into a stack repository for a server.
+- Working on UI Designer, and how an app's screens are added: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/HOW.md](docs/HOW.md)
+- Putting it on a server: [docs/DEPLOY.md](docs/DEPLOY.md)
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- The rules of the app family: [base/RULES.md](base/RULES.md)

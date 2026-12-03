@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>UiDesigner</AssemblyName>
+    <RootNamespace>UiDesigner</RootNamespace>
+    <!-- the entry point has a name of its own, so the tests can reference this project -->
+    <StartupObject>UiDesigner.UiDesignerProgram</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Texts\*.txt" LogicalName="texts/%(Filename)%(Extension)" WithCulture="false" />
+    <!-- the app's own stylesheet: the base links it after its own files when it exists (COLOR-01: the app's colour is one variable in it) -->
+    <EmbeddedResource Include="Assets\app.css" LogicalName="assets/app.css" />
+    <!-- the files beside a page or a part of the app (Pages/Stage/SettingsPage.css, .js): found by the name of the class and linked exactly when that page is shown (design 5.2) -->
+    <EmbeddedResource Include="Pages\**\*.css;Pages\**\*.js" LogicalName="assets/p/%(Filename)%(Extension)" />
+    <!-- the designer: what designer/src/build.py made (the stage, the kit, the live pages) goes beside the app in stage/ and is served behind the session (Pages/Stage/StageFiles.cs).
+         The folder is kept in the repository so a build and the tests need no Python; the Dockerfile and the CI rebuild it from designer/src/ first. -->
+    <Content Include="..\..\designer\site\**\*" Link="stage\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\base\src\Base.Ui\Base.Ui.csproj" />
+    <!-- the accounts (people and sessions) and the settings tables of the base; step 3 and 6 make them services and pages -->
+    <ProjectReference Include="..\..\base\src\Base.Accounts\Base.Accounts.csproj" />
+    <ProjectReference Include="..\..\base\src\Base.Web\Base.Web.csproj" />
+  </ItemGroup>
+</Project>

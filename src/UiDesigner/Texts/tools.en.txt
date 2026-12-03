@@ -1,0 +1,2 @@
+# What a model reads about the tools of this app (TOOL-01). The designer has no tools: it keeps no data and has no services.
+# One line per tool, the key is the name of the tool (the class name in snake case); "tool.argument = text" describes one argument.

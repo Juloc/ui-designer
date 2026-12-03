@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # PostgreSQL for the database tests (each test makes its own schema). A throwaway account for this run only.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: base
+          POSTGRES_USER: base
+          POSTGRES_PASSWORD: ci-throwaway
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U base -d base"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      BASE_TEST_DB: Host=127.0.0.1;Port=5432;Database=base;Username=base;Password=ci-throwaway
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: The stage in the repository is made from its sources
+        run: |
+          python3 -I designer/src/build.py
+          git diff --exit-code --stat -- designer/site || { echo "designer/site is not what designer/src makes: run python3 -I designer/src/build.py and commit it"; exit 1; }
+      - name: Build
+        run: dotnet build UiDesigner.slnx
+      - name: Tests (with database; the page budgets are among them)
+        run: dotnet test --project tests/UiDesigner.Tests/UiDesigner.Tests.csproj --no-build
+      - name: Stack file
+        run: scripts/check-stack.sh
+      - name: Image
+        run: docker build -t ui-designer:ci .

@@ -1,0 +1,273 @@
+/* the stage's own font comes from this server (the kit's file), never from another one; JetBrains Mono and Roboto fall back to the system fonts until their files are added */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url("kit/fonts/InterTightVariable.woff2") format("woff2")}
+/* ===== the design stage: app switcher, options, phone next to computer ===== */
+body{min-height:100%}
+.top,.board{display:none}
+.bar0{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:12px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(var(--bg1),color-mix(in srgb,var(--bg1) 70%,transparent));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg1)}
+.bar0 .in{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.bar0 h1{margin:0 6px 0 0;font-size:20px;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
+.bar0 h1 b{font-weight:700}
+.sw2{display:inline-flex;gap:2px;padding:3px;border-radius:20px;background:var(--soft)}
+.sw2 button{height:32px;padding:0 13px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:color .25s,background .35s var(--spring),box-shadow .35s,transform .25s var(--spring)}
+.sw2 button:active{transform:scale(.94)}
+.sw2 button[aria-pressed="true"]{color:var(--accent);font-weight:600;background:var(--card-solid);box-shadow:0 1px 2px rgba(76,50,170,.1),0 6px 14px -8px rgba(76,50,170,.55)}
+.sw2 button:disabled{opacity:.45;cursor:default}
+.sp0{flex:1}
+.acc0{display:flex;gap:8px}
+.acc0 button{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 3px 8px -3px rgba(0,0,0,.35);transition:transform .3s var(--spring)}
+.acc0 button[aria-pressed="true"]{transform:scale(1.18);box-shadow:0 0 0 3px var(--card-solid),0 0 0 5px var(--accent)}
+.tabs{max-width:1500px;margin:6px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{height:34px;padding:0 15px;border-radius:17px;font-size:13.5px;font-weight:500;color:var(--ink2);background:var(--card);box-shadow:0 1px 2px rgba(76,50,170,.06),0 6px 16px -12px rgba(76,50,170,.45);transition:transform .25s var(--spring),color .25s,background .3s}
+.tabs button:hover{transform:translateY(-1px)}
+.tabs button:active{transform:scale(.95)}
+.tabs button[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 22px -12px rgba(var(--grgb),.8)}
+.stage{max-width:1500px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:28px;align-items:flex-start;justify-content:center}
+.stage .phone{flex:none;width:375px;max-width:100%;margin:0}
+.dwrap{flex:1;min-width:0;position:relative}
+.dscale{width:1180px;height:740px;transform-origin:0 0}
+.dframe{width:1180px;height:740px;border-radius:30px;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 30px 70px -36px var(--glow)}
+.dframe::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 0% 0%,var(--blob1),transparent 70%),radial-gradient(600px 400px at 100% 100%,var(--blob2),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2))}
+.dframe .desk.app{height:100%;border-radius:0;box-shadow:none;margin:0}
+.dframe .main{overflow:auto;scrollbar-width:none}
+.flow{columns:2 360px;column-gap:20px}
+.flow>.lh,.flow>.lhrow,.flow>.agent,.flow>.backl,.flow>.ls,.flow>.chips,.flow>.ttl{column-span:all}
+.flow>.card,.flow>.hero2,.flow>.list,.flow>.wideb,.flow>.btn,.flow>.delrow,.flow>.grp,.flow>.sub{break-inside:avoid;display:block}
+.flow>.btn.go{display:flex;width:100%;margin-bottom:16px}
+.flow>.delrow{display:flex}
+.dframe .bgt{position:absolute;inset:24px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:18px;opacity:.5;filter:blur(1.5px)}
+.dframe .bgt i{border-radius:22px;background:var(--card)}
+.dframe .dlg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:460px;max-height:92%;overflow:auto;scrollbar-width:none;padding:22px 24px;border-radius:28px;background:var(--card-solid);box-shadow:0 30px 80px -30px var(--glow);animation:pop .45s var(--spring)}
+.dframe .scrimd{position:absolute;inset:0;background:var(--scrim)}
+.dframe .toast{position:absolute;right:24px;top:24px;width:360px}
+.dframe .toast .anote{width:100%;margin:0}
+.dlabel{position:absolute;left:0;top:-22px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.plabel{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.pcol{flex:none;display:flex;flex-direction:column;align-items:center}
+.dcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.empty{max-width:560px;margin:40px auto;padding:28px;border-radius:26px;background:var(--card);box-shadow:var(--sh);text-align:center;color:var(--ink2)}
+.empty h2{margin:0 0 6px;color:var(--ink);font-weight:500;letter-spacing:-.02em}
+.empty img{border-radius:16px;margin-top:16px}
+.hist{max-width:1500px;margin:0 auto 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:13px;color:var(--ink2)}
+.hist a{color:var(--accent)}
+.stage[data-view="phone"] .dcol,.stage[data-view="desk"] .pcol{display:none}
+@media (max-width:760px){.bar0 h1{width:100%}.stage{padding-top:12px}}
+/* elements overview */
+.els{max-width:1500px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));columns:3 340px;column-gap:22px}
+.el{break-inside:avoid;margin-bottom:22px}
+.el .card{margin:0}
+.elrow{display:flex;flex-wrap:wrap;gap:10px}
+.elrow .btn{flex:1;min-width:120px;padding:0 16px}
+.pillbox{display:flex;justify-content:center;padding:12px 0}
+.pillbox .pill a.on{color:#fff}
+.resbox{display:flex;align-items:center;gap:16px;padding:16px 18px}
+.big0{width:64px!important;height:64px!important;transform:none!important;opacity:1!important}
+.big0 svg{width:30px!important;height:30px!important}
+.big0 path{stroke-dashoffset:0!important}
+/* colour picker */
+.cbtn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 0 0 3px var(--card-solid),0 6px 14px -6px rgba(var(--grgb),.8);transition:transform .3s var(--spring)}
+.cbtn:active{transform:scale(.9)}
+.cwrap{position:relative}
+.pop{position:absolute;right:0;top:44px;width:268px;padding:14px;border-radius:22px;background:var(--card-solid);box-shadow:0 24px 50px -20px rgba(0,0,0,.45);z-index:30;animation:pop .35s var(--spring)}
+.pop .grid0{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pop .grid0 button{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 3px 8px -3px rgba(0,0,0,.35);transition:transform .25s var(--spring)}
+.pop .grid0 button:hover{transform:scale(1.12)}
+.pop .grid0 button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--card-solid),0 0 0 5px var(--c)}
+.pop .own{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--ink2)}
+.pop input[type=color]{width:44px;height:32px;border:0;border-radius:10px;background:none;padding:0;cursor:pointer}
+.pop .reset{margin-left:auto;font-size:12.5px;color:var(--accent);font-weight:600}
+/* phone width: nothing wider than the screen */
+.sw2{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.sw2::-webkit-scrollbar{display:none}
+.pcol{max-width:100%}
+.stage .phone{width:min(375px,calc(100vw - 32px))}
+.elrow .btn{white-space:nowrap}
+@media (max-width:760px){.stage{flex-direction:column;align-items:center}.dcol{width:100%}}
+
+.ver{display:inline-flex;align-items:center}
+.ver .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ver select{height:32px;padding:0 30px 0 12px;border:0;border-radius:16px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c5ce6' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ver select:focus-visible{outline:none;box-shadow:0 0 0 3px var(--soft),0 0 0 1.5px var(--accent)}
+
+.v0{width:100%;max-width:1500px}
+.v0g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.v0g img{width:100%;border-radius:22px;box-shadow:var(--sh)}
+/* v1.1: calmer gradients, richer tags, colours that follow the chosen hue, steady inputs */
+:root{--g1:#8a70f0;--g2:#7462e6;--c1:#7c5ce6;--c2:#3b82d6;--c3:#2f9a78;--c4:#c2549b;--c5:#d08a2c}
+.sw[aria-checked="true"]{background:var(--accent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -8px var(--glow)!important}
+.bars .now i{background:var(--accent)!important;box-shadow:0 8px 18px -10px var(--glow)!important}
+.mfill{background:var(--accent)!important;box-shadow:none!important}
+.mfill.warnf{background:var(--warn)!important}
+.row:nth-child(3n+2) .mfill:not(.warnf){background:var(--c2)!important}
+.row:nth-child(3n) .mfill:not(.warnf){background:var(--c3)!important}
+.bars div:nth-child(2) i,.bars div:nth-child(5) i{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.bars div:nth-child(3) i,.bars div:nth-child(6) i{background:color-mix(in srgb,var(--c3) 22%,transparent)}
+.badge{background-image:linear-gradient(135deg,rgba(255,255,255,.35),transparent 70%)}
+.badge.wait,.badge.ok,.badge.danger,.badge.gone,.badge.fail{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 16%,transparent)}
+:root[data-theme="dark"] .badge{background-image:linear-gradient(135deg,rgba(255,255,255,.08),transparent 70%)}
+/* inputs keep their look when focused; only a clear ring shows focus */
+.fld input:not([type=range]):focus{background:var(--soft)!important;transform:none!important;box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px var(--accent)!important}
+.rng,.rng:focus,.rng:active{outline:none;border:0;transform:none!important;box-shadow:none!important}
+.rng::-webkit-slider-thumb{transition:box-shadow .2s}
+.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 2px 8px rgba(76,50,170,.35),0 0 0 3px var(--card-solid),0 0 0 5px var(--accent)}
+.rng:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--card-solid),0 0 0 5px var(--accent)}
+.rng:active::-webkit-slider-thumb{transform:none}
+
+/* v1.2: both themes come from the chosen hue: near white or near black with a touch of it; every colour follows */
+:root{--bg1:var(--L-bg1);--bg2:var(--L-bg2);--blob1:var(--L-blob1);--blob2:var(--L-blob2);--card:var(--L-card);--card-solid:var(--L-card-solid);--ink:var(--L-ink);--ink2:var(--L-ink2);--ink3:var(--L-ink3);--accent:var(--L-accent);--soft:var(--L-soft);--glow:var(--L-glow);--line:var(--L-line);--hair:var(--L-hair);--g1:var(--L-g1);--g2:var(--L-g2);--ok:var(--L-ok);--ok-soft:var(--L-ok-soft);--warn:var(--L-warn);--warn-soft:var(--L-warn-soft);--warn-line:var(--L-warn-line);--warn-glow:var(--L-warn-glow);--amber:var(--L-amber);--amber-soft:var(--L-amber-soft);--amber-line:var(--L-amber-line);--c1:var(--L-c1);--c2:var(--L-c2);--c3:var(--L-c3);--c4:var(--L-c4);--c5:var(--L-c5);--todo:var(--L-todo);--todo-soft:var(--L-todo-soft);--todo-line:var(--L-todo-line);--scrim:var(--L-scrim);--frame:var(--L-frame)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:var(--D-bg1);--bg2:var(--D-bg2);--blob1:var(--D-blob1);--blob2:var(--D-blob2);--card:var(--D-card);--card-solid:var(--D-card-solid);--ink:var(--D-ink);--ink2:var(--D-ink2);--ink3:var(--D-ink3);--accent:var(--D-accent);--soft:var(--D-soft);--glow:var(--D-glow);--line:var(--D-line);--hair:var(--D-hair);--g1:var(--D-g1);--g2:var(--D-g2);--ok:var(--D-ok);--ok-soft:var(--D-ok-soft);--warn:var(--D-warn);--warn-soft:var(--D-warn-soft);--warn-line:var(--D-warn-line);--warn-glow:var(--D-warn-glow);--amber:var(--D-amber);--amber-soft:var(--D-amber-soft);--amber-line:var(--D-amber-line);--c1:var(--D-c1);--c2:var(--D-c2);--c3:var(--D-c3);--c4:var(--D-c4);--c5:var(--D-c5);--todo:var(--D-todo);--todo-soft:var(--D-todo-soft);--todo-line:var(--D-todo-line);--scrim:var(--D-scrim);--frame:var(--D-frame);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:var(--D-bg1);--bg2:var(--D-bg2);--blob1:var(--D-blob1);--blob2:var(--D-blob2);--card:var(--D-card);--card-solid:var(--D-card-solid);--ink:var(--D-ink);--ink2:var(--D-ink2);--ink3:var(--D-ink3);--accent:var(--D-accent);--soft:var(--D-soft);--glow:var(--D-glow);--line:var(--D-line);--hair:var(--D-hair);--g1:var(--D-g1);--g2:var(--D-g2);--ok:var(--D-ok);--ok-soft:var(--D-ok-soft);--warn:var(--D-warn);--warn-soft:var(--D-warn-soft);--warn-line:var(--D-warn-line);--warn-glow:var(--D-warn-glow);--amber:var(--D-amber);--amber-soft:var(--D-amber-soft);--amber-line:var(--D-amber-line);--c1:var(--D-c1);--c2:var(--D-c2);--c3:var(--D-c3);--c4:var(--D-c4);--c5:var(--D-c5);--todo:var(--D-todo);--todo-soft:var(--D-todo-soft);--todo-line:var(--D-todo-line);--scrim:var(--D-scrim);--frame:var(--D-frame);color-scheme:dark}
+.btn.dgo{background:linear-gradient(135deg,var(--warn),color-mix(in srgb,var(--warn) 82%,var(--accent)))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 26px -14px var(--warn-glow)!important}
+.apptile.f,.dot.f,.tile.f{color:var(--c4)!important;background:color-mix(in srgb,var(--c4) 12%,transparent)!important}
+.apptile.f{box-shadow:0 0 18px -6px var(--c4)!important}
+.dot.c{color:var(--ok)!important;background:var(--ok-soft)!important}
+.pk .ic,.passkey .ic{color:var(--accent)}
+/* dark: lifted surfaces, no muddy see-through */
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .dlg,:root[data-theme="dark"] .side,:root[data-theme="dark"] .hero2{background:var(--card)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .sheet,:root:not([data-theme="light"]) .dlg,:root:not([data-theme="light"]) .side{background:var(--card)}}
+/* toggles: quicker, with a small squash and a glow pop */
+.sw::after{transition:transform .26s var(--spring),width .12s ease,background .2s,box-shadow .2s!important}
+.sw{transition:background .2s ease,box-shadow .2s!important}
+.sw:active::after{width:31px}
+.sw[aria-checked="true"]::after{box-shadow:0 2px 6px rgba(0,0,0,.25),0 0 0 4px color-mix(in srgb,#fff 18%,transparent)}
+.sw[aria-checked="true"]{animation:swpop .32s var(--spring)}
+@keyframes swpop{40%{transform:scale(1.06)}}
+.mini .thumb{transition:transform .3s var(--spring)!important}
+.mini button{transition:color .15s!important}
+/* ticks: faster draw */
+.ring{transition:transform .38s var(--spring),opacity .2s!important}
+.ring path{transition:stroke-dashoffset .26s ease .12s!important}
+.done h3{transition:opacity .25s .18s,transform .3s var(--spring) .18s!important}
+.done p{transition:opacity .25s .24s,transform .3s var(--spring) .24s!important}
+/* ===== v2: the colour system of finance and Jularr (base 0.x): every token from ONE colour, --ab, with oklch.
+   Surfaces carry only a trace of its hue (near white / near black), lightness is fixed per role, any colour works (black too). ===== */
+:root{--ab:#7c5ce6;
+  --bg1:oklch(from var(--ab) .985 min(c,.008) h);--bg2:oklch(from var(--ab) .965 min(c,.014) calc(h + 25));
+  --blob1:oklch(from var(--ab) .88 min(c,.07) h / .32);--blob2:oklch(from var(--ab) .9 min(c,.06) calc(h - 55) / .22);
+  --card:oklch(1 0 0 / .8);--card-solid:oklch(from var(--ab) .995 min(c,.004) h);
+  --ink:oklch(from var(--ab) .224 min(c,.02) h);--ink2:oklch(from var(--ab) .45 min(c,.03) h);--ink3:oklch(from var(--ab) .66 min(c,.025) h);
+  --accent:oklch(from var(--ab) .49 min(c,.14) h);--soft:oklch(from var(--ab) .55 min(c,.15) h / .11);--glow:oklch(from var(--ab) .55 min(c,.18) h / .34);
+  --line:oklch(from var(--ab) .55 min(c,.15) h / .4);--hair:oklch(from var(--ab) .55 min(c,.12) h / .13);
+  --fill:var(--ab);--fill2:oklch(from var(--ab) calc(l + .05) c calc(h - 6));
+  --on-fill:color(from var(--ab) xyz-d65 calc(clamp(0.0003,(0.1795 - y) * 1000,1) * 0.95047) clamp(0.0003,(0.1795 - y) * 1000,1) calc(clamp(0.0003,(0.1795 - y) * 1000,1) * 1.08883));
+  --shc:oklch(from var(--ab) .42 min(c,.14) h);
+  --sh:0 14px 34px -20px oklch(from var(--shc) l c h / .38),0 2px 8px -4px oklch(from var(--shc) l c h / .14);
+  --ok:oklch(.47 .12 150);--ok-soft:oklch(.6 .12 150 / .13);--warn:oklch(.58 .21 27);--warn-soft:oklch(.62 .2 27 / .11);--warn-line:oklch(.6 .2 27 / .42);--warn-glow:oklch(.6 .2 27 / .34);
+  --amber:oklch(.6 .14 70);--amber-soft:oklch(.75 .15 75 / .16);--amber-line:oklch(.7 .15 75 / .42);
+  --c1:oklch(.66 .17 255);--c2:oklch(.72 .18 150);--c3:oklch(.70 .19 350);--c4:oklch(.64 .19 300);--c5:oklch(.81 .16 78);
+  --todo:var(--c1);--todo-soft:oklch(.66 .17 255 / .11);--todo-line:oklch(.66 .17 255 / .42);--scrim:oklch(from var(--ab) .2 min(c,.03) h / .26)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg1:oklch(from var(--ab) .165 min(c,.02) h);--bg2:oklch(from var(--ab) .19 min(c,.026) calc(h + 25));
+  --blob1:oklch(from var(--ab) .4 min(c,.1) h / .35);--blob2:oklch(from var(--ab) .35 min(c,.08) calc(h - 55) / .25);
+  --card:oklch(from var(--ab) .215 min(c,.024) h);--card-solid:oklch(from var(--ab) .245 min(c,.028) h);
+  --ink:oklch(from var(--ab) .95 min(c,.01) h);--ink2:oklch(from var(--ab) .78 min(c,.03) h);--ink3:oklch(from var(--ab) .58 min(c,.03) h);
+  --accent:oklch(from var(--ab) .82 min(c,.12) h);--soft:oklch(from var(--ab) .8 min(c,.12) h / .14);--glow:oklch(from var(--ab) .7 min(c,.18) h / .5);
+  --line:oklch(from var(--ab) .8 min(c,.12) h / .42);--hair:oklch(from var(--ab) .8 min(c,.1) h / .13);
+  --shc:oklch(from var(--ab) .55 min(c,.2) h);
+  --sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(0 0 0 / .8),0 10px 34px -18px oklch(from var(--shc) l c h / .55);
+  --ok:oklch(.78 .14 150);--ok-soft:oklch(.78 .14 150 / .13);--warn:oklch(.74 .15 27);--warn-soft:oklch(.74 .15 27 / .13);--warn-line:oklch(.74 .15 27 / .45);--warn-glow:oklch(.74 .15 27 / .45);
+  --amber:oklch(.82 .15 80);--amber-soft:oklch(.82 .15 80 / .13);--amber-line:oklch(.82 .15 80 / .45);
+  --c1:oklch(.76 .15 255);--c2:oklch(.80 .17 150);--c3:oklch(.79 .16 350);--c4:oklch(.75 .16 300);--c5:oklch(.87 .15 85);
+  --todo:var(--c1);--todo-soft:oklch(.76 .15 255 / .14);--todo-line:oklch(.76 .15 255 / .45);--scrim:oklch(0 0 0 / .55);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg1:oklch(from var(--ab) .165 min(c,.02) h);--bg2:oklch(from var(--ab) .19 min(c,.026) calc(h + 25));
+  --blob1:oklch(from var(--ab) .4 min(c,.1) h / .35);--blob2:oklch(from var(--ab) .35 min(c,.08) calc(h - 55) / .25);
+  --card:oklch(from var(--ab) .215 min(c,.024) h);--card-solid:oklch(from var(--ab) .245 min(c,.028) h);
+  --ink:oklch(from var(--ab) .95 min(c,.01) h);--ink2:oklch(from var(--ab) .78 min(c,.03) h);--ink3:oklch(from var(--ab) .58 min(c,.03) h);
+  --accent:oklch(from var(--ab) .82 min(c,.12) h);--soft:oklch(from var(--ab) .8 min(c,.12) h / .14);--glow:oklch(from var(--ab) .7 min(c,.18) h / .5);
+  --line:oklch(from var(--ab) .8 min(c,.12) h / .42);--hair:oklch(from var(--ab) .8 min(c,.1) h / .13);
+  --shc:oklch(from var(--ab) .55 min(c,.2) h);
+  --sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(0 0 0 / .8),0 10px 34px -18px oklch(from var(--shc) l c h / .55);
+  --ok:oklch(.78 .14 150);--ok-soft:oklch(.78 .14 150 / .13);--warn:oklch(.74 .15 27);--warn-soft:oklch(.74 .15 27 / .13);--warn-line:oklch(.74 .15 27 / .45);--warn-glow:oklch(.74 .15 27 / .45);
+  --amber:oklch(.82 .15 80);--amber-soft:oklch(.82 .15 80 / .13);--amber-line:oklch(.82 .15 80 / .45);
+  --c1:oklch(.76 .15 255);--c2:oklch(.80 .17 150);--c3:oklch(.79 .16 350);--c4:oklch(.75 .16 300);--c5:oklch(.87 .15 85);
+  --todo:var(--c1);--todo-soft:oklch(.76 .15 255 / .14);--todo-line:oklch(.76 .15 255 / .45);--scrim:oklch(0 0 0 / .55);color-scheme:dark}
+/* fills carry the colour itself and its readable text (black on light colours, white on dark ones) */
+.btn.go,.tabs button[aria-pressed="true"],.pill a.on,.fab,.act.go,.fchip[aria-pressed="true"]{background:linear-gradient(135deg,var(--fill2),var(--fill))!important;color:var(--on-fill)!important;box-shadow:inset 0 1px 0 oklch(1 0 0 / .22),0 12px 26px -12px oklch(from var(--shc) l c h / .65)!important}
+.sw[aria-checked="true"]{background:var(--fill)!important;box-shadow:inset 0 1px 0 oklch(1 0 0 / .18),0 6px 16px -8px oklch(from var(--shc) l c h / .6)!important}
+.sw[aria-checked="true"]::after{box-shadow:0 2px 6px oklch(0 0 0 / .28)!important}
+.mfill{background:var(--fill)!important}
+.bars .now i{background:var(--fill)!important;box-shadow:0 8px 18px -10px oklch(from var(--shc) l c h / .6)!important}
+.bars div:nth-child(n) i{background:var(--soft)}
+.bars .now i{background:var(--fill)!important}
+.row .mfill:not(.warnf){background:var(--fill)!important}
+.dark-3d-fix{}
+/* the slider: looks the same in use; only the knob shows focus, with a ring in the colour; a small dot in its centre */
+.rng{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--fill) var(--p,70%),var(--soft) var(--p,70%))!important;outline:none!important;border:0!important;box-shadow:none!important;margin:10px 0 6px}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 50%,var(--fill) 0 3.5px,oklch(1 0 0) 4.5px);box-shadow:0 2px 7px oklch(from var(--shc) l c h / .35);transition:box-shadow .2s,transform .2s var(--spring)!important;transform:none!important}
+.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 50%,var(--fill) 0 3.5px,#fff 4.5px);box-shadow:0 2px 7px oklch(from var(--shc) l c h / .35)}
+.rng:focus-visible::-webkit-slider-thumb,.rng:active::-webkit-slider-thumb{box-shadow:0 2px 7px oklch(from var(--shc) l c h / .35),0 0 0 5px var(--soft),0 0 0 7px oklch(from var(--shc) l c h / .35)!important}
+.rng:focus-visible::-moz-range-thumb,.rng:active::-moz-range-thumb{box-shadow:0 0 0 5px var(--soft)}
+/* no extra ring around the switch knob; the colour shows it is on */
+.sw:focus-visible{box-shadow:0 0 0 3px var(--soft)!important}
+/* charts: one colour for one series; many colours only for parts of a whole or several lines */
+.donut{display:flex;align-items:center;gap:18px}
+.donut svg{width:120px;height:120px;flex:none}
+.donut circle{fill:none;stroke-width:16;transform:rotate(-90deg);transform-origin:50% 50%}
+.legend{display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.lines svg{width:100%;height:130px;display:block}
+.lines path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* fills stay visible: a very light colour is darkened a little in light, a very dark one lightened in dark (black becomes near white there, like finance) */
+:root{--fill:oklch(from var(--ab) min(l,.8) c h);--fill2:oklch(from var(--fill) calc(l + .05) c calc(h - 6));
+  --on-fill:color(from var(--fill) xyz-d65 calc(clamp(0.0003,(0.1795 - y) * 1000,1) * 0.95047) clamp(0.0003,(0.1795 - y) * 1000,1) calc(clamp(0.0003,(0.1795 - y) * 1000,1) * 1.08883))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fill:oklch(from var(--ab) max(l,.7) c h)}}
+:root[data-theme="dark"]{--fill:oklch(from var(--ab) max(l,.7) c h)}
+.cbtn{background:var(--fill)!important;box-shadow:0 0 0 3px var(--card-solid),0 6px 14px -6px oklch(from var(--shc) l c h / .6)!important}
+/* v2.1: solid icon tiles (no see-through on hover), quiet row hover, one style for add rows, one style for dangerous actions */
+.dot,.apptile,.atile,.tile,.btile{background:color-mix(in oklab,var(--accent) 12%,var(--card-solid))!important;box-shadow:none!important}
+.dot.f,.apptile.f,.tile.f{color:var(--c4)!important;background:color-mix(in oklab,var(--c4) 14%,var(--card-solid))!important}
+.dot.c{color:var(--ok)!important;background:color-mix(in oklab,var(--ok) 14%,var(--card-solid))!important}
+.row:hover{background:color-mix(in oklab,var(--accent) 6%,transparent)!important}
+.row:hover .badge{transform:none!important}
+.row:hover .dot{transform:scale(1.05)}
+.addrow{display:flex!important;align-items:center;gap:12px;min-height:58px;width:calc(100% + 20px)!important;margin:0 -10px!important;padding:6px 10px!important;border-radius:16px;font-weight:600;color:var(--ink)!important;text-align:left;background:none}
+.addrow .dot{color:var(--accent)!important}
+.addrow::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.8px solid var(--ink3);border-top:1.8px solid var(--ink3);transform:rotate(45deg);margin-right:6px;transition:transform .3s var(--spring)}
+.addrow:hover{background:color-mix(in oklab,var(--accent) 6%,transparent)}
+.addrow:hover::after{transform:translateX(3px) rotate(45deg)}
+.addrow:active{transform:scale(.98)}
+/* dangerous actions: always a soft red surface with red text and icon, like the delete row */
+.btn.dgo{background:color-mix(in oklab,var(--warn) 13%,var(--card-solid))!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(.6 .2 27 / .1),0 10px 22px -14px var(--warn-glow)!important}
+.btn.dgo:hover{background:color-mix(in oklab,var(--warn) 18%,var(--card-solid))!important}
+.delrow .dot{color:var(--warn)!important;background:color-mix(in oklab,var(--warn) 13%,var(--card-solid))!important}
+.delrow .rn{color:var(--warn)}
+
+.kitwrap{width:100%;max-width:1500px}
+#kitf{width:100%;height:900px;border:0;border-radius:24px;background:var(--card-solid);box-shadow:var(--sh)}
+/* v2.2 slider knob (owner): white, a soft light shadow tinted with the colour, and in its centre a slight dent in the same white, no colour dot */
+.rng::-webkit-slider-thumb{background:radial-gradient(circle at 50% 50%,oklch(.93 .005 0) 0 4px,oklch(.97 0 0) 5.5px,oklch(1 0 0) 7px)!important;
+  box-shadow:inset 0 1px 1px oklch(1 0 0),0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 1px 2px oklch(from var(--shc) l c h / .12)!important}
+.rng::-webkit-slider-thumb{background-image:radial-gradient(circle at 50% 46%,oklch(.95 .003 0) 0 3px,oklch(.975 0 0) 4.5px,oklch(1 0 0) 6.5px)!important}
+.rng::-moz-range-thumb{background:radial-gradient(circle at 50% 46%,oklch(.95 .003 0) 0 3px,oklch(.975 0 0) 4.5px,#fff 6.5px);box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28)}
+.rng:focus-visible::-webkit-slider-thumb,.rng:active::-webkit-slider-thumb{box-shadow:inset 0 1px 1px oklch(1 0 0),0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)!important}
+.rng:focus-visible::-moz-range-thumb,.rng:active::-moz-range-thumb{box-shadow:0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 0 0 6px var(--soft)}
+/* dark (owner 2026-12-03): the shadows keep this style's own layered values, only their colour is the accent instead of black; the passkey button is calm red glass */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(from var(--accent) calc(l * .55) c h / .55),0 10px 34px -18px oklch(from var(--accent) l c h / .32)}}
+:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .05),0 18px 40px -20px oklch(from var(--accent) calc(l * .55) c h / .55),0 10px 34px -18px oklch(from var(--accent) l c h / .32)}
+:root[data-theme="dark"] .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.dgo{background:oklch(from var(--warn) l c h / .14)!important;color:var(--warn)!important;box-shadow:0 1px 2px oklch(from var(--warn) l c h / .12),0 10px 22px -14px oklch(from var(--warn) l c h / .45)!important}}
+
+/* owner 2026-12-03: no white sheen on any button */
+.btn.go::after,.btn.dgo::after,.btn::after{content:none!important;animation:none!important}
+
+/* real pages (pictures of the running app in the kit) */
+.realph{overflow-y:auto;scrollbar-width:none}
+.realph .realimg{width:100%;display:block}
+.realwide{max-height:740px;overflow-y:auto;border-radius:24px;box-shadow:var(--sh);scrollbar-width:none}
+.realwide .realimg{width:100%;display:block}
+/* owner 2026-12-03: dark shadow C, minimal like B: a black whisper with a faint accent trace; the red glass only a tiny close shadow */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .04),0 12px 30px -22px oklch(0 0 0 / .3),0 8px 24px -18px oklch(from var(--accent) l c h / .06)}
+  :root:not([data-theme="light"]) .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}}
+:root[data-theme="dark"]{--sh:inset 0 1px 0 oklch(1 0 0 / .04),0 12px 30px -22px oklch(0 0 0 / .3),0 8px 24px -18px oklch(from var(--accent) l c h / .06)}
+:root[data-theme="dark"] .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}
+:root[data-theme="dark"]{--glow:oklch(from var(--ab) .7 min(c,.18) h / .25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glow:oklch(from var(--ab) .7 min(c,.18) h / .25)}}
+
+/* live pages: the real page as HTML in a frame (phone 375, computer 1440 scaled), switched by the stage */
+.liveframe{border:0;display:block;background:transparent}
+.livep .liveframe{width:100%;height:100%}
+.lwrap{height:740px;border-radius:24px;overflow:hidden;box-shadow:var(--sh);position:relative}
+.lwrap .liveframe{width:1440px;transform-origin:0 0}

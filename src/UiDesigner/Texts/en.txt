@@ -1,0 +1,2 @@
+# The texts of the designer. The base brings the rest (the door, the account, the people, the settings).
+nav.stage = Stage

@@ -1,0 +1,2 @@
+# Die Texte des Designers. Das Übrige (Tür, Konto, Personen, Einstellungen) bringt die Basis mit.
+nav.stage = Bühne

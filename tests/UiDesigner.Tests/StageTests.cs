@@ -1,0 +1,94 @@
+using System.Net;
+
+namespace UiDesigner.Tests;
+
+/// <summary>
+/// The designer (the stage, the kit and the live pages) is served only behind the session (SEC-03), with the policy that lets its own script run and its live pages
+/// show in frames of its own origin, while the pages of the base keep the strict one (SEC-01, SEC-02). These are the protecting parts; how the stage looks is the
+/// walkthrough's and the eye's part (TEST-01, TEST-02).
+/// </summary>
+public class StageTests
+{
+    private const string LivePage = "/live/todo/home.html";
+
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/kit/demo.html")]
+    [InlineData(LivePage)]
+    [InlineData("/live/todo/assets/missing.css")]
+    public async Task Nothing_of_the_designer_is_public(string path)
+    {
+        await using var kit = await AppKit.StartAsync();
+        var request = new HttpRequestMessage(HttpMethod.Get, path);
+        request.Headers.Add("Accept", "text/html");
+        var response = await kit.Client.SendAsync(request);
+        // a visitor who opens the address is led to the sign-in, a frame or a script is refused; neither carries a byte of the designer
+        Assert.True(response.StatusCode is HttpStatusCode.SeeOther or HttpStatusCode.Unauthorized, $"{path}: {(int)response.StatusCode}");
+        Assert.DoesNotContain("liveframe", await response.Content.ReadAsStringAsync());
+        if (path == "/") Assert.Equal("/sign-in?next=%2F", response.Headers.Location?.OriginalString);
+    }
+
+    [Fact]
+    public async Task A_signed_in_person_gets_the_stage_and_a_live_page_with_the_policy_of_the_designer()
+    {
+        await using var kit = await AppKit.StartAsync();
+        var member = await kit.AddPersonAsync("Test Member", "member");
+
+        var stage = await kit.Client.SendAsync(kit.Get("/", member.Token));
+        Assert.Equal(HttpStatusCode.OK, stage.StatusCode);
+        Assert.StartsWith("text/html", stage.Content.Headers.ContentType?.ToString());
+        var html = await stage.Content.ReadAsStringAsync();
+        Assert.Contains("liveframe", html);                // the stage's script, which shows the live pages in two frames
+        Assert.Contains("\"todo\"", html);                 // the data of the apps is in it
+        var csp = stage.Headers.GetValues("Content-Security-Policy").Single();
+        Assert.Contains("frame-src 'self'", csp);
+        Assert.Contains("frame-ancestors 'self'", csp);
+        Assert.Equal("SAMEORIGIN", stage.Headers.GetValues("X-Frame-Options").Single());
+        var cache = stage.Headers.GetValues("Cache-Control").Single();
+        Assert.True(cache.Contains("private") && cache.Contains("no-cache"), cache);
+
+        // a live frame: the page, the kit and font it asks for, from the same origin
+        var live = await kit.Client.SendAsync(kit.Get(LivePage, member.Token));
+        Assert.Equal(HttpStatusCode.OK, live.StatusCode);
+        var page = await live.Content.ReadAsStringAsync();
+        Assert.Contains("<html", page);
+        var etag = live.Headers.ETag!.ToString();
+        var again = kit.Get(LivePage, member.Token);
+        again.Headers.Add("If-None-Match", etag);
+        Assert.Equal(HttpStatusCode.NotModified, (await kit.Client.SendAsync(again)).StatusCode);
+
+        var kitCss = await kit.Client.SendAsync(kit.Get("/kit/kit.css", member.Token));
+        Assert.Equal(HttpStatusCode.OK, kitCss.StatusCode);
+        Assert.StartsWith("text/css", kitCss.Content.Headers.ContentType?.ToString());
+    }
+
+    [Fact]
+    public async Task The_pages_of_the_base_keep_the_strict_policy()
+    {
+        await using var kit = await AppKit.StartAsync();
+        var admin = await kit.AddPersonAsync("Test Admin", "admin");
+        var settings = await kit.Client.SendAsync(kit.Get("/settings", admin.Token));
+        Assert.Equal(HttpStatusCode.OK, settings.StatusCode);
+        var csp = settings.Headers.GetValues("Content-Security-Policy").Single();
+        Assert.DoesNotContain("unsafe-inline", csp);
+        Assert.Contains("frame-ancestors 'none'", csp);
+        Assert.Equal("DENY", settings.Headers.GetValues("X-Frame-Options").Single());
+    }
+
+    [Theory]
+    [InlineData("/live/../index.html")]
+    [InlineData("/live/%2e%2e/index.html")]
+    [InlineData("/kit/..%2findex.html")]
+    [InlineData("/live/todo")]
+    [InlineData("/live/todo/")]
+    [InlineData("/live/nothing-here.html")]
+    [InlineData("/kit/.hidden")]
+    public async Task Only_files_of_the_designer_are_served(string path)
+    {
+        await using var kit = await AppKit.StartAsync();
+        var admin = await kit.AddPersonAsync("Test Admin", "admin");
+        var response = await kit.Client.SendAsync(kit.Get(path, admin.Token));
+        Assert.True(response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.BadRequest, $"{path}: {(int)response.StatusCode}");
+        Assert.DoesNotContain("liveframe", await response.Content.ReadAsStringAsync());
+    }
+}
