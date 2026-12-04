@@ -2,9 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
-## Unreleased
+## 0.1.2 (2026-12-04)
 
 - Stage: app "Kit 1.5 (Vorschlag)" with live pages of base's kit before and after the seven kit points (preview only).
+- Stage: JulOS mockups (Pixel-style phone home, phone remote desktop, apps store with the open Community store); Kit 1.5 preview with the flat page and the icon on every text button.
 
 ## 0.1.1 (2026-12-03)
 
