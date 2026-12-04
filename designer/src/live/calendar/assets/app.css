@@ -1,2 +1,8 @@
 /* The colour of the calendar is ONE variable (COLOR-01): the angle of the kit's accent, orange. The stage may set --accent-color over it. Nothing else lives here. */
 :root { --accent-hue: 28; }
+
+/* STOPGAP for the base (CODE-07), to be handed to the base chief: a time block of 30 minutes or less (one or two rows) is too low for two lines, so its title was cut off.
+ * Here the title and the time stand on one line, so the title always shows (the calendar's day page, BASE-MOVE section 2). */
+.tg-block.tg-s-1, .tg-block.tg-s-2 { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; line-height: 1; }
+.tg-block.tg-s-1 > span, .tg-block.tg-s-2 > span { flex: none; }
+.tg-week .tg-block.tg-s-1, .tg-week .tg-block.tg-s-2 { padding-block: 0; }
