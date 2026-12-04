@@ -1,0 +1,66 @@
+/* Proposal for base 1.6, mock only: these rules are NOT in the base. Names with a number in the notes of the pages. */
+.grow { flex: 1 1 auto; }
+/* A: rows that change in place */
+.srow .g { min-width: 0; }
+.ctl { margin-top: 8px; max-width: 360px; }
+.ctl .input { width: 100%; }
+.chgmark { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--on-accent-soft); font: 600 11px/1.6 var(--font); vertical-align: 1px; }
+.chev { color: var(--text-2); width: 18px; height: 18px; }
+.a-live .savebar { display: none; }
+.a-live.dirty .savebar { display: flex; }
+@media (max-width: 599px) { .savebar .action-bar-text { display: none; } .savebar .btn { padding-inline: 12px; } }
+.savebar .btn.go { white-space: nowrap; }
+/* B: the settings side menu */
+.nav-sep { height: 1px; margin: 6px 4px; background: var(--hair); }
+.nav-head { padding: 12px 12px 4px; font: 600 11px/1.4 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
+.back-item { font-weight: 600; }
+.pm-name { color: var(--text); font-weight: 650; }
+/* C: the PC density (from 900 px; the phone is left as it is) */
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+.pc-grid > .card { margin: 0; }
+.split-view { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+.pane { position: sticky; top: 16px; }
+.pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pane-title { font: 600 var(--text-l)/1.2 var(--font-head); }
+.crumbs { display: flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 13px; margin-bottom: 4px; }
+.crumbs .icon { width: 14px; height: 14px; }
+.toolbar-pc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px; }
+.toolbar-pc .search { flex: 0 1 320px; }
+@media (min-width: 900px) {
+  .pc .shell-main { padding: 20px 24px 24px; }
+  .pc .page-title { font-size: 26px; }
+  .pc .page-head { margin: 0 0 12px; }
+  .pc { font-size: 14px; }
+  .pc .table.rich { font-size: 13px; }
+  .pc .table.rich td { height: 40px; }
+  .pc .t-name { min-height: 40px; }
+  .pc .table.rich th { padding-block: 10px; }
+  .pc .card, .pc .card.pad { border-radius: 16px; padding: 10px 14px 12px; }
+  .pc .stack { gap: 12px; }
+  .pc .btn { min-height: 32px; font-size: 13px; padding-inline: 12px; }
+  .pc .btn.icon-only { min-width: 32px; }
+  .pc .input, .pc .select { min-height: 32px; }
+  .pc .kv { padding-block: 4px; }
+  .pc .row { min-height: 44px; }
+  .pc .dot:not(.nav-badge) { width: 30px; height: 30px; }
+  .pc .rowmenu { opacity: 0; }
+  .pc .t-row:hover .rowmenu, .pc .t-row:focus-within .rowmenu, .pc .menu-wrap[open] .rowmenu { opacity: 1; }
+  .pc .t-row.selected > td { background: var(--accent-soft); }
+}
+/* the dense table's panel needs no extra look; the "dense" class only marks it */
+/* D: the pill that turns into actions (phone) */
+.danger-tab { color: var(--danger); }
+.danger-tab .icon { stroke: var(--danger); }
+.selection-bar .btn { white-space: nowrap; }
+/* E: an external link, the icon is part of the link */
+.table .t-text a.ext, a.ext { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.18em; border-radius: 4px; }
+.table .t-text a.ext:hover, a.ext:hover { text-decoration-thickness: 2px; }
+a.ext .icon { width: 0.9em; height: 0.9em; flex: none; stroke-width: 2; }
+a.ext:focus-visible, a.ext.is-focus { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.vals .v a.ext { font-weight: 500; }
+
+#leave .sheet-foot-end { justify-content: stretch; }
+@media (max-width: 599px) { #leave .sheet-foot-end { flex-wrap: nowrap; flex-direction: column; align-items: stretch; width: 100%; } #leave .btn { width: 100%; } }
+
+/* the pill starts at its first place (in the settings that is "Zurück") */
+.tab[aria-current="page"] { scroll-initial-target: none; }

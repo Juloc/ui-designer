@@ -1,0 +1,49 @@
+{
+ "name": "Base 1.6 (Vorschlag)",
+ "brand": "Base 1.6",
+ "icon": "home",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "A Einstellungen speichern",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base16/a.html"
+  },
+  {
+   "name": "B Seitenmenü Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base16/b.html"
+  },
+  {
+   "name": "C Breites Layout",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base16/c.html"
+  },
+  {
+   "name": "D Auswahl in Tabellen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base16/d.html"
+  },
+  {
+   "name": "E Externer Link",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base16/e.html"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+/* the mock pages: text, the decision box and the frames */
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+.mk { max-width: 1500px; margin: 0 auto; padding: 24px 16px 64px; }
+.mk-title { font: 400 28px/1.15 var(--font-head); letter-spacing: -0.03em; margin: 0 0 8px; }
+.mk-intro { margin: 0 0 16px; color: var(--text-2); max-width: 72ch; line-height: 1.5; }
+.decide { margin: 0 0 24px; padding: 12px 16px; border-radius: 16px; background: var(--accent-soft); color: var(--on-accent-soft); line-height: 1.45; max-width: 90ch; }
+.mk-sec { margin: 0 0 32px; }
+.mk-h { margin: 0 0 6px; font: 600 12px/1.4 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
+.mk-note { margin: 0 0 12px; color: var(--text-2); font-size: 13px; max-width: 80ch; line-height: 1.5; }
+.frames { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.fb { margin: 0; min-width: 0; }
+.fb figcaption { margin: 0 0 6px; font-size: 12px; color: var(--text-2); max-width: 375px; line-height: 1.4; }
+.fb.wide { flex: 1 1 100%; }
+.fb.wide figcaption { max-width: none; }
+.fb iframe { display: block; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); }
+.fb.phone iframe { max-width: 100%; }
+.fw { overflow-x: auto; overflow-y: hidden; border-radius: 20px; }
+.fw iframe { transform-origin: 0 0; max-width: none; }
+@media (min-width: 1100px) { .fb.wide.half { flex: 1 1 calc(50% - 10px); } }
+.tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+.tabs button { min-height: 40px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 99px; background: none; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--on-accent-soft); border-color: transparent; }
+[hidden] { display: none !important; }

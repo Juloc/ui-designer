@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Breites Layout am Computer</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="mock.css">
+<script src="mock.js" defer></script>
+</head>
+<body>
+<main class="mk"><h1 class="mk-title">C Breites Layout am Computer</h1><p class="mk-intro">Am PC soll es sich wie eine PC-Oberfläche anfühlen, nicht wie ein großes Handy. Das Handy bleibt wie es ist. Zwei Reiter: heute und nachher, je eine Listenseite und eine Detailseite bei 1440 px.</p><div class="decide"><b>Zu entscheiden:</b> Dichte und Schrift am PC: Tabellenzeile 40 px statt 50 px, Tabellenschrift 13 px und Seitentitel 26 px statt 34 px, Abstände 16 px statt 24 px, Seitenrand 24 px statt 32 px. Ja, oder dichter / lockerer?</div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="after">Nachher</button><button role="tab" aria-selected="false" data-tab="before">Heute</button></div><div class="tabpane" data-pane="after"><section class="mk-sec"><h2 class="mk-h">Liste mit Detail daneben</h2><p class="mk-note">Zeilen 40 px, Tabellenschrift 13 px, Körper 14 px, Karten-Abstand 16 px. Das Zeilenmenü öffnet mit dem „⋯“-Knopf (Tab, Eingabe, Pfeile, Esc) und zeigt sich beim Darüberfahren.</p><div class="frames"><figure class="fb wide" data-w="1440" data-h="720"><figcaption>Dichte Tabelle mit echten Spalten, Detailfläche rechts; „⋯“ erscheint beim Darüberfahren oder Fokus, öffnet per Maus und Tastatur</figcaption><div class="fw"><iframe src="f/c-after-list.html" title="Dichte Tabelle mit echten Spalten, Detailfläche rechts; „⋯“ erscheint beim Darüberfahren oder Fokus, öffnet per Maus und Tastatur" width="1440" height="720"></iframe></div></figure></div></section><section class="mk-sec"><h2 class="mk-h">Detailseite in Spalten</h2><div class="frames"><figure class="fb wide" data-w="1440" data-h="760"><figcaption>Karten in einem Raster mit drei Spalten, Brotkrumen, Aktionen oben rechts</figcaption><div class="fw"><iframe src="f/c-after-detail.html" title="Karten in einem Raster mit drei Spalten, Brotkrumen, Aktionen oben rechts" width="1440" height="760"></iframe></div></figure></div></section><section class="mk-sec"><h2 class="mk-h">Handy, wie es ist</h2><div class="frames"><figure class="fb phone"><figcaption>Liste (unverändert)</figcaption><iframe src="f/c-after-list.html" title="Liste (unverändert)" width="375" height="760"></iframe></figure><figure class="fb phone"><figcaption>Detail (unverändert)</figcaption><iframe src="f/c-after-detail.html" title="Detail (unverändert)" width="375" height="760"></iframe></figure></div></section></div><div class="tabpane" data-pane="before" hidden><section class="mk-sec"><h2 class="mk-h">Heute</h2><div class="frames"><figure class="fb wide" data-w="1440" data-h="820"><figcaption>Liste heute: Zeilen 50 px, locker, kein Detail</figcaption><div class="fw"><iframe src="f/c-before-list.html" title="Liste heute: Zeilen 50 px, locker, kein Detail" width="1440" height="820"></iframe></div></figure><figure class="fb wide" data-w="1440" data-h="820"><figcaption>Detail heute: eine schmale Spalte, links angeklebt</figcaption><div class="fw"><iframe src="f/c-before-detail.html" title="Detail heute: eine schmale Spalte, links angeklebt" width="1440" height="820"></iframe></div></figure></div></section></div>
+</main>
+</body>
+</html>
