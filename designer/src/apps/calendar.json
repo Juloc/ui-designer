@@ -78,6 +78,14 @@
    "src": "live/calendar/settings.html"
   },
   {
+   "name": "Kalender (Einstellung)",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/calendar/calendar.html"
+  },
+  {
    "name": "Feste Termine und Geburtstage",
    "kind": "live",
    "phone": "",
