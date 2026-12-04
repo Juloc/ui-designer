@@ -117,6 +117,102 @@
    "phone": "\n      <div class=\"sbar\"><span>9:41</span><span>●●●</span></div>\n      <div class=\"scroll\">\n        <div class=\"agent\"><div class=\"atile\"><svg class=\"ic\"><use href=\"#spark\"/></svg></div><div><div class=\"lh\" style=\"font-size:26px;margin:0\">Claude Code</div><div class=\"ls\" style=\"margin:0\">Laptop · vor 2 Minuten</div></div></div>\n        <div class=\"card\">\n          <div class=\"ct\">Apps</div>\n          <div class=\"lv\"><div class=\"rn\">Todo</div><div class=\"mini\" data-mini><button>Aus</button><button>Lesen</button><button aria-pressed=\"true\">Fragen</button></div></div>\n          <div class=\"lv\"><div class=\"rn\">Dokumente</div><div class=\"mini\" data-mini><button>Aus</button><button aria-pressed=\"true\">Lesen</button><button>Fragen</button></div></div>\n          <div class=\"lv\"><div class=\"rn\">Finanzen</div><div class=\"mini\" data-mini><button aria-pressed=\"true\">Aus</button><button>Lesen</button><button>Fragen</button></div></div>\n        </div>\n        <div class=\"card\">\n          <div class=\"lv\" style=\"border-top:0\"><div class=\"rn\">Vertrauen</div><button class=\"sw\" role=\"switch\" aria-checked=\"false\" onclick=\"this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')\"></button></div>\n          <p class=\"quiet\" style=\"margin:0 0 12px\">Freigegebenes ohne Fragen. Gefährliches fragt immer.</p>\n        </div>\n      </div>\n    ",
    "body": "\n        <div class=\"agent\"><div class=\"atile\"><svg class=\"ic\"><use href=\"#spark\"/></svg></div><div><div class=\"lh\" style=\"font-size:26px;margin:0\">Claude Code</div><div class=\"ls\" style=\"margin:0\">Laptop · vor 2 Minuten</div></div></div>\n        <div class=\"card\">\n          <div class=\"ct\">Apps</div>\n          <div class=\"lv\"><div class=\"rn\">Todo</div><div class=\"mini\" data-mini><button>Aus</button><button>Lesen</button><button aria-pressed=\"true\">Fragen</button></div></div>\n          <div class=\"lv\"><div class=\"rn\">Dokumente</div><div class=\"mini\" data-mini><button>Aus</button><button aria-pressed=\"true\">Lesen</button><button>Fragen</button></div></div>\n          <div class=\"lv\"><div class=\"rn\">Finanzen</div><div class=\"mini\" data-mini><button aria-pressed=\"true\">Aus</button><button>Lesen</button><button>Fragen</button></div></div>\n        </div>\n        <div class=\"card\">\n          <div class=\"lv\" style=\"border-top:0\"><div class=\"rn\">Vertrauen</div><button class=\"sw\" role=\"switch\" aria-checked=\"false\" onclick=\"this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')\"></button></div>\n          <p class=\"quiet\" style=\"margin:0 0 12px\">Freigegebenes ohne Fragen. Gefährliches fragt immer.</p>\n        </div>\n      ",
    "nav": "KI-Anfragen"
+  },
+  {
+   "name": "Handy-Start",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/launcher-home.html"
+  },
+  {
+   "name": "App-Schublade",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/launcher-drawer.html"
+  },
+  {
+   "name": "Symbol-Menü",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/launcher-menu.html"
+  },
+  {
+   "name": "Fernsitzung",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/rdp-session.html"
+  },
+  {
+   "name": "Werkzeugleiste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/rdp-toolbar.html"
+  },
+  {
+   "name": "Fernsitzung-Menü",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/rdp-keys.html"
+  },
+  {
+   "name": "Bibliothek",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/store-library.html"
+  },
+  {
+   "name": "Store",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/store-store.html"
+  },
+  {
+   "name": "Community",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/store-community.html"
+  },
+  {
+   "name": "App-Detail",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/app-detail.html"
+  },
+  {
+   "name": "Installieren",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/store-install.html"
+  },
+  {
+   "name": "Community installieren",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos/store-install-community.html"
   }
  ]
 }
