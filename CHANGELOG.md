@@ -2,6 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## Unreleased
+
+- Stage: app "Kit 1.5 (Vorschlag)" with live pages of base's kit before and after the seven kit points (preview only).
+
 ## 0.1.1 (2026-12-03)
 
 - Base 1.3.1, with the password eye, Copy and Download of the recovery codes, and the big code field back.
