@@ -2,6 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## 0.1.3 (2026-12-04)
+
+- Stage: the Kalender app now shows 13 pages in the look of base's 1.4.0 kit (calendar list with a detail page, words as an entry, fixed dates, access words), phone and computer, light and dark.
+
 ## 0.1.2 (2026-12-04)
 
 - Stage: app "Kit 1.5 (Vorschlag)" with live pages of base's kit before and after the seven kit points (preview only).
