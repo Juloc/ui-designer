@@ -8,3 +8,5 @@ timeline (time rail, block height by duration, now marker); week grid (7 columns
 file drop / upload zone; password reveal field; field error state; file row with actions menu; progress-state chip (asked, cert pending); switch with long hint
 ## caddy
 tab bar; apply step list (check, apply, verify, rollback with states); live log; countdown tag; country list
+## julos (phone launcher, remote desktop, apps store; mock approximations)
+(handed over as designer/src/live/julos/shell-stopgap.css, C-14) phone launcher: 4-column round icon grid, dock, page dots, drawer, raised icon; full-bleed remote session with floating pill toolbar and edge handle. Still missing: swipe-up gesture drawer with A-Z index, anchored long-press menu, star rating, stronger "not checked" mark than a badge

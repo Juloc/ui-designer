@@ -1,0 +1,42 @@
+/* stopgap for kit parts, to hand to base, C-14. Only kit tokens, no literal colours; light and dark come from the tokens.
+   Parts: phone launcher (home, drawer, round icon tile, dock, page dots, raised icon), full-bleed remote session
+   (floating pill toolbar, edge handle). The launcher exists on a phone only. */
+.phone-only { display: block; }
+.wide-note { display: none; }
+@media (min-width: 600px) {
+  .phone-only { display: none; }
+  .wide-note { display: block; padding: var(--s6) var(--s4); }
+}
+
+.launch { display: flex; flex-direction: column; gap: var(--s5); min-height: 100dvh; padding: var(--s7) var(--s4) var(--s5); color: var(--text); background: linear-gradient(180deg, var(--accent-soft), var(--bg) 75%); }
+.launch.drawer { gap: var(--s4); background: var(--bg); }
+.launch.dim { filter: brightness(0.85); }
+.glance b { display: block; font: 400 var(--text-xxl)/1.1 var(--font-head); letter-spacing: -0.03em; }
+.glance span { display: block; margin-top: var(--s1); color: var(--text-2); font-size: var(--text-s); }
+.lgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4) var(--s2); }
+.lapp { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text); text-decoration: none; text-align: center; font-size: var(--text-xs); line-height: 1.2; }
+.ltile { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: var(--r-full); background: var(--surface); color: var(--accent-ink); box-shadow: var(--shadow-card); text-decoration: none; }
+.ltile .icon { width: 26px; height: 26px; }
+.ltile.f { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+.ltile.c { background: var(--ok-soft); color: var(--on-ok-soft); }
+.ldots { display: flex; justify-content: center; gap: 6px; }
+.ldots i { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--line-strong); }
+.ldots i.on { background: var(--text); }
+.lspace { flex: 1 1 auto; }
+.ldock { display: flex; justify-content: space-around; padding: var(--s3); border-radius: var(--r-xl); background: var(--glass); box-shadow: var(--shadow-card); }
+.lswipe { align-self: center; color: var(--text-2); text-decoration: none; }
+.lsearch .input { border-radius: var(--r-full); background: var(--surface); }
+.lletter { font: 600 var(--text-m)/1 var(--font); color: var(--text-2); }
+.lraised { position: fixed; z-index: 41; top: 24dvh; left: 50%; display: flex; flex-direction: column; align-items: center; gap: var(--s2); translate: -50% 0; color: var(--text); font: 600 var(--text-s)/1.2 var(--font); }
+.lraised .ltile { width: 72px; height: 72px; box-shadow: var(--shadow-3); }
+.lraised .ltile .icon { width: 32px; height: 32px; }
+
+.rdp { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, var(--accent-soft), var(--surface-2)); color: var(--text); }
+.rwin { margin: var(--s7) var(--s3) 0; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--shadow-3); overflow: hidden; }
+.rtitle { display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s3); background: var(--surface-2); font-size: var(--text-s); }
+.rwin .mono { margin: 0; padding: var(--s3); }
+.rtask { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); background: var(--glass-strong); font-size: var(--text-xs); }
+.rtask .ltile { width: 36px; height: 36px; box-shadow: none; }
+.rtask .ltile .icon { width: 18px; height: 18px; }
+.rhandle { position: fixed; z-index: 30; right: var(--s2); top: 42%; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-full); background: var(--glass-strong); color: var(--text); box-shadow: var(--shadow-float); backdrop-filter: var(--blur-bar); -webkit-backdrop-filter: var(--blur-bar); }
+.rbar { position: fixed; z-index: 30; left: 50%; bottom: var(--s7); display: flex; gap: var(--s1); padding: var(--s2); translate: -50% 0; border-radius: var(--r-full); background: var(--glass-strong); box-shadow: var(--shadow-float); backdrop-filter: var(--blur-bar); -webkit-backdrop-filter: var(--blur-bar); }
