@@ -68,6 +68,14 @@
    "wide": "",
    "body": "",
    "src": "live/caddy/settings.html"
+  },
+  {
+   "name": "Proxy-Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/caddy/settings-proxy.html"
   }
  ],
  "accent": "#23a6a4"
