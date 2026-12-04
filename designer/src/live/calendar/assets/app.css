@@ -1,0 +1,2 @@
+/* The colour of the calendar is ONE variable (COLOR-01): the angle of the kit's accent, orange. The stage may set --accent-color over it. Nothing else lives here. */
+:root { --accent-hue: 28; }
