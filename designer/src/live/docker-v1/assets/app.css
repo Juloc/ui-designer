@@ -371,3 +371,17 @@
 .dk-extra { display: none; }
 @media (min-width: 1024px) { .dk-extra { display: flex; flex-direction: column; gap: 8px; } }
 .dk-log { font-family: var(--font-mono); }
+
+/* Owner's rule (2026-12-07): no dividing lines. Rows are told apart by a light tint on every second row, panels by their own surface. */
+.table.dense td, .dk-bar, .dk-upd, .dash .mini-list li, .dk-dpanel-h, .dk-strip > div { border-top: 0; border-bottom: 0; border-left: 0; }
+.dk-ln { border-right: 0; background: var(--surface-1); }
+.table.dense tbody tr:nth-child(even) td, .dash .mini-list li:nth-child(even), .dk-upd:nth-child(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.dk-strip { box-shadow: none; gap: 2px; background: none; }
+.dk-strip > div { background: var(--glass); border-radius: 4px; }
+@media (min-width: 1024px) {
+  .shell :is(.card, .panel), .shell .dk-tile { border: 0; box-shadow: 0 0 0 0 transparent; background: var(--glass); }
+  .shell .card-head, .shell .dk-bar, .shell .table.dense th, .shell .table.dense td, .shell .kv, .shell .tabbar { border-top: 0; border-bottom: 0; }
+  .shell .kv:nth-of-type(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+  .shell .kv { padding-inline: 6px; border-radius: 3px; }
+  .shell .tabbar-item { margin-bottom: 0; }
+}
