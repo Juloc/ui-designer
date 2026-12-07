@@ -415,3 +415,9 @@
   .shell .page-actions { flex-wrap: nowrap; white-space: nowrap; }
   .shell .table.dense.tight :is(th, td) { padding-inline: 5px; }
 }
+
+/* Owner (2026-12-07): the state is a soft tag with its icon, no dot. STOPGAP for the base (CODE-07). */
+.dk-state { gap: 4px; padding: 0 7px 0 5px; height: 20px; border-radius: 4px; font-size: 12px; font-weight: 550;
+  background: color-mix(in oklab, var(--c, var(--text-3)) 14%, transparent); color: color-mix(in oklab, var(--c, var(--text-3)) 70%, var(--text)); }
+.dk-state::before { content: none; }
+.dk-state .icon { width: 13px; height: 13px; flex: none; }
