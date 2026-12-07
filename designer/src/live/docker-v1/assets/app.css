@@ -13,7 +13,6 @@
 .table.dense .c-act { width: 1%; text-align: right; }
 .table.dense .c-name a { color: inherit; text-decoration: none; }
 .table.dense .c-name a:hover { text-decoration: underline; }
-.table.dense .badge { font-size: var(--text-xs); }
 .table.dense .btn.sm { min-height: 26px; padding: 0 10px; }
 .table.dense .btn.sm.icon-only { width: 26px; min-width: 26px; }
 .dk-cell { display: inline-flex; align-items: center; gap: 8px; }
@@ -116,7 +115,6 @@
 /* STOPGAP for the base (CODE-07): the phone's "Mehr" menu opens above the tab bar; on a wide screen the side nav holds every place */
 .menu.dk-more[popover] { top: auto; left: auto; right: var(--s3); bottom: calc(var(--pill-h) + var(--s4) + env(safe-area-inset-bottom)); min-width: 220px; }
 .table.dense.tight .v-hide { display: none; }
-.table.dense .badge { min-height: 0; padding: 1px 8px; line-height: 1.5; }
 .table.dense th, .table.dense td { padding-inline: 8px; }
 .table.dense td { height: 32px; }
 .dk-cell .meter { width: 36px; }
@@ -129,15 +127,15 @@
 /* STOPGAP for the base (CODE-07): on a phone a table row is a two-line list row: name and main badge, then one muted line */
 .m2, .m2-t { display: none; }
 @media (max-width: 599px) {
-  .table.dense.m2t.cards td:not(:first-child):not(.c-act) { display: none; }
+  .table.dense.m2t.cards td:not(.c-name):not(.c-act) { display: none; }
   .table.dense.m2t.cards thead { display: none; }
   .table.dense.m2t.cards tr { padding: 9px 44px 9px var(--s3); }
-  .table.dense.m2t.cards td:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s2); padding: 0; font-size: var(--text-m); }
-  .table.dense.m2t.cards td:first-child { text-align: left; justify-items: start; row-gap: 1px; }
-  .table.dense.m2t.cards td:first-child::before { content: none; }
-  .table.dense.m2t.cards td:first-child > .m-orig { display: none; }
-  .table.dense.m2t.cards td:first-child > a, .table.dense.m2t.cards td:first-child > .m2 { display: contents; }
-  .table.dense.m2t.cards td:first-child > a > b, .m2-t { display: block; grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .table.dense.m2t.cards td.c-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s2); padding: 0; font-size: var(--text-m); }
+  .table.dense.m2t.cards td.c-name { text-align: left; justify-items: start; row-gap: 1px; }
+  .table.dense.m2t.cards td.c-name::before { content: none; }
+  .table.dense.m2t.cards td.c-name > .m-orig { display: none; }
+  .table.dense.m2t.cards td.c-name > a, .table.dense.m2t.cards td.c-name > .m2 { display: contents; }
+  .table.dense.m2t.cards td.c-name > a > b, .m2-t { display: block; grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
   .m2 { display: contents; }
   .m2-b { grid-column: 2; grid-row: 1; justify-self: end; }
   .m2-x { grid-column: 1 / -1; display: block; text-align: left; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-size: var(--text-xs); }
@@ -180,7 +178,7 @@
   .dk-upd > summary { padding-block: 6px; }
   .dk-upd > summary .dk-un { flex: 1 1 calc(100% - 24px); }
   .dk-upd > summary .grow { display: none; }
-  .dk-upd > summary > .btn, .dk-upd > summary > .badge.ok { flex: 1 1 100%; justify-content: center; }
+  .dk-upd > summary > .btn, .dk-upd > summary > .dk-state { flex: 1 1 100%; justify-content: center; }
 }
 
 /* STOPGAP for the base (CODE-07): the overview as an admin dashboard (a desktop block and the phone's own markup) */
@@ -243,8 +241,6 @@
 .dk-dpanel-h a:hover { color: var(--text); text-decoration: underline; }
 .shell .dash .table.dense .net { color: var(--text-2); }
 .shell .dash .table.dense :is(th, td) { padding-inline: 5px; }
-.shell .dash .table.dense .badge::before { display: none; }
-.shell .dash .table.dense .badge { padding: 0 6px; }
 .shell .dash .mono { font-size: 11px; letter-spacing: -0.02em; }
 
 /* ============================================================================================
@@ -312,8 +308,6 @@
   .shell .dk-ftable .input, .shell .dk-ftable .select { min-height: 24px; height: 24px; font-size: 12px; border-radius: 4px; }
 
   /* small parts */
-  .shell .badge { min-height: 0; height: 18px; padding: 0 7px; font-size: 11px; line-height: 18px; border-radius: 4px; gap: 4px; }
-  .shell .table.dense .badge { padding: 0 7px; line-height: 18px; }
   .shell .btn { min-height: 28px; height: 28px; padding: 0 10px; border-radius: 5px; font-size: 12.5px; gap: 5px; letter-spacing: 0; }
   .shell .btn.sm { min-height: 28px; height: 28px; padding: 0 10px; border-radius: 5px; font-size: 12.5px; }
   .shell .btn .icon { width: 15px; height: 15px; }
@@ -384,4 +378,40 @@
   .shell .kv:nth-of-type(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
   .shell .kv { padding-inline: 6px; border-radius: 3px; }
   .shell .tabbar-item { margin-bottom: 0; }
+}
+
+/* STOPGAP for the base (CODE-07): calm tags. A state is a dot and plain text, a kind is muted text, an update is an arrow and text; no box, no background. */
+.dk-state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--text); }
+.dk-state::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--text-3)); }
+.dk-state.ok { --c: var(--ok); }
+.dk-state.warn { --c: var(--warn); }
+.dk-state.danger { --c: var(--danger); }
+.dk-state.off { --c: var(--text-3); }
+.dk-kind { color: var(--text-2); }
+.dk-up { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--accent-ink); font-weight: 600; }
+.dk-up .icon { width: 14px; height: 14px; }
+
+/* STOPGAP for the base (CODE-07): row actions and the selection bar of a table, desktop only (a phone reaches them through the row's menu and its own page) */
+.dk-xi, .dk-sel { display: none; }
+.dk-chk { -webkit-appearance: none; appearance: none; position: relative; width: 16px; height: 16px; margin: 0; border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); cursor: pointer; vertical-align: middle; }
+.dk-chk:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dk-chk:checked, .dk-chk:indeterminate { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dk-chk:checked::after { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dk-chk:indeterminate::after { content: ""; position: absolute; left: 3px; top: 7px; width: 10px; height: 2px; background: var(--accent-ink); }
+.dk-chk:focus-visible { outline: none; box-shadow: var(--ring); }
+.table.dense.tight .dk-cell .meter { display: none; }
+.dk-kind + .dk-state { margin-left: 8px; }
+.table.dense .c-sel { width: 1%; padding-right: 0; }
+.table.dense .c-act { white-space: nowrap; }
+.dk-acts { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; margin-right: 2px; }
+.table.dense .c-act b-menu { display: inline-block; vertical-align: middle; }
+@media (min-width: 1024px) {
+  .shell .dk-xi { display: inline-flex; }
+  .shell .dk-sel { display: flex; align-items: center; gap: 6px; padding: 4px 10px; min-height: 36px; background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  .shell .dk-sel .btn { margin: 0; align-self: center; }
+  .shell .dk-sel-n { margin-right: 4px; white-space: nowrap; }
+  .shell .dk-sel .grow { flex: 1; }
+  .shell .table.dense tbody tr.sel > td { background: color-mix(in oklab, var(--accent) 9%, transparent); }
+  .shell .page-actions { flex-wrap: nowrap; white-space: nowrap; }
+  .shell .table.dense.tight :is(th, td) { padding-inline: 5px; }
 }

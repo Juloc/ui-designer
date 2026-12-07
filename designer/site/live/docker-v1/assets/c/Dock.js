@@ -1,4 +1,5 @@
 /* Once, at load, and only an improvement (PAGE-01): the pill scrolls so your place is in the middle; a whole number of a number box counts up. No listener. */
+for (const el of document.querySelectorAll('input[data-part]')) el.indeterminate = true;
 const pill = document.querySelector('.tabs-scroll');
 const here = pill?.querySelector('[aria-current="page"]');
 if (pill && here) pill.scrollLeft = Math.max(0, here.offsetLeft + here.offsetWidth / 2 - pill.clientWidth / 2);
