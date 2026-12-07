@@ -1,0 +1,106 @@
+{
+ "name": "julos-shell",
+ "brand": "JulOS Oberfläche",
+ "icon": "monitor",
+ "side": [],
+ "real": false,
+ "pages": [
+  {
+   "name": "Desktop",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/desktop.html"
+  },
+  {
+   "name": "Start",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/desktop-start.html"
+  },
+  {
+   "name": "Suche",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/desktop-search.html"
+  },
+  {
+   "name": "Mitteilungen und Fenster",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/desktop-notifications.html"
+  },
+  {
+   "name": "Fensterwechsel",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/desktop-switcher.html"
+  },
+  {
+   "name": "Passkeys",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/passkeys.html"
+  },
+  {
+   "name": "Handy: Start",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-home.html"
+  },
+  {
+   "name": "Handy: App-Liste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-drawer.html"
+  },
+  {
+   "name": "Handy: Zuletzt benutzt",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-recents.html"
+  },
+  {
+   "name": "Handy: Mitteilungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-notifications.html"
+  },
+  {
+   "name": "Handy: App-Menü",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-menu.html"
+  },
+  {
+   "name": "Handy: Passkey",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-shell/launcher-passkey.html"
+  }
+ ],
+ "accent": "light-dark(oklch(0.2 0 0), oklch(0.97 0 0))"
+}
