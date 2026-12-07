@@ -1,0 +1,145 @@
+{
+ "name": "docker-v1",
+ "brand": "Docker V1 (Entwurf)",
+ "icon": "grid",
+ "side": [],
+ "real": false,
+ "pages": [
+  {
+   "name": "Übersicht",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/overview.html"
+  },
+  {
+   "name": "Stacks",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stacks.html"
+  },
+  {
+   "name": "Stack",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stack.html"
+  },
+  {
+   "name": "Stack bearbeiten",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stack-edit.html"
+  },
+  {
+   "name": "Unterschied",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stack-diff.html"
+  },
+  {
+   "name": "Versionen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stack-versions.html"
+  },
+  {
+   "name": "Container",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/container.html"
+  },
+  {
+   "name": "Images",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/images.html"
+  },
+  {
+   "name": "Volumes",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/volumes.html"
+  },
+  {
+   "name": "Aufräumen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/cleanup.html"
+  },
+  {
+   "name": "Updates",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/updates.html"
+  },
+  {
+   "name": "Übernahme",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/adopt.html"
+  },
+  {
+   "name": "Installieren",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/install.html"
+  },
+  {
+   "name": "Programm hinzufügen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/add-program.html"
+  },
+  {
+   "name": "Verlauf",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/history.html"
+  },
+  {
+   "name": "Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/settings.html"
+  },
+  {
+   "name": "KI-Anfrage",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/ai-ask.html"
+  }
+ ]
+}

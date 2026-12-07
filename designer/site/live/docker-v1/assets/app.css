@@ -1,0 +1,117 @@
+/* The colour of Docker V1 is ONE variable (COLOR-01): black. The stage may set --accent-color over it. */
+:root { --accent-color: light-dark(#141414, #ededed); }
+
+/* ---- STOPGAPS for the base (CODE-07): a dense desktop admin layer. Each rule uses kit tokens only. ---- */
+
+/* STOPGAP for the base (CODE-07): a dense table (small rows, many columns); on a phone it is the kit's .cards with the less important columns left out */
+.table.dense { font-size: var(--text-s); }
+.table.dense th { padding: 7px 10px; font-size: var(--text-xs); }
+.table.dense td { padding: 0 10px; height: 34px; border-top: 1px solid var(--hair); white-space: nowrap; }
+.table.dense tbody tr:hover > td { background: color-mix(in oklab, var(--accent) 6%, transparent); }
+.table.dense :is(th, td):first-child { padding-left: 14px; }
+.table.dense :is(th, td):last-child { padding-right: 10px; }
+.table.dense .c-act { width: 1%; text-align: right; }
+.table.dense .c-name a { color: inherit; text-decoration: none; }
+.table.dense .c-name a:hover { text-decoration: underline; }
+.table.dense .badge { font-size: var(--text-xs); }
+.table.dense .btn.sm { min-height: 26px; padding: 0 10px; }
+.table.dense .btn.sm.icon-only { width: 26px; min-width: 26px; }
+.dk-cell { display: inline-flex; align-items: center; gap: 8px; }
+.dk-cell > span:first-child { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.dk-cell .meter { width: 44px; height: 4px; margin: 0; flex: none; }
+.dk-cell.danger .mfill { background: var(--danger); }
+.dk-who { display: inline-flex; align-items: center; gap: 6px; }
+.dk-who .icon { width: 14px; height: 14px; color: var(--text-2); }
+
+/* STOPGAP for the base (CODE-07): the bar over a table: search, filter chips, buttons in one row */
+.dk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: 8px 14px; border-bottom: 1px solid var(--hair); }
+.dk-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.dk-search { flex: 0 1 260px; min-width: 160px; }
+.dk-search .input { min-height: 32px; width: 100%; }
+.dk-bar .chips { margin: 0; }
+.dk-bar .btn.sm { min-height: 30px; }
+
+/* STOPGAP for the base (CODE-07): two columns on a desktop (main and side), one on a phone */
+.dk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.dk-grid > .stack { min-width: 0; gap: var(--s3); }
+.dk-three { display: grid; grid-template-columns: 1fr; gap: var(--s4); align-items: start; }
+.dk-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+@media (min-width: 900px) {
+  .dk-grid { grid-template-columns: minmax(0, 1fr) 340px; }
+  .dk-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shell-main { padding-block: var(--s4); }
+  .page.stack { gap: var(--s3); }
+  .card.pad { padding: var(--s3) var(--s4); }
+}
+@media (min-width: 1200px) { .dk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dk-only-m { display: none; }
+@media (max-width: 899px) { .dk-only-d { display: none; } .dk-only-m { display: contents; } }
+@media (max-width: 599px) {
+  .dk-two { grid-template-columns: 1fr; }
+  .table.dense.cards td.m-hide, .table.dense.cards th.m-hide { display: none; }
+  .table.dense.cards tr { position: relative; padding: 10px 44px 10px var(--s3); }
+  .table.dense.cards td { height: auto; padding: 2px 0; white-space: normal; border: 0; }
+  .table.dense.cards td.c-name { justify-content: flex-start; font-size: var(--text-m); }
+  .table.dense.cards td.c-name::before, .table.dense.cards td.c-act::before { content: none; }
+  .table.dense.cards td.c-act { position: absolute; top: 6px; right: 6px; width: auto; padding: 0; }
+  .table.dense.cards td.c-act:has(.btn:not(.icon-only)) { position: static; justify-content: flex-start; padding-top: 6px; }
+  .dk-bar { padding: 8px 10px; }
+  .dk-search { flex: 1 1 100%; }
+}
+
+/* STOPGAP for the base (CODE-07): five compact number tiles */
+.dk-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+.dk-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px var(--s3); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--glass); }
+.dk-tile b { font: 700 var(--text-xl, 1.6rem)/1.15 var(--font); font-variant-numeric: tabular-nums; }
+.dk-tile.d b { color: var(--danger); }
+.dk-tile.w b { color: var(--warn); }
+@media (max-width: 599px) { .dk-tiles { grid-template-columns: repeat(2, 1fr); } .dk-tile:last-child { grid-column: 1 / -1; } }
+.notice > .btn { flex: none; margin-left: auto; }
+
+/* STOPGAP for the base (CODE-07): small bars and sparkline for the load */
+.dk-bars { height: 36px; gap: 2px; padding: 0; margin-bottom: var(--s2); }
+.dk-bars > div { gap: 0; }
+.dk-spark { width: 100%; height: 30px; }
+
+/* STOPGAP for the base (CODE-07): the log, the code editor, the diff and a read-only code box */
+.dk-log { max-height: 560px; overflow: auto; padding: 6px 0; font-size: 12px; line-height: 1.55; background: var(--surface-1); }
+.dk-ll { display: grid; grid-template-columns: 64px 54px minmax(0, 1fr); gap: 8px; padding: 0 14px; }
+.dk-ll:hover { background: var(--surface-2); }
+.dk-lt, .dk-lv { color: var(--text-2); }
+.dk-ll.w .dk-lv, .dk-ll.w .dk-lm { color: var(--warn); }
+.dk-ll.e { background: var(--danger-soft); }
+.dk-ll.e .dk-lv, .dk-ll.e .dk-lm { color: var(--danger); }
+.dk-lm { overflow-wrap: anywhere; }
+@media (max-width: 599px) { .dk-ll { grid-template-columns: 56px minmax(0, 1fr); } .dk-lv { display: none; } .dk-log { max-height: 420px; } }
+.dk-editor { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--surface-1); }
+.dk-ln { margin: 0; padding: var(--s3) 10px var(--s3) 14px; text-align: right; color: var(--text-3); font: 12px/1.6 var(--font-mono); border-right: 1px solid var(--hair); user-select: none; }
+.dk-code { font: 12px/1.6 var(--font-mono); white-space: pre; overflow: auto; }
+.dk-editor .dk-code { min-height: 0; border: 0; border-radius: 0; background: none; padding: var(--s3) 14px; resize: none; }
+.dk-diff { font-size: 12px; line-height: 1.6; padding: 6px 0; overflow-x: auto; }
+.dk-dl { display: grid; grid-template-columns: 40px 18px minmax(0, 1fr); white-space: pre; }
+.dk-dn { color: var(--text-3); text-align: right; padding-right: 10px; }
+.dk-dl.add { background: var(--ok-soft); }
+.dk-dl.del { background: var(--danger-soft); }
+.dk-dl.add .dk-dm { color: var(--ok); }
+.dk-dl.del .dk-dm { color: var(--danger); }
+.dk-code-ro { margin: 0; padding: var(--s3); border-radius: var(--r-m); background: var(--surface-1); font-size: 12px; line-height: 1.6; overflow-x: auto; }
+.dk-notes { margin: 0 0 var(--s2); padding: var(--s2) var(--s3); background: var(--surface-1); border-radius: var(--r-m); font: 12px/1.6 var(--font-mono); white-space: pre-wrap; }
+
+/* STOPGAP for the base (CODE-07): an update row that opens its release notes */
+.dk-ulist > li { padding: 0; }
+.dk-upd { padding: 6px 14px; border-top: 1px solid var(--hair); }
+.dk-upd > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-height: 34px; cursor: pointer; list-style: none; }
+.dk-upd > summary::-webkit-details-marker { display: none; }
+.dk-upd > summary::before { content: "›"; color: var(--text-2); transition: rotate 0.15s; }
+.dk-upd[open] > summary::before { rotate: 90deg; }
+.dk-upd > .field-hint { padding-inline: 0; }
+
+/* STOPGAP for the base (CODE-07): the phone's "Mehr" menu opens above the tab bar; on a wide screen the side nav holds every place */
+.menu.dk-more[popover] { top: auto; left: auto; right: var(--s3); bottom: calc(var(--pill-h) + var(--s4) + env(safe-area-inset-bottom)); min-width: 220px; }
+.table.dense.tight .v-hide { display: none; }
+.table.dense .badge { min-height: 0; padding: 1px 8px; line-height: 1.5; }
+.table.dense th, .table.dense td { padding-inline: 8px; }
+.table.dense td { height: 32px; }
+.dk-cell .meter { width: 36px; }
+.table.dense .btn.sm.icon-only { padding: 0; width: 28px; min-width: 28px; }
+.check .field-hint, .switch-text .field-hint { white-space: normal; overflow: visible; text-overflow: clip; }
