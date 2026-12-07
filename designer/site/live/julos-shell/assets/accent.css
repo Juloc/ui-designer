@@ -1,0 +1,2 @@
+/* the colour of this app (COLOR-01): black; the stage sets its own from apps/julos-shell.json */
+:root { --accent-color: light-dark(oklch(0.2 0 0), oklch(0.97 0 0)); }
