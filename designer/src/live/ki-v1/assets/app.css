@@ -441,3 +441,8 @@
 @media (max-width: 1023px) { .table.dense .dk-acts.dk-xi { display: none; } }
 @media (max-width: 599px) { .table.req.m2t.cards tr { padding-right: var(--s3); } .table.req.m2t.cards td.c-act:has(.btn:not(.icon-only)) { position: static; padding: 6px 0 0; } }
 @media (max-width: 599px) { .notice:has(> .btn) { flex-wrap: wrap; } .notice:has(> .btn) .notice-text { flex: 1 1 calc(100% - 40px); } .notice:has(> .btn) > .btn { margin-left: 0; width: 100%; justify-content: center; } }
+/* phone: the zebra tint covers the whole stacked row, not only its cells */
+@media (max-width: 599px) {
+  .table.dense tbody tr:nth-child(even) { background: color-mix(in oklab, var(--text) 6%, transparent); border-radius: 8px; }
+  .table.dense tbody tr:nth-child(even) > td { background: transparent; }
+}
