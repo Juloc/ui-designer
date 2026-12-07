@@ -38,6 +38,14 @@
    "src": "live/docker-v1/stack-edit.html"
   },
   {
+   "name": "Stack als Text",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/stack-edit-text.html"
+  },
+  {
    "name": "Unterschied",
    "kind": "live",
    "phone": "",
@@ -60,6 +68,14 @@
    "wide": "",
    "body": "",
    "src": "live/docker-v1/container.html"
+  },
+  {
+   "name": "Terminal",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v1/terminal.html"
   },
   {
    "name": "Images",

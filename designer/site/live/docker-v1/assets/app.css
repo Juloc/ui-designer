@@ -65,12 +65,19 @@
 .dk-tile b { font: 700 var(--text-xl, 1.6rem)/1.15 var(--font); font-variant-numeric: tabular-nums; }
 .dk-tile.d b { color: var(--danger); }
 .dk-tile.w b { color: var(--warn); }
-@media (max-width: 599px) { .dk-tiles { grid-template-columns: repeat(2, 1fr); } .dk-tile:last-child { grid-column: 1 / -1; } }
+/* phone: one low strip that scrolls sideways, so the fifth tile is not alone on a row */
+@media (max-width: 599px) {
+  .dk-tiles { display: flex; overflow-x: auto; gap: var(--s2); margin-inline: calc(var(--s3) * -1); padding-inline: var(--s3); scroll-snap-type: x proximity; scrollbar-width: none; }
+  .dk-tile { flex: 0 0 132px; padding: 8px var(--s3); scroll-snap-align: start; }
+  .dk-tile b { font-size: 1.35rem; }
+  .dk-tile .rm:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .notice > .btn { flex: none; margin-left: auto; }
 
 /* STOPGAP for the base (CODE-07): small bars and sparkline for the load */
-.dk-bars { height: 36px; gap: 2px; padding: 0; margin-bottom: var(--s2); }
-.dk-bars > div { gap: 0; }
+.dk-bars { height: 28px; gap: 3px; padding: 0; margin-bottom: var(--s2); align-items: flex-end; }
+.dk-bars > div { gap: 0; justify-content: flex-end; }
+.dk-bars i { height: var(--h, 40%); border-radius: 1px 1px 0 0; animation: none; }
 .dk-spark { width: 100%; height: 30px; }
 
 /* STOPGAP for the base (CODE-07): the log, the code editor, the diff and a read-only code box */
@@ -115,3 +122,63 @@
 .dk-cell .meter { width: 36px; }
 .table.dense .btn.sm.icon-only { padding: 0; width: 28px; min-width: 28px; }
 .check .field-hint, .switch-text .field-hint { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* the stray dot: the kit draws the empty .pill frame as a 12px bubble on a wide screen; there it is only a frame */
+@media (min-width: 900px) { .pill:not(:has(.pill-act)) { display: none; } }
+
+/* STOPGAP for the base (CODE-07): on a phone a table row is a two-line list row: name and main badge, then one muted line */
+.m2, .m2-t { display: none; }
+@media (max-width: 599px) {
+  .table.dense.m2t.cards td:not(:first-child):not(.c-act) { display: none; }
+  .table.dense.m2t.cards thead { display: none; }
+  .table.dense.m2t.cards tr { padding: 9px 44px 9px var(--s3); }
+  .table.dense.m2t.cards td:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s2); padding: 0; font-size: var(--text-m); }
+  .table.dense.m2t.cards td:first-child { text-align: left; justify-items: start; row-gap: 1px; }
+  .table.dense.m2t.cards td:first-child::before { content: none; }
+  .table.dense.m2t.cards td:first-child > .m-orig { display: none; }
+  .table.dense.m2t.cards td:first-child > a, .table.dense.m2t.cards td:first-child > .m2 { display: contents; }
+  .table.dense.m2t.cards td:first-child > a > b, .m2-t { display: block; grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+  .m2 { display: contents; }
+  .m2-b { grid-column: 2; grid-row: 1; justify-self: end; }
+  .m2-x { grid-column: 1 / -1; display: block; text-align: left; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-size: var(--text-xs); }
+  .table.dense.m2t.cards td.c-act:has(.btn:not(.icon-only)) { position: absolute; top: 6px; right: 6px; padding: 0; }
+  /* the overview reads "needs a look" first, then the stacks, then the load */
+  .dk-grid.ov { display: flex; flex-direction: column; align-items: stretch; gap: var(--s3); }
+  .dk-grid.ov > .stack { display: contents; }
+  .ov-need { order: 1; } .ov-list { order: 2; } .ov-load { order: 3; }
+}
+
+/* STOPGAP for the base (CODE-07): the terminal of a container (dark area, prompt, input line) */
+.dk-term { min-height: 380px; padding: var(--s3) 14px; background: var(--log-bg); color: var(--log-ink); font: 13px/1.6 var(--font-mono); overflow-x: auto; }
+.dk-tl { white-space: pre; }
+.dk-to { color: var(--log-dim); }
+.dk-tp { color: var(--screen-ok); }
+.dk-tin { display: flex; align-items: center; }
+.dk-tinput { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; padding: 0; }
+.dk-tinput::placeholder { color: var(--log-dim); }
+.dk-caret { display: none; }
+@media (max-width: 599px) { .dk-term { min-height: 320px; font-size: 12px; } }
+
+/* STOPGAP for the base (CODE-07): the form to edit a stack file (tabs Formular | Text, small tables with an add row) */
+.dk-tabs { margin: 0; }
+.dk-sub { display: flex; flex-direction: column; gap: var(--s2); }
+.dk-h3 { margin: 0; font: 600 var(--text-s)/1.3 var(--font); color: var(--text-2); }
+.dk-ftable .input, .dk-ftable .select { min-height: 30px; height: 30px; padding-block: 0; font-size: var(--text-s); width: 100%; min-width: 64px; }
+.dk-ftable .dk-addrow td { background: var(--surface-1); }
+.dk-ftable .btn.sm { min-height: 26px; }
+.dk-ftable td { white-space: nowrap; }
+.dk-tabs { align-self: flex-start; }
+.dk-sub { margin-top: var(--s3); }
+
+.dk-ftable .btn.sm.icon-only { width: 28px; min-width: 28px; padding: 0; }
+.dk-ftable .input, .dk-ftable .select { min-width: 0; }
+.dk-ftable .select { padding-inline: 8px; }
+.dk-term { min-height: 480px; }
+.dk-cmp { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); padding: var(--s3) 14px; }
+.dk-cmp .field { flex: 0 1 160px; }
+@media (max-width: 599px) {
+  .dk-upd > summary { padding-block: 6px; }
+  .dk-upd > summary .dk-un { flex: 1 1 calc(100% - 24px); }
+  .dk-upd > summary .grow { display: none; }
+  .dk-upd > summary > .btn, .dk-upd > summary > .badge.ok { flex: 1 1 100%; justify-content: center; }
+}
