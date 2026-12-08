@@ -1,0 +1,72 @@
+# UI rules of the app family
+
+The one place for how every app of the family looks and behaves. **Binding for every chat that builds, changes or draws a screen** (base, every app, JulOS, mockups). The owner's word on the look is written here the same day, with the date; nothing about the look lives only in a chat.
+
+- **Status:** draft of 2026-12-08, shown to the owner as the page "UI-Regelbuch" (project files `design/ui-regelbuch/`). The owner: "sieht gut aus", not yet checked rule by rule. Rules marked *owner* are his own words; rules marked *proposal* turn his criticism into a rule and stand until he changes them.
+- **After his check** the rules go into base `docs/RULES.md` as `UI-xx` with their tests and walkthrough checks; this file stays the readable source and the log.
+- **How to keep it:** every time the owner says something about the look, add a line to the log at the end (date, his words in short, which rule it changes) and change the rule in the same commit. A rule is never dropped silently.
+- Phone style is the base's (an Android/iOS mix with our own touch) and stays. The computer is equally important and must feel like a real desktop program.
+
+## A. Basics
+
+- **A1 (owner, 8 Dec)** One look for all apps: graphite, black and white. Colour only for states: green runs, yellow warning, red fault.
+- **A2 (owner, 6 + 8 Dec)** Computer dense like a desktop program; phone as today (Android/iOS mix). Both are drawn and checked, neither is an afterthought.
+- **A3 (owner, 8 Dec)** A little airier, but never empty: air between groups, not inside them; no half-empty card.
+- **A4 (proposal)** Fixed spacing steps only: 4, 8, 12, 16, 24, 32 px. No free value anywhere, also not in an app.
+- **A5 (proposal)** One edge: inside a box the heading, label, field, hint and rows start at the same left edge and end at the same right edge.
+- **A6 (owner, 8 Dec "Überhänge")** Nothing sticks out: no part reaches beyond its box or the screen, nothing is cut off hard. The walkthrough checks it.
+- **A7 (owner, 7 Dec)** No dividing lines; zebra tint instead.
+- **A8 (owner, 8 Dec)** Status tags as today: icon and word, all the same width. The badge design stays.
+- **A9 (proposal)** A page title plus at most three text sizes on a page. Monospace only for addresses and technical values, never mixed into one line with normal text.
+
+## B. Menu and settings
+
+- **B1 (owner, 8 Dec)** Computer: the text side menu on the left (as Caddy). Phone: the pill at the bottom with the names under the icons.
+- **B2 (owner, 8 Dec)** Small sub-parts are tabs at the top of the page, not menu entries.
+- **B3 (owner, 8 Dec, said many times)** Settings are never a page of their own without the menu: a click on Settings swaps the left menu for the settings areas; the content of the chosen area is on the right.
+- **B4 (owner, 8 Dec)** One way back at one fixed place: computer at the very top of the menu ("‹ Caddy"); phone at the left of the top bar with the title beside it. Never a second arrow beside the page title.
+- **B5 (proposal)** The person button at the foot of the menu opens the same settings, at the area Account. No menu of its own full of options.
+- **B6 (proposal)** Fixed order of the areas: the app's own (for example Proxy, Certificates) first, then System (People, Connections, Installation), at the bottom Me (Account, Appearance, AI).
+- **B7 (proposal)** The foot of the menu holds two things: Settings and the person. The bell is at the top right, as on the phone.
+
+## C. Tables and lists
+
+- **C1 (owner, 8 Dec)** Tables like the Explorer: rows 32 to 36 px on a computer, sortable, columns resizable, multi-select, right-click menu.
+- **C2 (owner, 8 Dec "zu wenig Infos")** More information in words: every important property is a column with text (state, target, protection, certificate until, origin). Nothing is said only by a dot or an icon.
+- **C3 (proposal, to "zu dicht")** Small controls in rows: switches in table size; edit, open and the like through the right-click menu and the side panel, not three icons in every row.
+- **C4 (proposal)** One toolbar: search, filters, selection and "review changes" in one row above the table, not boxes of their own.
+- **C5 (proposal)** At most one level of indent: groups as a header row, one level below. No boxes inside boxes.
+- **C6 (owner, 8 Dec)** A click on a row opens the side panel on the right (closable) with details and actions.
+- **C7 (proposal)** Phone: two lines per entry (name, then the most important fact), switch on the right; the rest in the panel from below. No word breaks in the middle.
+
+## D. Pages, cards, forms
+
+- **D1 (proposal)** Cards in one row have the same height and are filled; no loose text or button between cards.
+- **D2 (owner, 8 Dec)** The action pill sticks to the bottom: main action, save and the actions for the selection.
+- **D3 (proposal)** One save per area, in the pill, not a big button in every card.
+- **D4 (proposal)** Settings in one column, at most about 720 px wide, label above the field, hint below, all on one edge.
+- **D5 (proposal)** The pill never covers content: the page gets room at the bottom as high as the pill.
+- **D6 (proposal)** No chart without data: a short sentence instead of an empty line.
+
+## G. Keeping the rules
+
+- **G1 (owner, 8 Dec)** Every rule has a number, is kept here and, after the owner's check, in base `RULES.md` and the agent rules (topic look), with a picture good and bad.
+- **G2 (proposal)** The walkthrough measures overhang, spacing steps, row height and edges; red blocks the push.
+- **G3 (owner, 6 Dec)** A new screen: mockup computer and phone, the owner's OK, then build. Before it is shown, the chat checks it against this list.
+- **G4 (owner, 8 Dec)** Every remark of the owner on the look goes into the log below the same day.
+
+## Log of the owner's words
+
+| Date | What he said (short) | Rules |
+|---|---|---|
+| 2026-12-06 | Ask which functions first, then mockups; always phone and desktop, today too phone-heavy. | A2, G3 |
+| 2026-12-07 | No dividing lines unless they cost nothing. | A7 |
+| 2026-12-07 | Docker start page too mobile, not desktop admin information density. | A2, C2 |
+| 2026-12-08 | Keep the text side menu; small parts as tabs; Settings swaps the left menu. | B1, B2, B3 |
+| 2026-12-08 | Tables like the Explorer, dense but with a little air so it reads well and looks good. | C1 |
+| 2026-12-08 | List: table full width, details in a closable side panel. | C6 |
+| 2026-12-08 | Action pill sticky at the bottom; status tags with icons and the same width; Caddy's style but not cyan; graphite. | D2, A8, A1 |
+| 2026-12-08 | Phone pill needs the names; the background wave goes. | B1 |
+| 2026-12-08 | All apps black and white like Caddy for now, a little airier. | A1, A3 |
+| 2026-12-08 | Phone style good (Android/iOS mix); badges good; tables too little information yet too dense; odd spacing and overhangs; worst: menu and options behind Settings and the person; settings swap the menu, back at the very top (computer) or left (phone); "make it a real concept and rules". | A2, A4 to A6, B3 to B5, C2, C3, G1 |
+| 2026-12-08 | Rulebook looks good; it must stand firmly in UI Designer and be updated whenever he says something. | G1, G4, this file |

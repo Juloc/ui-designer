@@ -36,4 +36,5 @@ For anything but this machine, put a reverse proxy with HTTPS in front and set i
 - Working on UI Designer, and how an app's screens are added: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), [docs/HOW.md](docs/HOW.md)
 - Putting it on a server: [docs/DEPLOY.md](docs/DEPLOY.md)
 - What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- How every app of the family looks and behaves: [docs/UI-RULES.md](docs/UI-RULES.md)
 - The rules of the app family: [base/RULES.md](base/RULES.md)
