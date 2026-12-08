@@ -48,6 +48,10 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **D5 (proposal)** The pill never covers content: the page gets room at the bottom as high as the pill.
 - **D6 (proposal)** No chart without data: a short sentence instead of an empty line.
 
+## E. File explorer (app Files)
+
+- **E1 (owner, 8 Dec)** The file explorer is "at least like before, a better Windows Explorer": on a computer it works like the old JulOS explorer (a window with the folder tree on the left, back, forward, up, an address bar, a filter, sortable and resizable columns of 32 px rows, list or tiles, multi-select, a right-click menu, keys, drag and drop, upload with progress, the image viewer, the text editor, a status bar); on the phone the place on top and the action pill at the bottom. No extras beyond the old one (no tabs, no preview pane, no two panes, no recycle bin) until he asks.
+
 ## G. Keeping the rules
 
 - **G1 (owner, 8 Dec)** Every rule has a number, is kept here and, after the owner's check, in base `RULES.md` and the agent rules (topic look), with a picture good and bad.
@@ -70,3 +74,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | All apps black and white like Caddy for now, a little airier. | A1, A3 |
 | 2026-12-08 | Phone style good (Android/iOS mix); badges good; tables too little information yet too dense; odd spacing and overhangs; worst: menu and options behind Settings and the person; settings swap the menu, back at the very top (computer) or left (phone); "make it a real concept and rules". | A2, A4 to A6, B3 to B5, C2, C3, G1 |
 | 2026-12-08 | Rulebook looks good; it must stand firmly in UI Designer and be updated whenever he says something. | G1, G4, this file |
+| 2026-12-08 | File explorer at least like the old JulOS one, a better Windows Explorer; asked on a card: only what the old one had, no extras. | E1 |
