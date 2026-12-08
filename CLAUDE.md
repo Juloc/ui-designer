@@ -4,6 +4,7 @@ Built on the shared base of the app family. base version: **1.3.1** (the copy in
 
 **Before any work in this repository read `docs/WORKING-RULES.md` (the full rules and the map) and `docs/STATE.md`. Look rules up by number in `base/RULES-INDEX.md` when it exists, else `grep -n 'RULE-ID' base/RULES.md`; never read RULES.md, GUIDE.md or DECISIONS.md whole.**
 
+- **`docs/UI-RULES.md` is the family's UI rulebook** (the owner's decision, 2026-12-08): every screen of every app follows it, and every remark of the owner on the look is written into it (rule and log) the same day.
 - Nothing private in the repository (SEC-06); never type a real password, test accounts are throwaway values on localhost.
 - `base/` is a copy and is never edited here (CODE-07); changes go through the base repository and `scripts/sync-base.sh`.
 - No new packages, no build step in the browser, no variables in the Compose file (CODE-02, CODE-06, OPS-02).
