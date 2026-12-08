@@ -75,3 +75,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | Phone style good (Android/iOS mix); badges good; tables too little information yet too dense; odd spacing and overhangs; worst: menu and options behind Settings and the person; settings swap the menu, back at the very top (computer) or left (phone); "make it a real concept and rules". | A2, A4 to A6, B3 to B5, C2, C3, G1 |
 | 2026-12-08 | Rulebook looks good; it must stand firmly in UI Designer and be updated whenever he says something. | G1, G4, this file |
 | 2026-12-08 | File explorer at least like the old JulOS one, a better Windows Explorer; asked on a card: only what the old one had, no extras. | E1 |
+| 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
