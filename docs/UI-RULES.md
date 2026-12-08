@@ -3,7 +3,7 @@
 The one place for how every app of the family looks and behaves. **Binding for every chat that builds, changes or draws a screen** (base, every app, JulOS, mockups). The owner's word on the look is written here the same day, with the date; nothing about the look lives only in a chat.
 
 - **Status:** draft of 2026-12-08, shown to the owner as the page "UI-Regelbuch" (project files `design/ui-regelbuch/`). The owner: "sieht gut aus", not yet checked rule by rule. Rules marked *owner* are his own words; rules marked *proposal* turn his criticism into a rule and stand until he changes them.
-- **After his check** the rules go into base `docs/RULES.md` as `UI-xx` with their tests and walkthrough checks; this file stays the readable source and the log.
+- **In base** since 2.0.0-dev.35 (2026-12-08, the owner: "Umbau alles go"): `docs/RULES.md` section UI, UI-01 to UI-29 (A1-A9 = UI-01..09, B1-B7 = UI-10..16, C1-C7 = UI-17..23, D1-D6 = UI-24..29), decisions 423 to 426, walkthrough checks for overhang (UI-06) and row height (UI-17), a ceiling on free spacing values. This file stays the readable source and the log; both change together.
 - **How to keep it:** every time the owner says something about the look, add a line to the log at the end (date, his words in short, which rule it changes) and change the rule in the same commit. A rule is never dropped silently.
 - Phone style is the base's (an Android/iOS mix with our own touch) and stays. The computer is equally important and must feel like a real desktop program.
 
@@ -76,3 +76,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | Rulebook looks good; it must stand firmly in UI Designer and be updated whenever he says something. | G1, G4, this file |
 | 2026-12-08 | File explorer at least like the old JulOS one, a better Windows Explorer; asked on a card: only what the old one had, no extras. | E1 |
 | 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
+| 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
