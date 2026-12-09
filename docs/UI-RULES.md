@@ -11,6 +11,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 
 - **A1 (owner, 8 Dec)** One look for all apps: graphite, black and white. Colour only for states: green runs, yellow warning, red fault.
 - **A2 (owner, 6 + 8 Dec)** Computer dense like a desktop program; phone as today (Android/iOS mix). Both are drawn and checked, neither is an afterthought.
+- **A10 (owner, 9 Dec)** On a computer a page uses the full width of the content area: no phone column in the middle of a wide screen ("mobile UI on the desktop", "half a screen"). Lists are tables with columns in words; what is beside the list (week, numbers, cards) goes into a second column on the right.
 - **A3 (owner, 8 Dec)** A little airier, but never empty: air between groups, not inside them; no half-empty card.
 - **A4 (proposal)** Fixed spacing steps only: 4, 8, 12, 16, 24, 32 px. No free value anywhere, also not in an app.
 - **A5 (proposal)** One edge: inside a box the heading, label, field, hint and rows start at the same left edge and end at the same right edge.
@@ -82,3 +83,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
 | 2026-12-09 | A status looks as alike as possible everywhere; actions that are there only sometimes must not shift the rows (same icon above same icon); always an own context menu; the most important buttons directly visible, on the computer gladly all unless they need too much room or are unneeded. | A8, C3 (was a proposal, now his words) |
 | 2026-12-09 | To-Do Today: nothing is aligned; the plus button at the bottom is strange (what does it do?), its icon small and not centred; text box, description and button on top not aligned; a description is not always needed, so placeholder or tooltip, otherwise it only wastes space. Where are time and repeats? | D4, D7, D8, D9 (time and repeats: To-Do function) |
+| 2026-12-09 | To-Do Today on the computer: "what is this mobile UI on the desktop, why half the screen"; how do our different kinds (tasks, chores, checklists, projects) show? | A10, C2 |
