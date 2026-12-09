@@ -51,6 +51,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 ## E. File explorer (app Files)
 
 - **E1 (owner, 8 Dec)** The file explorer is "at least like before, a better Windows Explorer": on a computer it works like the old JulOS explorer (a window with the folder tree on the left, back, forward, up, an address bar, a filter, sortable and resizable columns of 32 px rows, list or tiles, multi-select, a right-click menu, keys, drag and drop, upload with progress, the image viewer, the text editor, a status bar); on the phone the place on top and the action pill at the bottom. No extras beyond the old one (no tabs, no preview pane, no two panes, no recycle bin) until he asks.
+- **E2 (owner, 9 Dec)** The explorer looks "like Windows 11, but better": the look and layout of the Windows 11 File Explorer (a command bar on top, the address bar with the path as breadcrumbs and the search beside it, the navigation pane on the left, the details view with its columns), in the family's graphite look and the rules A to D. He chose on a card (9 Dec) the look PLUS the Windows 11 extras: tabs, a details pane on the right, and a start page with recent files and favourites; these replace E1's "no tabs, no preview pane". Two panes and a recycle bin stay out until he asks.
 
 ## G. Keeping the rules
 
@@ -78,3 +79,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
 | 2026-12-09 | A status looks as alike as possible everywhere; actions that are there only sometimes must not shift the rows (same icon above same icon); always an own context menu; the most important buttons directly visible, on the computer gladly all unless they need too much room or are unneeded. | A8, C3 (was a proposal, now his words) |
+| 2026-12-09 | The file explorer's interface "like Windows 11, but better"; card: look plus the Windows 11 extras (tabs, details pane, start page with recent and favourites). | E2, E1 |
