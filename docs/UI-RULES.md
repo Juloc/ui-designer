@@ -16,7 +16,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **A5 (proposal)** One edge: inside a box the heading, label, field, hint and rows start at the same left edge and end at the same right edge.
 - **A6 (owner, 8 Dec "Überhänge")** Nothing sticks out: no part reaches beyond its box or the screen, nothing is cut off hard. The walkthrough checks it.
 - **A7 (owner, 7 Dec)** No dividing lines; zebra tint instead.
-- **A8 (owner, 8 Dec)** Status tags as today: icon and word, all the same width. The badge design stays.
+- **A8 (owner, 8 and 9 Dec)** Status tags as today: icon and word, all the same width. The badge design stays. A status looks as alike as possible wherever it stands (table, panel, card, bar, phone).
 - **A9 (proposal)** A page title plus at most three text sizes on a page. Monospace only for addresses and technical values, never mixed into one line with normal text.
 
 ## B. Menu and settings
@@ -33,7 +33,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 
 - **C1 (owner, 8 Dec)** Tables like the Explorer: rows 32 to 36 px on a computer, sortable, columns resizable, multi-select, right-click menu.
 - **C2 (owner, 8 Dec "zu wenig Infos")** More information in words: every important property is a column with text (state, target, protection, certificate until, origin). Nothing is said only by a dot or an icon.
-- **C3 (proposal, to "zu dicht")** Small controls in rows: switches in table size; edit, open and the like through the right-click menu and the side panel, not three icons in every row.
+- **C3 (owner, 9 Dec; replaces the proposal of 8 Dec)** The important actions of a row are visible on a computer, gladly all, unless they take too much room or are rarely needed: icons in fixed columns, the same icon exactly above the same icon; an action a row lacks leaves its place empty, nothing shifts. Every row also has its own right-click menu. Switches in table size. (No "⋯" menu instead of the visible icons.)
 - **C4 (proposal)** One toolbar: search, filters, selection and "review changes" in one row above the table, not boxes of their own.
 - **C5 (proposal)** At most one level of indent: groups as a header row, one level below. No boxes inside boxes.
 - **C6 (owner, 8 Dec)** A click on a row opens the side panel on the right (closable) with details and actions.
@@ -77,3 +77,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | File explorer at least like the old JulOS one, a better Windows Explorer; asked on a card: only what the old one had, no extras. | E1 |
 | 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
+| 2026-12-09 | A status looks as alike as possible everywhere; actions that are there only sometimes must not shift the rows (same icon above same icon); always an own context menu; the most important buttons directly visible, on the computer gladly all unless they need too much room or are unneeded. | A8, C3 (was a proposal, now his words) |
