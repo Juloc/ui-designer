@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});await p.goto('http://localhost:8765/stacks.html');
+console.log(await p.evaluate(()=>{const f=document.querySelector('.stk2 .fold .icon');const r=f.getBoundingClientRect();const n=document.querySelector('.stk2 tr.t-child .nm');const nr=n.getBoundingClientRect();const cs=getComputedStyle(n);return JSON.stringify([r,getComputedStyle(f).display,f.innerHTML.slice(0,80),nr,cs.display,cs.width,n.innerHTML.slice(0,100)])}));await b.close()})()
