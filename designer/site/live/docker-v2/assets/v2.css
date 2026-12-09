@@ -247,3 +247,18 @@
 @media (min-width: 900px) { .pill:has(.pill-act) { display: contents; background: none; box-shadow: none; } .pill > .shell-tabs { display: none; } }
 @media (max-width: 899px) { .lg-page .dk-log { height: 560px; min-height: 0; } }
 @media (max-width: 599px) { .lg { grid-template-columns: 58px 84px minmax(0, 1fr); gap: 4px; font-size: 10.5px; } }
+
+/* ---- stacks v2: own columns, every value under its head ---- */
+.shell .table.stk2 col.s-name { width: 200px; } .shell .table.stk2 col.s-st { width: 96px; } .shell .table.stk2 col.s-art { width: 150px; } .shell .table.stk2 col.s-cnt { width: 78px; }
+.shell .table.stk2 col.s-cpu { width: 56px; } .shell .table.stk2 col.s-ram { width: 70px; } .shell .table.stk2 col.s-upd { width: 82px; } .shell .table.stk2 col.s-hint { width: 140px; } .shell .table.stk2 col.s-addr { width: auto; } .shell .table.stk2 col.s-ac { width: 28px; }
+.shell .table.stk2 :is(th, td) { padding: 0 6px; } .shell .table.stk2 td { height: 34px; } .shell .table.stk2 th.num, .shell .table.stk2 td.num { text-align: right; }
+.shell .table.stk2 th.c-ac-h { padding: 0; text-align: center; color: var(--text-3); } .shell .table.stk2 th.c-ac-h .icon { width: 14px; height: 14px; }
+.shell .table.stk2 td.c-ac { padding: 0; } .shell .table.stk2 td.c-ac .btn.sm.icon-only { width: 26px; min-width: 26px; }
+.shell .table.stk2 .nm { display: flex; align-items: center; gap: var(--s1); min-width: 0; } .shell .table.stk2 .nm a { overflow: hidden; text-overflow: ellipsis; color: var(--text); text-decoration: none; } .shell .table.stk2 .nm a:hover { text-decoration: underline; }
+.shell .table.stk2 .nm.nmi { padding-left: 44px; } .shell .table.stk2 td.c-name { padding-left: 4px; }
+.shell .table.stk2 tr.t-child b { font-weight: 500; } .shell .table.stk2 .cut { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+.shell .table.stk2 .addr, .m-h { color: var(--text); } .shell .table.stk2 .addr { text-decoration: none; } .shell .table.stk2 .addr:hover { text-decoration: underline; }
+.shell .table.stk2 .hint-w { color: var(--on-warn-soft); font-weight: 600; } .shell .table.stk2 .hint-w.bad, .m-h { color: var(--danger); } .m-h { font-style: normal; font-weight: 600; }
+.shell .table.stk2 .upd-new { color: var(--accent); font-weight: 600; }
+.shell .table.stk2 .rsw { color: var(--danger); font-weight: 600; }
+.m-row.stk .m-t .icon { margin-left: -2px; }
