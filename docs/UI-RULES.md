@@ -44,9 +44,12 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **D1 (proposal)** Cards in one row have the same height and are filled; no loose text or button between cards.
 - **D2 (owner, 8 Dec)** The action pill sticks to the bottom: main action, save and the actions for the selection.
 - **D3 (proposal)** One save per area, in the pill, not a big button in every card.
-- **D4 (proposal)** Settings in one column, at most about 720 px wide, label above the field, hint below, all on one edge.
+- **D4 (proposal; hint changed by the owner, 9 Dec)** Settings in one column, at most about 720 px wide, label above the field, all on one edge. A hint is not a line of its own: see D7.
 - **D5 (proposal)** The pill never covers content: the page gets room at the bottom as high as the pill.
 - **D6 (proposal)** No chart without data: a short sentence instead of an empty line.
+- **D7 (owner, 9 Dec)** No help text under a field by default ("wastes space; you don't always need it"): the example goes into the placeholder, a longer explanation into a tooltip (the ⓘ beside the label). A field and its button stand on one line, with the same height, top and bottom aligned.
+- **D8 (owner, 9 Dec)** No floating round button whose purpose is not clear ("what does it do at all"): an action shows its word, or it is the labelled main action in the pill. Never two buttons for the same action on one page.
+- **D9 (owner, 9 Dec)** An icon in a button is centred both ways and has the normal icon size of the kit (never shrunk inside a large round button).
 
 ## E. File explorer (app Files)
 
@@ -77,3 +80,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | File explorer at least like the old JulOS one, a better Windows Explorer; asked on a card: only what the old one had, no extras. | E1 |
 | 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
+| 2026-12-09 | To-Do Today: nothing is aligned; the plus button at the bottom is strange (what does it do?), its icon small and not centred; text box, description and button on top not aligned; a description is not always needed, so placeholder or tooltip, otherwise it only wastes space. Where are time and repeats? | D4, D7, D8, D9 (time and repeats: To-Do function) |
