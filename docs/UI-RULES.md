@@ -17,6 +17,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **A6 (owner, 8 Dec "Überhänge")** Nothing sticks out: no part reaches beyond its box or the screen, nothing is cut off hard. The walkthrough checks it.
 - **A7 (owner, 7 Dec)** No dividing lines; zebra tint instead.
 - **A8 (owner, 8 and 9 Dec)** Status tags as today: icon and word, all the same width. The badge design stays. A status looks as alike as possible wherever it stands (table, panel, card, bar, phone).
+- **A10 (owner, 9 Dec)** Never sterile: the look has life (stronger state colours, slight depth). Status tags: strong, saturated colours and a slight shadow in the tag's own colour, light and dark.
 - **A9 (proposal)** A page title plus at most three text sizes on a page. Monospace only for addresses and technical values, never mixed into one line with normal text.
 
 ## B. Menu and settings
@@ -79,3 +80,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
 | 2026-12-09 | A status looks as alike as possible everywhere; actions that are there only sometimes must not shift the rows (same icon above same icon); always an own context menu; the most important buttons directly visible, on the computer gladly all unless they need too much room or are unneeded. | A8, C3 (was a proposal, now his words) |
 | 2026-12-09 | Docker app (cards, as Dockhand): container table with all columns, hideable by right-click on the header; all nine row actions as icons; stacks fold open to their containers as rows; lists live (values change, ticks and search stay); toolbar like Caddy (search, chips with counts, buttons right); machine facts bar on every page; overview = how it runs, what runs badly, what must be done; ports themselves are links; a row click opens the whole page (no side panel, for the Docker app); live logs with pause, search, times, download; networks, schedules, env variables; volumes open in the Files app; all in plain words. | C1, C3; C6 not for the Docker app |
+| 2026-12-09 | Docker mockup: "steril ist schlecht", "nicht nach UI-Design" (hand-drawn mockups: draw from real base parts); mobile bad; tags "Müll": colours stronger, slightly coloured shadow. | A8, A10 (new), G3 |
