@@ -24,6 +24,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 
 - **B1 (owner, 8 Dec)** Computer: the text side menu on the left (as Caddy). Phone: the pill at the bottom with the names under the icons.
 - **B1a (owner, 10 Dec, card)** A phone pill with more places than fit is swiped, and it always starts at its FIRST place on every page; it never scrolls to the current place (so the places do not jump between pages). Chosen over "4 places and More" and "all places narrower". (base decision 444)
+- **B1b (owner, 10 Dec)** A menu entry never carries the name of another app of the family (JulOS's host list was called "Rechner" like the Rechner app; the old JulOS called it "Hosts"). Where a thing lives is asked, not guessed.
 - **B2 (owner, 8 Dec)** Small sub-parts are tabs at the top of the page, not menu entries.
 - **B3 (owner, 8 Dec, said many times)** Settings are never a page of their own without the menu: a click on Settings swaps the left menu for the settings areas; the content of the chosen area is on the right.
 - **B4 (owner, 8 Dec)** One way back at one fixed place: computer at the very top of the menu ("‹ Caddy"); phone at the left of the top bar with the title beside it. Never a second arrow beside the page title.
@@ -91,3 +92,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-09 | On the phone the actions stay at the bottom, the screenshot was only for the style and the space; how do settings work, especially on the phone?; the start shows every connection as a drive like Windows, with name and storage use, maybe more with a Synology later. | E4, E5 |
 | 2026-12-09 | Remote password suggestions: on the phone only small pills above the keyboard, long press opens the actions (view, edit, copy name, password, 2FA one by one); a big sheet over the picture is too much. On the computer the detail panel was far too wide: keep it narrow, simple icons for show and copy are enough instead of text buttons. | C3, C7 (log only, no new rule) |
 | 2026-12-10 | Card: the phone pill with six places jumped between pages; answer "swipe, always at the front". | B1a (new) |
+| 2026-12-10 | After the switch to the new JulOS: "warum ist Rechner in der JulOS-Seitenmenü?" (the host list was named like the Rechner app) and "wo ist mein Remote-Desktop?". Card asked where the host list goes. | B1b (new) |
