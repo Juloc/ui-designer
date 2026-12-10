@@ -23,6 +23,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 ## B. Menu and settings
 
 - **B1 (owner, 8 Dec)** Computer: the text side menu on the left (as Caddy). Phone: the pill at the bottom with the names under the icons.
+- **B1a (owner, 10 Dec, card)** A phone pill with more places than fit is swiped, and it always starts at its FIRST place on every page; it never scrolls to the current place (so the places do not jump between pages). Chosen over "4 places and More" and "all places narrower". (base decision 444)
 - **B2 (owner, 8 Dec)** Small sub-parts are tabs at the top of the page, not menu entries.
 - **B3 (owner, 8 Dec, said many times)** Settings are never a page of their own without the menu: a click on Settings swaps the left menu for the settings areas; the content of the chosen area is on the right.
 - **B4 (owner, 8 Dec)** One way back at one fixed place: computer at the very top of the menu ("‹ Caddy"); phone at the left of the top bar with the title beside it. Never a second arrow beside the page title.
@@ -88,3 +89,4 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-09 | The file explorer's interface "like Windows 11, but better"; card: look plus the Windows 11 extras (tabs, details pane, start page with recent and favourites). | E2, E1 |
 | 2026-12-09 | Files has no classic side menu or phone bottom bar; "what are Personen?!"; settings maybe not needed or all in the top bar; on the phone the chosen rows need a bit of space, as in the Android Files app (the owner's screenshot). | E3, E4 |
 | 2026-12-09 | On the phone the actions stay at the bottom, the screenshot was only for the style and the space; how do settings work, especially on the phone?; the start shows every connection as a drive like Windows, with name and storage use, maybe more with a Synology later. | E4, E5 |
+| 2026-12-10 | Card: the phone pill with six places jumped between pages; answer "swipe, always at the front". | B1a (new) |
