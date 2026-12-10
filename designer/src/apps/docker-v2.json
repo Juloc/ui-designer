@@ -1,0 +1,73 @@
+{
+ "name": "docker-v2",
+ "brand": "Docker V2 (Entwurf)",
+ "icon": "grid",
+ "side": [],
+ "real": false,
+ "pages": [
+  {
+   "name": "Übersicht",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/overview.html"
+  },
+  {
+   "name": "Container",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/container.html"
+  },
+  {
+   "name": "Stacks",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/stacks.html"
+  },
+  {
+   "name": "Container-Seite",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/container-detail.html"
+  },
+  {
+   "name": "Logs",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/logs.html"
+  },
+  {
+   "name": "Netze",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/networks.html"
+  },
+  {
+   "name": "Zeitpläne",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/schedules.html"
+  },
+  {
+   "name": "Stack bearbeiten",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-v2/stack-edit.html"
+  }
+ ]
+}
