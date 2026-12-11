@@ -11,6 +11,7 @@ The one place for how every app of the family looks and behaves. **Binding for e
 
 - **A1 (owner, 8 Dec)** One look for all apps: graphite, black and white. Colour only for states: green runs, yellow warning, red fault.
 - **A2 (owner, 6 + 8 Dec)** Computer dense like a desktop program; phone as today (Android/iOS mix). Both are drawn and checked, neither is an afterthought.
+- **A11 (owner, 9 Dec)** On a computer a page uses the full width of the content area: no phone column in the middle of a wide screen ("mobile UI on the desktop", "half a screen"). Lists are tables with columns in words; what is beside the list (week, numbers, cards) goes into a second column on the right.
 - **A3 (owner, 8 Dec)** A little airier, but never empty: air between groups, not inside them; no half-empty card.
 - **A4 (proposal)** Fixed spacing steps only: 4, 8, 12, 16, 24, 32 px. No free value anywhere, also not in an app.
 - **A5 (proposal)** One edge: inside a box the heading, label, field, hint and rows start at the same left edge and end at the same right edge.
@@ -48,9 +49,12 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **D1 (proposal)** Cards in one row have the same height and are filled; no loose text or button between cards.
 - **D2 (owner, 8 Dec)** The action pill sticks to the bottom: main action, save and the actions for the selection.
 - **D3 (proposal)** One save per area, in the pill, not a big button in every card.
-- **D4 (proposal)** Settings in one column, at most about 720 px wide, label above the field, hint below, all on one edge.
+- **D4 (proposal; hint changed by the owner, 9 Dec)** Settings in one column, at most about 720 px wide, label above the field, all on one edge. A hint is not a line of its own: see D7.
 - **D5 (proposal)** The pill never covers content: the page gets room at the bottom as high as the pill.
 - **D6 (proposal)** No chart without data: a short sentence instead of an empty line.
+- **D7 (owner, 9 Dec)** No help text under a field by default ("wastes space; you don't always need it"): the example goes into the placeholder, a longer explanation into a tooltip (the ⓘ beside the label). A field and its button stand on one line, with the same height, top and bottom aligned.
+- **D8 (owner, 9 Dec)** No floating round button whose purpose is not clear ("what does it do at all"): an action shows its word, or it is the labelled main action in the pill. Never two buttons for the same action on one page.
+- **D9 (owner, 9 Dec)** An icon in a button is centred both ways and has the normal icon size of the kit (never shrunk inside a large round button).
 
 ## E. File explorer (app Files)
 
@@ -86,6 +90,9 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-08 | Docker app: its interface is still worse than the old manager ("Schrott"); the old manager is switched off only when it is not. | no rule change; the Docker app is redone by A to D |
 | 2026-12-08 | "Umbau alles go": build the rulebook into base and the apps. | all |
 | 2026-12-09 | A status looks as alike as possible everywhere; actions that are there only sometimes must not shift the rows (same icon above same icon); always an own context menu; the most important buttons directly visible, on the computer gladly all unless they need too much room or are unneeded. | A8, C3 (was a proposal, now his words) |
+| 2026-12-09 | To-Do Today: nothing is aligned; the plus button at the bottom is strange (what does it do?), its icon small and not centred; text box, description and button on top not aligned; a description is not always needed, so placeholder or tooltip, otherwise it only wastes space. Where are time and repeats? | D4, D7, D8, D9 (time and repeats: To-Do function) |
+| 2026-12-09 | To-Do Today on the computer: "what is this mobile UI on the desktop, why half the screen"; how do our different kinds (tasks, chores, checklists, projects) show? | A11, C2 |
+| 2026-12-09 | To-Do cards: kind chosen by a switcher at the top of the form; lists work like the Explorer (ticks, multi-select, right-click); one entry on a computer opens in the side panel, "Öffnen" leads to a two-column page; buttons in the pill at the bottom with words; People belongs in Settings. | C1, C6, D2 (confirmed), B6 (now his words) |
 | 2026-12-09 | Docker app (cards, as Dockhand): container table with all columns, hideable by right-click on the header; all nine row actions as icons; stacks fold open to their containers as rows; lists live (values change, ticks and search stay); toolbar like Caddy (search, chips with counts, buttons right); machine facts bar on every page; overview = how it runs, what runs badly, what must be done; ports themselves are links; a row click opens the whole page (no side panel, for the Docker app); live logs with pause, search, times, download; networks, schedules, env variables; volumes open in the Files app; all in plain words. | C1, C3; C6 not for the Docker app |
 | 2026-12-09 | Docker mockup: "steril ist schlecht", "nicht nach UI-Design" (hand-drawn mockups: draw from real base parts); mobile bad; tags "Müll": colours stronger, slightly coloured shadow. | A8, A10 (new), G3 |
 | 2026-12-09 | The file explorer's interface "like Windows 11, but better"; card: look plus the Windows 11 extras (tabs, details pane, start page with recent and favourites). | E2, E1 |
