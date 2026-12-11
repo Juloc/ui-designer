@@ -49,8 +49,28 @@ internal static partial class CatalogueExamples
     {
         // show
         return new ActionBar("catalog.bar.text", Ic.Info,
-            new LinkButton("/base/catalog", "catalog.btn.quiet", ButtonKind.Quiet),
-            new LinkButton("/base/catalog", "catalog.btn.primary", ButtonKind.Primary));
+            new LinkButton("/base/catalog", "catalog.btn.quiet", ButtonKind.Quiet) { IconName = Ic.X },
+            new LinkButton("/base/catalog", "catalog.btn.primary", ButtonKind.Primary) { IconName = Ic.Check });
+        // end
+    }
+
+    [Example("Frame", "Action pill", "The page's main actions as a round, soft pill at the bottom centre of the content (on a phone above the bar of places): ActionBar with Pill. Every action stands in it as it is, a button may send a form that stands elsewhere on the page (Button.FormId). SelectionForm and SelectionActions turn it into \"N selected, actions, clear\" while a check box of that form is ticked; without script the pill stays as it is. Here it is held in its box.", typeof(ActionBar))]
+    private static IComponent ActionPillExample()
+    {
+        // show
+        return new ActionBar(null, null,
+            new LinkButton("/base/catalog", "catalog.btn.quiet", ButtonKind.Quiet) { IconName = Ic.X },
+            new LinkButton("/base/catalog", "catalog.btn.primary", ButtonKind.Primary) { IconName = Ic.Check }) { Pill = true };
+        // end
+    }
+
+    [Example("Frame", "List of settings areas", "On a phone the settings are a list of areas (icon, name, a line, an arrow) and an area is a page of its own with a way back; a wide screen has the same areas in the side menu, which the settings switch to (decision 422). A page puts SettingsAreas first on its settings page; the frame writes it from the places that have a SettingsGroup. Here the markup is shown with made-up areas.", typeof(SettingsAreas))]
+    private static IComponent SettingsAreasExample()
+    {
+        // show
+        static IComponent Area(string icon, string title, string sub) =>
+            new El(Tag.A, new El(Tag.Span, new Icon(icon)).Class("area-mark"), new El(Tag.Span, new El(Tag.B, new T(title)), new El(Tag.Span, new T(sub))).Class("area-text"), new Icon(Ic.Right)).Class("area-item").Set(Attr.Href, "/base/catalog");
+        return new El(Tag.Nav, Area(Ic.Eye, "settings.appearance", "settings.sub.appearance"), Area(Ic.Shield, "account.title", "settings.sub.account"), Area(Ic.Sliders, "install.title", "settings.sub.install")).Class("area-list");
         // end
     }
 
@@ -123,6 +143,18 @@ internal static partial class CatalogueExamples
             new FormControl("q", "common.search", state, ControlKind.Search).LabelHidden("catalog.field.search"),
             new HiddenField("next", "/base/catalog"),
             new Button("common.save"));
+        // end
+    }
+
+    [Example("Forms", "Field, help and button in one line", "A form with Layout = \"line\": the field takes the room and its button is exactly as high, top and bottom level (UI-RULES D7). The example goes into the placeholder; a longer explanation is not a line under the field but the (i) beside it, whose text opens as a popover (InfoTip; also without script).", typeof(InfoTip))]
+    private static IComponent LineFormExample()
+    {
+        // show
+        return new Form("/base/catalog",
+            new FormControl("title", "catalog.field.title", FormState.Empty, maxLength: 100).LabelHidden("catalog.field.title_ph"),
+            new InfoTip("catalog-line-tip", "catalog.line.tip"),
+            new HiddenField("next", "/base/catalog"),
+            new Button("common.save")) { Layout = "line" };
         // end
     }
 
@@ -271,22 +303,19 @@ internal static partial class CatalogueExamples
         // end
     }
 
-    [Example("Lists", "List with an add row and a delete row", "A list in a card: rows with a round tile (dot), a title (rn), a second line (rm) and a tag at the right, also on a phone; the entry that makes a new row is a normal row with an arrow (addrow), not a coloured link. The dangerous one is a card of its own in soft red (delrow).", typeof(Card), typeof(Icon))]
+    [Example("Lists", "List with an add row and a delete row", "A list in a card: rows with a round tile (dot), a title (rn), a second line (rm) and a tag at the right, also on a phone; the entry that makes a new row is a normal row with an arrow (addrow), not a coloured link. The dangerous one is a card of its own in soft red (delrow).", typeof(Card), typeof(Icon), typeof(AddRow), typeof(DeleteRow), typeof(RowList))]
     private static IComponent AiryListExample()
     {
         // show
         return new El(Tag.Div,
             new Card("catalog.list.title",
-                new El(Tag.Ul,
+                new RowList(
                     new ListRow(new Lead(Ic.Inbox), new T("catalog.list.first"), new T("catalog.list.first_sub"), new Badge("catalog.badge.new", "wait")),
                     new ListRow(new Lead(Ic.Check, "c"), new T("catalog.list.second"), new T("catalog.list.second_sub"), new Badge("catalog.badge.done", "ok")),
                     new ListRow(new Lead("folder", "f"), new T("catalog.list.third"), new T("catalog.list.third_sub"), new Badge("catalog.badge.failed", "danger")),
-                    new El(Tag.Li, new El(Tag.A, new El(Tag.Span, new Icon(Ic.Plus)).Class("dot"), new T("catalog.list.add")).Class("addrow").Set(Attr.Href, "/base/catalog"))
-                ).Class("list")),
-            new El(Tag.A,
-                new El(Tag.Span, new Icon(Ic.Trash)).Class("dot"),
-                new El(Tag.Span, new El(Tag.Span, new T("catalog.list.delete")).Class("rn"), new El(Tag.Span, new T("catalog.list.delete_sub")).Class("rm")).Class("g"),
-                new Icon(Ic.Right, "chev")).Class("card").Class("delrow").Set(Attr.Href, "/base/catalog")).Class("stack");
+                    new AddRow("/base/catalog", "catalog.list.add")
+                )),
+            new DeleteRow("/base/catalog", "catalog.list.delete", "catalog.list.delete_sub")).Class("stack");
         // end
     }
 
@@ -393,6 +422,50 @@ internal static partial class CatalogueExamples
         // end
     }
 
+    [Example("Frame", "Search results and sources", "The search of the desk (SHELL-03, decision 398): a field (a GET form, so it works without script), the hits grouped by source, and the form that switches the sources of the person. The live panel of the desk fetches the same groups from the server.", typeof(SearchField), typeof(SearchResults), typeof(SearchSourceForm))]
+    private static IComponent SearchExample()
+    {
+        // show
+        var hits = new SearchGroup[]
+        {
+            new("apps", "catalog.search.apps", [new SearchHit("Calendar", "/base/catalog") { Image = "/icon.svg", Sub = "App" }]),
+            new("settings", "catalog.search.settings", [new SearchHit("Calendar settings", "/base/catalog") { Icon = Ic.Sliders }, new SearchHit("Time zone", "/base/catalog") { Icon = Ic.Clock, Sub = "Account" }]),
+        };
+        return new El(Tag.Div,
+            new SearchField("/base/catalog", "cal"),
+            new SearchResults("cal", hits),
+            new SearchSourceForm("/base/catalog", "cal", [new("apps", "catalog.search.apps", true), new("settings", "catalog.search.settings", true), new("contents", "catalog.search.contents", false)])).Class("stack");
+        // end
+    }
+
+    [Example("Messages", "Notifications", "What the bell opens, the centre of the desk and the page of the notifications: the entries grouped by app (on a phone as joined cards), newest first, an unread one with a dot, a warning or a danger tinted, a link in the title, and two small forms per entry (mark as read, dismiss) that work without script. The toast is the short line of a new one; it stays a few seconds and then fades.", typeof(NoticeList), typeof(NoticeToast), typeof(NoticeEntry))]
+    private static IComponent NoticeListExample()
+    {
+        // show
+        var now = new DateTimeOffset(2026, 12, 7, 10, 0, 0, TimeSpan.Zero);
+        var entries = new NoticeEntry[]
+        {
+            new(3, "Todo", "One entry ticked off", "Well done.", "/", "ok", now.AddMinutes(-5), false),
+            new(2, "Todo", "The backup is late", "It has not run since yesterday evening.", null, "warn", now.AddHours(-3), false),
+            new(1, "Calendar", "The calendar could not be read", "", "https://calendar.example/status", "danger", now.AddDays(-1), true),
+        };
+        return new El(Tag.Div, new NoticeList(entries, "/base/catalog"), new El(Tag.Div, new NoticeToast(entries[0])).Class("toast-demo")).Class("stack");
+        // end
+    }
+
+    [Example("Messages", "State tag", "The state of an entry in a list: a soft tag with an icon, so the colour is never the only sign. Five states with their icon (active, attention, blocked, hidden, waiting); the words and the icon can be replaced.", typeof(StateTag))]
+    private static IComponent StateTagExample()
+    {
+        // show
+        return new El(Tag.Div,
+            new StateTag("ok"), new StateTag("warn"), new StateTag("blocked"), new StateTag("hidden"), new StateTag("waiting"),
+            new StateTag("ok") { Icon = Ic.Key, TextKey = "catalog.badge.done" },
+            // a badge has the icon of its kind by itself (decision 422), and Fixed gives a column of them one width
+            new Badge("catalog.badge.done", "ok") { Fixed = true }, new Badge("catalog.badge.late", "warn") { Fixed = true },
+            new Badge("catalog.badge.failed", "danger") { Fixed = true }, new Badge("catalog.badge.open", "no") { Fixed = true }).Class("cluster");
+        // end
+    }
+
     [Example("Messages", "Hint", "The short line a page shows once after an action. It is a text key the previous request left in a cookie; the pipeline places it, a page does not. It may carry whole numbers for its text ({changed}, {kept}: checked as numbers when read, never words or data) and one link of the own server (Undo). Send any form of this page to see it at the bottom.", typeof(Hint), typeof(HintAction))]
     private static IComponent HintExample()
     {
@@ -433,7 +506,7 @@ internal static partial class CatalogueExamples
         return new DialogCard("catalog.dialog.title", "/base/catalog",
             [new Form("/base/catalog", new FormControl("title", "catalog.field.title", FormState.Empty, start: "Buy milk")) { Id = id }],
             [new LinkButton("/base/catalog", "common.delete", ButtonKind.QuietDanger) { IconName = Ic.Trash }],
-            [new LinkButton("/base/catalog", "common.cancel", ButtonKind.Quiet), new Button("catalog.dialog.save_more", ButtonKind.Tonal) { FormId = id, FormAction = "/base/catalog?more=1" }, new Button("common.save", ButtonKind.Primary) { FormId = id, IconName = Ic.Check }],
+            [new LinkButton("/base/catalog", "common.cancel", ButtonKind.Quiet) { IconName = Ic.X }, new Button("catalog.dialog.save_more", ButtonKind.Tonal) { FormId = id, FormAction = "/base/catalog?more=1", IconName = Ic.Plus }, new Button("common.save", ButtonKind.Primary) { FormId = id, IconName = Ic.Check }],
             size: 's');
         // end
     }
@@ -442,7 +515,7 @@ internal static partial class CatalogueExamples
     private static IComponent ConfirmExample()
     {
         // show
-        return new Confirm("catalog.confirm.off_title", "catalog.confirm.off_question", "name", "Groceries <weekly>", "catalog.confirm.off", "/base/catalog", "/base/catalog");
+        return new Confirm("catalog.confirm.off_title", "catalog.confirm.off_question", "name", "Groceries <weekly>", "catalog.confirm.off", "/base/catalog", "/base/catalog") { IconName = Ic.XCircle };
         // a delete names the bin: new Confirm(..., "common.delete", action, back) { IconName = Ic.Trash }
         // end
     }
@@ -453,7 +526,7 @@ internal static partial class CatalogueExamples
         // show
         return new ConfirmDialog("catalog.confirm.off_title",
             [new Muted(new El(Tag.Strong, new Text("Groceries <weekly>"))), new Muted("catalog.confirm.off_question2")],
-            "catalog.confirm.off", "/base/catalog", "/base/catalog", danger: true, icon: "") { Id = "confirm-dialog-form" };
+            "catalog.confirm.off", "/base/catalog", "/base/catalog", danger: true, icon: Ic.XCircle) { Id = "confirm-dialog-form" };
         // end
     }
 

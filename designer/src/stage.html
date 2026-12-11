@@ -56,11 +56,15 @@ function desk(p){
   const bg='<div class="bgt">'+'<i></i>'.repeat(8)+'</div>';
   if(p.kind==='push') return bg+'<div class="toast">'+'<div class="anote">'+p.body+'</div></div>';
   return bg+'<div class="scrimd"></div><div class="dlg">'+p.body+'</div>'}
+function syncApp(){document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===app))}
 function render(){
+  syncApp();history.replaceState(null,'','#'+app+(page?'/'+page:''));
   tabs.innerHTML='';document.getElementById('view').hidden=(app==='els'||app==='kit'||ver==='v0');document.getElementById('apps').hidden=(ver==='v0');
   if(app==='els'){st.innerHTML='<div style="width:100%">'+ELS+'</div>';st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));return}
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
+  const cur=tabs.children[page];if(cur)tabs.scrollLeft=cur.offsetLeft-(tabs.clientWidth-cur.offsetWidth)/2;
+  const ap=document.querySelector('#apps [aria-pressed=true]');if(ap){const a=document.getElementById('apps');a.scrollLeft=ap.offsetLeft-(a.clientWidth-ap.offsetWidth)/2}
   const p=PAGES[app][page];
   if(p.kind==='live'){const fx=APPS[app].accent?' · feste Farbe':'';
     st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Computer)"></iframe></div></div>';
@@ -129,5 +133,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.classList.contains('rng')){e.target.style.setProperty('--p',e.target.value+'%');const r=e.target.previousElementSibling&&e.target.previousElementSibling.querySelector('.rv');if(r)r.textContent=e.target.value+' %'}});
 
 setAccent('#7c5ce6');
+function fromHash(){const h=location.hash.slice(1).split('/');if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}}
+fromHash();addEventListener('hashchange',()=>{fromHash();render()});
 render();
 </script>

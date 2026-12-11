@@ -1,11 +1,13 @@
 # Publishes the image of a release: ghcr.io/juloc/ui-designer:<version>.
-# Runs only for a version tag (v0.3.0); the tag must equal <Version> in Directory.Build.props, and the stack file must pin that same version
+# Runs only for a version tag (v0.3.0) or a dev tag (v0.3.0-dev.1); the tag must equal <Version> in Directory.Build.props, and the stack file must pin that same version
 # (scripts/check-stack.sh), so an image never carries a version that is not the one in the code. Nothing is pushed from a developer's machine.
 name: release
 
 on:
   push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-dev.[0-9]+"
 
 permissions:
   contents: read

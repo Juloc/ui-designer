@@ -8,7 +8,7 @@ name: ui-designer
 
 services:
   app:
-    image: ghcr.io/juloc/ui-designer:0.1.3
+    image: ghcr.io/juloc/ui-designer:0.2.0-dev.1
     restart: unless-stopped
     volumes:
       - data:/data

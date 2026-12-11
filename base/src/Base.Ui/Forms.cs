@@ -42,7 +42,7 @@ public sealed class FormState
     /// <summary>The names the page keeps across a step-up (<see cref="PageAttribute.KeepOnStepUp"/>); a control with one of these names must be plain text of the person's own.</summary>
     internal IReadOnlySet<string>? Keep { get; set; }
 
-    internal bool IsKept(string name) => Keep is not null && Keep.Contains(name);
+    internal bool IsKept(string name) => Keep is not null && StepUpMemory.Allows(Keep, name);
     private bool _problemRead, _noticeClaimed;
 
     /// <summary>
@@ -119,10 +119,14 @@ public sealed class FormState
 /// <summary>What a page answers to a post: go to another page, show the form again with its errors, or fail.</summary>
 public sealed class PageResult
 {
-    internal enum Kind { Redirect, ShowAgain, Show, Fail, Resume }
+    internal enum Kind { Redirect, ShowAgain, Show, Fail, Resume, RedirectOut }
 
     internal Kind Which { get; }
     internal string? To { get; }
+
+    /// <summary>For <see cref="Kind.RedirectOut"/>: the address and the hosts the code of the page allows. Checked by the host of the page, which also knows the environment.</summary>
+    internal Uri? Out { get; private init; }
+    internal string[] OutHosts { get; private init; } = [];
     internal int ShowStatus { get; private init; } = StatusCodes.Status200OK;
     internal string? Hint { get; }
     internal (string Name, int Value)[] HintValues { get; private init; } = [];
@@ -131,6 +135,15 @@ public sealed class PageResult
 
     /// <summary>The value of the session cookie to set with a redirect (a sign-in); never rendered and never logged.</summary>
     internal string? SessionToken { get; private init; }
+
+    /// <summary>The token of the pending second step of a sign-in to put into its cookie with a redirect (<see cref="NextStep"/>); never rendered and never logged.</summary>
+    internal string? StepToken { get; private init; }
+
+    /// <summary>The token of a remembered device to put into its own cookie with a redirect (<see cref="SignedIn"/>, AUTH-18); never rendered and never logged.</summary>
+    internal string? DeviceToken { get; private init; }
+
+    /// <summary>Clear the cookie of the pending second step with this redirect (a sign-in that is finished, or a step that is over).</summary>
+    internal bool ClearStep { get; private init; }
 
     /// <summary>Clear the session cookie with a redirect (a sign-out).</summary>
     internal bool EndSession { get; private init; }
@@ -145,12 +158,25 @@ public sealed class PageResult
 
     /// <summary>
     /// A sign-in succeeded: 303 to a page of this server and the session cookie with it. The pipeline owns the cookie (its name, its rules, AUTH-02); the page
-    /// only hands over the value the service returned.
+    /// only hands over the value the service returned. <paramref name="deviceToken"/>: the person asked to remember this device (AUTH-18), which goes into its own cookie.
     /// </summary>
-    public static PageResult SignedIn(string to, string sessionToken, string? hintKey = null) =>
+    public static PageResult SignedIn(string to, string sessionToken, string? hintKey = null, string? deviceToken = null) =>
         RequestChecks.IsLocalPath(to) && !string.IsNullOrEmpty(sessionToken)
-            ? new(Kind.Redirect, to, hintKey) { SessionToken = sessionToken }
+            ? new(Kind.Redirect, to, hintKey) { SessionToken = sessionToken, ClearStep = true, DeviceToken = string.IsNullOrEmpty(deviceToken) ? null : deviceToken }
             : throw new ArgumentException("A sign-in goes to a path of this server and brings a session.", nameof(to));
+
+    /// <summary>
+    /// The password was right and a second step follows (AUTH-06, decision 417): 303 to the page of the code, and the token of the pending step goes into its own cookie (HttpOnly, SameSite=Strict, limited to the sign-in pages, five minutes). No session is made.
+    /// The pipeline owns the cookie; the page only hands over the value the service returned.
+    /// </summary>
+    public static PageResult NextStep(string to, string stepToken) =>
+        RequestChecks.IsLocalPath(to) && !string.IsNullOrEmpty(stepToken)
+            ? new(Kind.Redirect, to) { StepToken = stepToken }
+            : throw new ArgumentException("A step goes to a path of this server and brings a token.", nameof(to));
+
+    /// <summary>The pending second step is over (its tries are used, or it ran out): 303 to a page of this server, with a hint, and the cookie of the step is cleared. No session is made.</summary>
+    public static PageResult StepEnded(string to, string? hintKey = null) =>
+        RequestChecks.IsLocalPath(to) ? new(Kind.Redirect, to, hintKey) { ClearStep = true } : throw new ArgumentException("A redirect goes to a path of this server.", nameof(to));
 
     /// <summary>The session ended: 303 to a page of this server and the session cookie is cleared.</summary>
     public static PageResult SignedOut(string to) =>
@@ -204,6 +230,15 @@ public sealed class PageResult
         HintCookie.Encode(hintKey, values ?? [], action);          // refuses a wrong name, number or link now, in the code that made it
         return new(Kind.Redirect, to, hintKey) { HintValues = values ?? [], HintAction = action };
     }
+
+    /// <summary>
+    /// Goes to ANOTHER server after a post, safely (SEC-02): the address is one the server only knew after its own call (the authorization address of a bank), and <paramref name="allowedHosts"/> are the hosts the CODE of the page or service names, never a value
+    /// of the request. Refused, with a 500 and a line in the log (host and path only, never the query or the fragment), when: the address is not absolute; the scheme is not <c>https</c>; it has a user; the host is not exactly one of the allowed hosts (no case, after IDN
+    /// normalisation; no wildcard, no subdomain, no trailing dot); the port is not the default; or the list is empty. Only when the host environment is Development, a loopback host (<c>localhost</c>, <c>127.0.0.1</c>, <c>::1</c>) in the list may use <c>http</c> and any port
+    /// (a fake provider of the developer). The answer is a page that moves on by itself (<see cref="Base.Ui.GoOn"/>, status 200, <c>no-store</c>, the security headers), not a 303: the content policy's <c>form-action 'self'</c> makes a browser refuse a 303 that answers a form
+    /// (decision 239). The session stays as it is.
+    /// </summary>
+    public static PageResult RedirectOut(Uri to, params string[] allowedHosts) => new(Kind.RedirectOut) { Out = to, OutHosts = allowedHosts ?? [] };
 
     /// <summary>The id of the kept post that <see cref="ResumePost"/> runs again.</summary>
     internal string? ResumeId { get; private init; }

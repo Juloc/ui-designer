@@ -40,7 +40,7 @@ public sealed class GrantConnect(ConnectStore store, ConnectOptions options, Aud
             return Error.Conflict("return_changed", "This app was connected with another return address.");
         var code = ConnectRules.NewCode();
         await store.IssueCodeAsync(c.Tx, c.In, c.UserId, ConnectRules.Hash(code), c.Ct);
-        await audit.AddAsync(c.Tx, c.Caller.Name, "connect.grant", c.Client.Address, $"{req.Name} ({req.Origin}) scopes={string.Join(",", c.In.Scopes)}{(existing is null ? "" : " again")}", c.Ct);
+        await audit.AddAsync(c.Tx, c.Caller.Name, "connect.grant", c.Client.Address, $"{req.Name} ({req.Origin}) scopes={string.Join(",", c.In.Scopes)}{(existing is null ? "" : " again")}{(req.NewKey ? " newKey" : "")}", c.Ct);
         return new ConnectGranted(code, existing is not null);
     }
 }
@@ -53,7 +53,7 @@ public sealed class DenyConnect(ConnectOptions options, AuditStore audit) : Serv
 
     /// <summary>The request as the service must see it: it passes the same checks as at the page (a wrong request is not trusted because it came through a form).</summary>
     internal static Error? Check(ConnectOptions options, ConnectRequest r) =>
-        ConnectRules.IsConsistent(r, options.Scopes) ? null : Error.Invalid("invalid", "The request is not valid.");
+        ConnectRules.IsConsistent(r, options) ? null : Error.Invalid("invalid", "The request is not valid.");
 
     protected override Error? Validate(ConnectRequest input) => Check(options, input);
 
@@ -65,11 +65,12 @@ public sealed class DenyConnect(ConnectOptions options, AuditStore audit) : Serv
 }
 
 /// <summary>
-/// The exchange (<c>POST /api/connect/token</c>): the server of the asking app gives the code, the verifier and the return address, and gets the key once. No session: the code, its verifier and the return address are the proof. A wrong verifier or return
+/// The exchange (<c>POST /api/connect/token</c>): the server of the asking app gives the code, the verifier and the return address, and gets the key once; when the asking app proves it holds the live key of this very origin (the marker <c>keyKeep=1</c> and that key as Bearer) the key is kept and rights are added, unless the code
+/// was granted for <c>newKey=1</c>; every other exchange makes a fresh key (decision 369). No session: the code, its verifier and the return address are the proof. A wrong verifier or return
 /// address uses the code up; a second presentation of a redeemed code fails and, with the right verifier and return address, takes back what the code made (RFC 6749 4.1.2). The history gets an entry for every exchange, replay and failed try of a real
 /// code (never the code, the verifier or a key; a code nobody issued leaves none). Execute: the logic owns its transaction, and the doors count wrong tries per address before anything is compared.
 /// </summary>
-public sealed class RedeemConnect(ConnectStore store) : Service<ConnectRedeemInput, ConnectRedeemed>
+public sealed class RedeemConnect(ConnectStore store, ConnectOptions options) : Service<ConnectRedeemInput, ConnectRedeemed>
 {
     public override ServiceInfo Info => ServiceInfo.Public(Op.Execute);
 
@@ -84,7 +85,33 @@ public sealed class RedeemConnect(ConnectStore store) : Service<ConnectRedeemInp
 
     protected override async ValueTask<Result<ConnectRedeemed>> Run(Call<ConnectRedeemInput> c)
     {
-        var result = await store.RedeemAsync(ConnectRules.Hash(c.In.Code), c.In.Verifier, ConnectRules.Canonical(c.In.Return)!, c.Client.Address, c.Ct);
+        var result = await store.RedeemAsync(ConnectRules.Hash(c.In.Code), c.In.Verifier, ConnectRules.Canonical(c.In.Return)!, c.Client.Address, c.In.HeldKey, [.. options.Scopes.Select(s => s.Key)], c.Ct);
+        return result.Outcome == ConnectRedeem.Ok ? result.Redeemed! : Error.Invalid("invalid_grant", "The code is not valid (anymore).");
+    }
+}
+
+/// <summary>
+/// The install exchange (<c>POST /api/connect/token</c> with <c>grant: "install"</c>, decision 405): the app the Docker app installs gives the install code and its origin and gets its key once, with no browser and no person. The granter's hook
+/// (<see cref="ConnectOptions.Install"/>) decides what the code stands for; without a hook there is no such grant. No session: the code is the proof, and the door counts wrong tries per address before anything is compared. Execute: the logic owns its
+/// transaction, as for <see cref="RedeemConnect"/>. The history gets <c>connect.installed</c> (the app and its rights, never the code or a key) or, for a code the granter made, <c>connect.failed</c>.
+/// </summary>
+public sealed class InstallConnect(ConnectStore store, ConnectOptions options) : Service<ConnectInstallInput, ConnectRedeemed>
+{
+    public override ServiceInfo Info => ServiceInfo.Public(Op.Execute);
+
+    protected override Error? Validate(ConnectInstallInput input)
+    {
+        var v = new Validator();
+        if (string.IsNullOrEmpty(input.Code) || input.Code.Length > 200) v.Fail("code", Validator.NotValid);
+        // a lower case origin and nothing else: the spelling a browser sends in Origin, so what the hook binds the code to is one thing
+        if (input.Origin is not { Length: > 0 and <= 200 } || ConnectRules.UriProblem(input.Origin) is not null || ConnectRules.OriginOf(input.Origin) != input.Origin) v.Fail("origin", Validator.NotValid);
+        return v.Error;
+    }
+
+    protected override async ValueTask<Result<ConnectRedeemed>> Run(Call<ConnectInstallInput> c)
+    {
+        if (options.Install is null) return Error.Invalid("unsupported_grant_type", "This app takes no install grant.");
+        var result = await store.InstallAsync(c.In, c.Client.Address, [.. options.Scopes.Select(s => s.Key)], c.Ct);
         return result.Outcome == ConnectRedeem.Ok ? result.Redeemed! : Error.Invalid("invalid_grant", "The code is not valid (anymore).");
     }
 }
@@ -124,6 +151,7 @@ public sealed class RevokeConnectedApp(ConnectStore store, AuditStore audit) : S
         var app = await store.RevokeByIdAsync(c.Tx, c.In, c.Ct);
         if (app is null) return Error.NotFound("connect.app_unknown", "This app is not connected (anymore).");
         await audit.AddAsync(c.Tx, c.Caller.Name, "connect.revoke", c.Client.Address, $"{app.Name} ({app.Origin})", c.Ct);
+        await store.NotifyChangedAsync(c.Tx, app, app.Scopes, [], c.Ct);       // the granter's hook (ConnectOptions.OnChanged) runs in this transaction; if it throws, the revoke is undone
         return new None();
     }
 }

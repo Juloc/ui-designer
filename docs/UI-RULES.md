@@ -28,7 +28,8 @@ The one place for how every app of the family looks and behaves. **Binding for e
 - **B2 (owner, 8 Dec)** Small sub-parts are tabs at the top of the page, not menu entries.
 - **B3 (owner, 8 Dec, said many times)** Settings are never a page of their own without the menu: a click on Settings swaps the left menu for the settings areas; the content of the chosen area is on the right.
 - **B4 (owner, 8 Dec)** One way back at one fixed place: computer at the very top of the menu ("‹ Caddy"); phone at the left of the top bar with the title beside it. Never a second arrow beside the page title.
-- **B5 (proposal)** The person button at the foot of the menu opens the same settings, at the area Account. No menu of its own full of options.
+- **B5 (owner, 10 Dec, "said a hundred times")** The person button (also the round letter on the JulOS desktop) opens the settings at the area Account directly. It never opens a menu.
+- **B5a (owner, 10 Dec)** On the JulOS desktop, JulOS's own pages (settings and the rest) open as windows like every app, as in the old JulOS.
 - **B6 (proposal)** Fixed order of the areas: the app's own (for example Proxy, Certificates) first, then System (People, Connections, Installation), at the bottom Me (Account, Appearance, AI).
 - **B7 (proposal)** The foot of the menu holds two things: Settings and the person. The bell is at the top right, as on the phone.
 
@@ -94,3 +95,5 @@ The one place for how every app of the family looks and behaves. **Binding for e
 | 2026-12-10 | Card: the phone pill with six places jumped between pages; answer "swipe, always at the front". | B1a (new) |
 | 2026-12-10 | Docker container table: all 14 columns stay; the table scrolls sideways with the name left and the row icons right standing still; every column but the first can be hidden by right-click on the header (none hidden at first). Before: "sieht komplett verbuggt aus" (cramped columns, values touching, English word). | C1, C2 |
 | 2026-12-10 | After the switch to the new JulOS: "warum ist Rechner in der JulOS-Seitenmenü?" (the host list was named like the Rechner app) and "wo ist mein Remote-Desktop?". Card asked where the host list goes. | B1b (new) |
+| 2026-12-10 | "Die Rechner-App macht alles, wozu ist das in JulOS?" (card answer: host list fully into the Rechner app): the entry left the JulOS menu; JulOS shows nothing about machines. | B1b |
+| 2026-12-10 | "Warum sind die JulOS-Einstellungen kein Fenster?" and "wenn ich auf J drücke: hab hundertmal gesagt, kein Menü auf Profil!" | B5 (now his rule), B5a (new) |
