@@ -2,6 +2,13 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## 0.2.0-dev.1 (on dev)
+
+- Base 2.0.0-dev.68.
+- The app can be installed from the JulOS store.
+- Stage on the phone: a short header that scrolls away; the app choice and the page buttons are one row each that you swipe. The chosen app stays marked, also after a reload; the stage remembers the app and page in the address.
+- Stage: the old docker (two drafts), julos-shell and kit 1.5 apps are gone; "docker-app" is called "Docker".
+
 ## 0.1.3 (2026-12-04)
 
 - Stage: the Kalender app now shows 13 pages in the look of base's 1.4.0 kit (calendar list with a detail page, words as an entry, fixed dates, access words), phone and computer, light and dark.

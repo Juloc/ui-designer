@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks the production stack file (deploy/stack/docker-compose.yml) by the rules base's check-app.sh applies to the app's own Compose file (OPS-01, OPS-02),
 # plus what only a production file needs: no published port at all (the app sits on Caddy's external network "proxy", the database never does),
-# and an image tag equal to <Version> in Directory.Build.props.
+# and an image tag equal to <Version> in Directory.Build.props (X.Y.Z, or X.Y.Z-dev.N on dev).
 # Usage: scripts/check-stack.sh            (CI runs it on every push; release.yml runs it before an image is built)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,6 +26,7 @@ top networks | grep -A1 -E '^  proxy:$' | grep -qE '^\s+external: true$' || bad 
 ! grep -qE '^\s+(BASE_DB|TZ):' "$f" || bad OPS-02 "a new stack needs no BASE_DB and no TZ (base 0.4.12)"
 
 version="$(sed -n 's|.*<Version>\(.*\)</Version>.*|\1|p' Directory.Build.props | head -1)"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?$ ]] || bad OPS-05 "the version $version is neither X.Y.Z nor X.Y.Z-dev.N"
 tag="$(sed -n 's|^\s*image: ghcr.io/juloc/ui-designer:\(.*\)$|\1|p' "$f")"
 [ "$tag" = "$version" ] || bad OPS-05 "the stack pins ui-designer:$tag, but Directory.Build.props says $version"
 
