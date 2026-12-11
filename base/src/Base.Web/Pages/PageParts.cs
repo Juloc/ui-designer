@@ -13,44 +13,6 @@ internal static class Words
         roles.All.FirstOrDefault(r => r.Key == key) is { } r ? r.Name.For(language) : key ?? "";
 }
 
-/// <summary>The round mark at the start of a row: an icon (<c>dot</c>).</summary>
-internal sealed class Lead(string icon, string? variant = null) : IComponent
-{
-    public void Write(ref Html h)
-    {
-        h.Open(Tag.Span); h.Class("dot"u8); if (variant is not null) h.Class(variant); Icon.Write(ref h, icon); h.Close(Tag.Span);
-    }
-}
-
-/// <summary>One row of a list in a card (<c>row</c>, with a round lead (a <see cref="Lead"/> or an <see cref="Initial"/>), a title, a second line and what stands at the end), as the 0.x lists drew it.</summary>
-internal sealed class ListRow(IComponent lead, IComponent title, IComponent? sub, params IComponent[] end) : IComponent
-{
-    public void Write(ref Html h)
-    {
-        h.Open(Tag.Li);
-        h.Open(Tag.Div); h.Class("row"u8); h.Class("wrap"u8);
-        lead.Write(ref h);
-        h.Open(Tag.Div); h.Class("g"u8);
-        h.Open(Tag.Span); h.Class("rn"u8); title.Write(ref h); h.Close(Tag.Span);
-        if (sub is not null) { h.Open(Tag.Span); h.Class("rm"u8); sub.Write(ref h); h.Close(Tag.Span); }
-        h.Close(Tag.Div);
-        foreach (var e in end) e.Write(ref h);
-        h.Close(Tag.Div);
-        h.Close(Tag.Li);
-    }
-}
-
-/// <summary>A list in a card without padding: its rows are lines.</summary>
-internal sealed class RowList(params IComponent[] rows) : IComponent
-{
-    public void Write(ref Html h)
-    {
-        h.Open(Tag.Ul); h.Class("list"u8);
-        foreach (var r in rows) r.Write(ref h);
-        h.Close(Tag.Ul);
-    }
-}
-
 /// <summary>A card with a title and one action at the right of the title, the list or table below it (<c>flushCard()</c> of 0.x).</summary>
 internal sealed class HeadedCard(string titleKey, IComponent? action, params IComponent[] body) : IComponent
 {
@@ -103,17 +65,8 @@ internal static class DeviceName
 {
     public static (string Browser, string Os, string Icon) Of(string? userAgent)
     {
+        var (browser, os) = DeviceLabels.Parse(userAgent);
         var ua = userAgent ?? "";
-        var os = ua.Contains("Android", StringComparison.Ordinal) ? "Android"
-            : ua.Contains("iPhone", StringComparison.Ordinal) || ua.Contains("iPad", StringComparison.Ordinal) || ua.Contains("iPod", StringComparison.Ordinal) ? "iOS"
-            : ua.Contains("Windows", StringComparison.Ordinal) ? "Windows"
-            : ua.Contains("Mac OS X", StringComparison.Ordinal) || ua.Contains("Macintosh", StringComparison.Ordinal) ? "macOS"
-            : ua.Contains("Linux", StringComparison.Ordinal) || ua.Contains("X11", StringComparison.Ordinal) ? "Linux" : "";
-        var browser = ua.Contains("Firefox/", StringComparison.Ordinal) ? "Firefox"
-            : ua.Contains("Edg/", StringComparison.Ordinal) ? "Edge"
-            : ua.Contains("OPR/", StringComparison.Ordinal) ? "Opera"
-            : ua.Contains("Chrome/", StringComparison.Ordinal) ? "Chrome"
-            : ua.Contains("Safari/", StringComparison.Ordinal) ? "Safari" : "";
         var phone = ua.Contains("Android", StringComparison.Ordinal) || ua.Contains("iPhone", StringComparison.Ordinal) || ua.Contains("iPod", StringComparison.Ordinal) || ua.Contains("Mobile", StringComparison.Ordinal);
         return (browser, os, phone ? Ic.Phone : os.Length > 0 ? Ic.Laptop : Ic.Monitor);
     }

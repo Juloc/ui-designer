@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Base.Accounts;
+using Base.Data;
 using Base.Web.Settings;
 
 namespace Base.Web;
@@ -22,7 +23,7 @@ public sealed record HubConfig(string? Url, string? ClientId, string? Secret, bo
 /// Where the settings live: <c>instance_settings</c>, under keys of their own that no generic rule knows, so the plain settings API can neither read nor write
 /// them (OPS-03). The secret is encrypted with the key that is not in the database (<see cref="SecretBox"/>) and is never sent to a browser (AUTH-13).
 /// </summary>
-public sealed class HubSettingsStore(SettingsStore store, SecretBox box)
+public sealed class HubSettingsStore(SettingsStore store, SecretBox box, HubSignInOffer offer)
 {
     public const string UrlKey = "hub.url", ClientKey = "hub.client_id", SecretKey = "hub.secret", EnabledKey = "hub.enabled", NameKey = "hub.name";
 
@@ -44,6 +45,7 @@ public sealed class HubSettingsStore(SettingsStore store, SecretBox box)
         var cfg = await GetAsync(ct);
         ActiveOrigin = cfg is { Active: true, Url: { } url } ? url : null;
         ActiveName = cfg.Active ? cfg.DisplayName : null;
+        offer.On = cfg.Active;
     }
 
     public async Task<HubConfig> GetAsync(CancellationToken ct = default) => From(await store.GetInstanceAsync(ct));
@@ -73,6 +75,16 @@ public sealed class HubSettingsStore(SettingsStore store, SecretBox box)
         await RefreshAsync(ct);
     }
 
+    /// <summary>The sign-in client a connect made, inside the connect's one transaction (decision 369): address, client id, a new secret, switched on; the name belongs to the address it was read from, so it goes when the address changed.</summary>
+    internal async Task SaveInAsync(SqlTx tx, string url, string clientId, string secret, string? previousUrl, CancellationToken ct)
+    {
+        await SettingsStore.SetInstanceAsync(tx, UrlKey, Json(url), ct);
+        await SettingsStore.SetInstanceAsync(tx, ClientKey, Json(clientId), ct);
+        await SettingsStore.SetInstanceAsync(tx, SecretKey, Json(Convert.ToBase64String(box.Encrypt(secret, SecretOwner))), ct);
+        await SettingsStore.SetInstanceAsync(tx, EnabledKey, JsonSerializer.Serialize(true), ct);
+        if (url != previousUrl) await SettingsStore.DeleteInstanceAsync(tx, NameKey, ct);
+    }
+
     /// <summary>Stores a new secret alone (encrypted, as in <see cref="SaveAsync"/>); the address, the client id and the switch stay as they are.</summary>
     public Task SaveSecretAsync(string secret, CancellationToken ct = default) =>
         store.SetInstanceAsync(SecretKey, Json(Convert.ToBase64String(box.Encrypt(secret, SecretOwner))), ct);
@@ -89,6 +101,7 @@ public sealed class HubSettingsStore(SettingsStore store, SecretBox box)
         foreach (var key in new[] { UrlKey, ClientKey, SecretKey, EnabledKey, NameKey }) await store.DeleteInstanceAsync(key, ct);
         ActiveOrigin = null;
         ActiveName = null;
+        offer.On = false;
     }
 }
 

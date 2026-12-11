@@ -2,6 +2,7 @@ using Base.Accounts;
 using Base.Core;
 using Base.Service;
 using Base.Ui;
+using Base.Web.Door;
 
 namespace Base.Web.Pages;
 
@@ -14,7 +15,7 @@ internal sealed class InviteLinkDialog(string name, string link, DateTimeOffset 
     public void Write(ref Html h) =>
         new DialogCard("people.link_title", doneHref,
             [new Muted(new SayAt("people.link_text", "date", expires, ("name", name))), new El(Tag.Div, new LinkField(link)).Class("line")],
-            [], [new LinkButton(doneHref, "people.link_done", ButtonKind.Primary)]).Write(ref h);
+            [], [new LinkButton(doneHref, "people.link_done", ButtonKind.Primary) { IconName = Ic.Check }]).Write(ref h);
 }
 
 /// <summary>Loads the one person a page of the people is about (a 404 when the id is none) so each of those pages need only say what it asks and what it does.</summary>
@@ -90,7 +91,7 @@ internal sealed class PersonAddPage(ReadRoles readRoles, AddPerson add) : Page
         {
             page.AddDialog(new DialogCard("people.link_title", "/people",
                 [new Muted(new SayAt("people.link_text", "date", made.Invite.ExpiresAt, ("name", made.Person.Name))), new El(Tag.Div, new LinkField(_link)).Class("line")],
-                [], [new LinkButton("/people", "people.link_done", ButtonKind.Primary)]));
+                [], [new LinkButton("/people", "people.link_done", ButtonKind.Primary) { IconName = Ic.Check }]));
             return;
         }
         const string id = "add-person-form";
@@ -103,8 +104,87 @@ internal sealed class PersonAddPage(ReadRoles readRoles, AddPerson add) : Page
                     new FormControl("name", "people.name", Form, maxLength: 100).Hint("people.name_hint").Hints("off").Raw().Required().Autofocus(),
                     new RoleSelect("role", Form, _roles, start)) { Id = id },
             ],
-            [], [new LinkButton("/people", "common.cancel", ButtonKind.Quiet), new Button("people.add") { FormId = id, IconName = Ic.Plus }]));
+            [], [new LinkButton("/people", "common.cancel", ButtonKind.Quiet) { IconName = Ic.X }, new Button("people.add") { FormId = id, IconName = Ic.Plus }]));
     }
+}
+
+/// <summary>
+/// A signed-in person invites somebody (decision 401, mode 2 and up): a name only, the person is made with the role the app named for people who come in by themselves, and the answer is the page that shows the link once, like the administrator's. A member has a few open
+/// invitations at a time (429). Where the mode does not let a member invite, the page is a 404 for a visit and a post (the page does not tell that it exists).
+/// </summary>
+// Budget: the invitation is Execute logic on its own connections (7 trips), PERF-02.
+[Budget(Calls = 3, Trips = 7)]
+[Page("/people/invite", Permissions.Session, MaxBody = 4096)]
+internal sealed class InviteByMemberPage(ReadRegistration read, InviteByMember invite) : Page
+{
+    private PersonCreated? _created;
+    private string _link = "";
+
+    public override async ValueTask Load(PageContext c)
+    {
+        var state = await c.Run(read, default);
+        if (!state.Ok || !state.Value.MembersInvite) c.Fail(state.Error ?? Error.NotFound());
+    }
+
+    public override async ValueTask<PageResult> Post(PageContext c, FormData form)
+    {
+        var result = await c.Run(invite, form.Get("name"));
+        if (!result.Ok) return RegistrationAnswer.Of(result.Error!);
+        _created = result.Value;
+        _link = c.Origin + "/invite/" + result.Value.Invite.Token;
+        return PageResult.Render();
+    }
+
+    public override void Define(PageBody page)
+    {
+        page.Title("people.invite_title");
+        if (_created is { } made)
+        {
+            page.AddDialog(new InviteLinkDialog(made.Person.Name, _link, made.Invite.ExpiresAt, "/"));
+            return;
+        }
+        const string id = "invite-form";
+        page.AddDialog(new DialogCard("people.invite_title", "/",
+            [
+                new ProblemNotice(Form.Problem),
+                new Muted("people.invite_text"),
+                new Form("/people/invite", new FormControl("name", "people.name", Form, maxLength: 100).Hint("people.name_hint").Hints("off").Raw().Required().Autofocus()) { Id = id },
+            ],
+            [], [new LinkButton("/", "common.cancel", ButtonKind.Quiet) { IconName = Ic.X }, new Button("people.add") { FormId = id, IconName = Ic.Plus }]));
+    }
+}
+
+/// <summary>The question before an administrator lets a waiting person in (mode 3): the person becomes active, the app's hook runs in the same transaction, the history says who approved. A visit changes nothing.</summary>
+// Budget: the approval is Execute logic on its own connections (the person, the hook's rows, the audit line), PERF-02.
+[Budget(Calls = 3, Trips = 6)]
+[Page("/people/{id:guid}/approve", BasePermissions.People, MaxBody = 4096)]
+internal sealed class PersonApprovePage(ReadPerson read, ApprovePerson approve) : PersonDialogPage(read)
+{
+    public override async ValueTask<PageResult> Post(PageContext c, FormData form)
+    {
+        var id = IdOf(c);
+        var result = await c.Run(approve, id);
+        return result.Ok ? PageResult.Redirect($"/people/{id}", "people.approved") : RegistrationAnswer.Of(result.Error!);
+    }
+
+    public override void Define(PageBody page) =>
+        page.Title("people.approve").AddDialog(new ConfirmDialog("people.approve_title", [new Muted(new El(Tag.Strong, new Text(Person.Person.Name))), new Muted("people.approve_text")], "people.approve", $"/people/{Id}/approve", $"/people/{Id}", danger: false, icon: Ic.Check, problem: Form.Problem));
+}
+
+/// <summary>The question before an administrator turns a waiting person away: the account, which never signed in, is removed and the history keeps the line. A visit changes nothing.</summary>
+// Budget: the refusal is Execute logic on its own connections (the person and the audit line), PERF-02.
+[Budget(Calls = 3, Trips = 5)]
+[Page("/people/{id:guid}/refuse", BasePermissions.People, MaxBody = 4096)]
+internal sealed class PersonRefusePage(ReadPerson read, RefusePerson refuse) : PersonDialogPage(read)
+{
+    public override async ValueTask<PageResult> Post(PageContext c, FormData form)
+    {
+        var result = await c.Run(refuse, IdOf(c));
+        return result.Ok ? PageResult.Redirect("/people", "people.refused") : RegistrationAnswer.Of(result.Error!);
+    }
+
+    public override void Define(PageBody page) =>
+        page.Title("people.refuse").AddDialog(new ConfirmDialog("people.refuse_title", [new Muted(new El(Tag.Strong, new Text(Person.Person.Name))), new Muted("people.refuse_text")], "people.refuse", $"/people/{Id}/refuse", $"/people/{Id}", icon: Ic.X, problem: Form.Problem));
 }
 
 /// <summary>
@@ -174,7 +254,7 @@ internal sealed class PersonRolePage(ReadPerson read, ReadPersonWithRoles readWi
                 new Muted(new Say("people.role_of", ("name", p.Name))),
                 new Form($"/people/{p.Id}/role", new RoleSelect("role", Form, _roles, p.Role ?? "")) { Id = id },
             ],
-            [], [new LinkButton($"/people/{p.Id}", "common.cancel", ButtonKind.Quiet), new Button("common.save") { FormId = id }], size: 's'));
+            [], [new LinkButton($"/people/{p.Id}", "common.cancel", ButtonKind.Quiet) { IconName = Ic.X }, new Button("common.save") { FormId = id, IconName = Ic.Check }], size: 's'));
     }
 }
 
@@ -209,7 +289,7 @@ internal sealed class PersonUnblockPage(ReadPerson read, BlockPerson block) : Pe
 }
 
 /// <summary>
-/// The question before a person is deleted for good: the person, their devices and their settings go, and it cannot be undone; the question names the person. It asks the administrator to confirm who they are first (AUTH-15, 1.2: the post without a fresh proof leads to the confirm page and, after it, is run again, so Delete is pressed once). Nobody deletes themselves; the last administrator stays (AUTH-12).
+/// The question before a person is deleted for good: the person, their devices and their settings go, and it cannot be undone; the question names the person. It asks the administrator to confirm who they are first (AUTH-15: the button of the question is the confirmation, decision 465, so Delete is pressed once; a post without it leads to the confirm page and, after it, is run again). Nobody deletes themselves; the last administrator stays (AUTH-12).
 /// </summary>
 [Page("/people/{id:guid}/delete", BasePermissions.People, MaxBody = 4096)]
 internal sealed class PersonDeletePage(ReadPerson read, DeletePerson delete) : PersonDialogPage(read)
@@ -221,7 +301,7 @@ internal sealed class PersonDeletePage(ReadPerson read, DeletePerson delete) : P
     }
 
     public override void Define(PageBody page) =>
-        page.Title("people.delete").AddDialog(new ConfirmDialog("people.delete_title", [new Muted(new El(Tag.Strong, new Text(Person.Person.Name))), new Muted("people.delete_text")], "people.delete", $"/people/{Id}/delete", $"/people/{Id}", problem: Form.Problem));
+        page.Title("people.delete").AddDialog(new ConfirmDialog("people.delete_title", [new Muted(new El(Tag.Strong, new Text(Person.Person.Name))), new Muted("people.delete_text")], "people.delete", $"/people/{Id}/delete", $"/people/{Id}", problem: Form.Problem) { Confirms = "people.delete" });
 }
 
 /// <summary>The security history of one person (the newest 50 entries, AUTH-10) for the administrator: what happened to the account, never a secret.</summary>
