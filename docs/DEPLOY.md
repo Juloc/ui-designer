@@ -2,7 +2,8 @@
 
 The owner's stack repository takes `deploy/stack/docker-compose.yml`; the image comes from the release workflow. Nothing is pushed from a developer's machine. Host names here are examples (`designer.example.com`).
 
-- `.github/workflows/release.yml`: on a tag `vX.Y.Z` that equals `<Version>` in `Directory.Build.props`, it checks the stage and the stack file, builds and tests the code, then builds and pushes `ghcr.io/juloc/ui-designer:X.Y.Z`. Until the first release the version is `0.1.0-dev` and no image exists.
+- `.github/workflows/release.yml`: on a tag `vX.Y.Z` or a dev tag `vX.Y.Z-dev.N` that equals `<Version>` in `Directory.Build.props`, it checks the stage and the stack file, builds and tests the code, then builds and pushes `ghcr.io/juloc/ui-designer:<version>` (a dev tag gives an image such as `ghcr.io/juloc/ui-designer:0.2.0-dev.1`; a dev tag is a GitHub pre-release).
+- `store/install.json`: the entry for the JulOS store (label "UI Designer", the image above, the same stack as `deploy/stack/docker-compose.yml` with the image filled in by the store, service `app`, port 8080, reached from the home network, data volume `data`, owner of the data folder UID 1654 = the `APP_UID` of the .NET runtime image the Dockerfile uses).
 - `deploy/stack/docker-compose.yml`: stack name `ui-designer`, two services (`app`, `db`) and two volumes (`data`, `db`). No published port: the app joins Caddy's external network `proxy` and Caddy reaches it as `ui-designer-app-1:8080`. `scripts/check-stack.sh` holds the file to the rules and to the version in the code.
 
 ## What the owner does
