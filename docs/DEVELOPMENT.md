@@ -1,6 +1,6 @@
 # Working on UI Designer
 
-An app of the family on base 1.3.0 (a copy in `base/`): one container plus PostgreSQL. It has no data of its own; it serves the designer behind the base's sign-in.
+An app of the family on base 2.0.0-dev.68 (a copy in `base/`): one container plus PostgreSQL. It has no data of its own; it serves the designer behind the base's sign-in.
 
 - Rules: [CLAUDE.md](../CLAUDE.md) and [base/RULES.md](../base/RULES.md). How a page, a service and a component are written: [base/GUIDE.md](../base/GUIDE.md). Why it is built this way: [DECISIONS.md](DECISIONS.md).
 - **The designer** is in `designer/`: `designer/src/` (the stage, the kit, the apps' screens as `apps/*.json`, the live pages) and `designer/site/`, what `python3 -I designer/src/build.py` makes of it (run it from anywhere, then commit the result; CI checks it). How screens are added: [HOW.md](HOW.md).
