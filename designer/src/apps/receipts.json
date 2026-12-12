@@ -1,0 +1,73 @@
+{
+ "name": "Belege",
+ "brand": "Belege",
+ "icon": "receipt",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "Belege · A",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/belege-a.html"
+  },
+  {
+   "name": "Belege · B",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/belege-b.html"
+  },
+  {
+   "name": "Belege · C",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/belege-c.html"
+  },
+  {
+   "name": "Beleg · A",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/beleg-a.html"
+  },
+  {
+   "name": "Beleg · B",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/beleg-b.html"
+  },
+  {
+   "name": "Beleg · C",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/beleg-c.html"
+  },
+  {
+   "name": "Foto",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/foto.html"
+  },
+  {
+   "name": "Teilen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/receipts/teilen.html"
+  }
+ ]
+}
