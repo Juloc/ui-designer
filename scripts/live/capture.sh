@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# usage: capture.sh <app-root> <outdir> "name=path name=path ..."  (throwaway pg + app + test account + seed, pages fetched with curl)
+# usage: capture.sh <app-root> <outdir> "name=path name=path ..." [seed.sql]
+# throwaway pg + app + test account + seed (the repo's scripts/walkthrough-seed.sql, or the given file), German pages fetched with curl
 set -uo pipefail
-here=$(cd "$(dirname "$0")" && pwd); root=$1; out=$2; pages=$3
+here=$(cd "$(dirname "$0")" && pwd); root=$1; out=$2; pages=$3; seed=${4:-}
+mkdir -p "$out"; out=$(cd "$out" && pwd); [ -z "$seed" ] || seed=$(cd "$(dirname "$seed")" && pwd)/$(basename "$seed")
 cd "$root"
-for p in src/*/; do grep -qs 'Base.Web' "$p"/*.csproj && { project="${p%/}"; break; }; done
+project="${CAP_PROJECT:-}"   # the app project folder (default: the first under src/ that uses Base.Web)
+[ -n "$project" ] || for p in src/*/; do grep -qs 'Base.Web' "$p"/*.csproj && { project="${p%/}"; break; }; done
 csproj="$(ls "$project"/*.csproj | head -n1)"
 work="$(mktemp -d)"; pg="uidcap-pg-$$"; app_pid=""
 cleanup(){ [ -z "$app_pid" ] || { kill "$app_pid" 2>/dev/null; wait "$app_pid" 2>/dev/null; }; docker rm -f -v "$pg" >/dev/null 2>&1; rm -rf "$work"; }
@@ -12,7 +15,7 @@ export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 [ "${CAP_BUILT:-}" = 1 ] || nice -n 10 dotnet build "$csproj" -clp:ErrorsOnly >"$work/build.log" 2>&1 || { tail -30 "$work/build.log"; exit 2; }
 dll="$(dotnet msbuild "$csproj" -getProperty:TargetPath 2>/dev/null)"
 image="$(grep -ohE 'image: +postgres:[A-Za-z0-9._-]+' docker-compose.yml 2>/dev/null | head -n1 | sed 's/image: *//')"
-docker run -d --rm --name "$pg" -e POSTGRES_PASSWORD=walk-throwaway -p 127.0.0.1::5432 "${image:-postgres}" >/dev/null || exit 2
+docker run -d --rm --label agent.chat=ui-designer --name "$pg" -e POSTGRES_PASSWORD=walk-throwaway -p 127.0.0.1::5432 "${image:-postgres}" >/dev/null || exit 2
 port="$(docker port "$pg" 5432/tcp | head -n1 | sed 's/.*://')"
 for _ in $(seq 1 120); do docker exec "$pg" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 0.5; done
 code="$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
@@ -41,9 +44,15 @@ m=re.search(r'<code class="secret[^"]*">([^<]+)</code>',open(sys.argv[1],encodin
 PY
 )
 echo "setup2: $(form /setup --data-urlencode step=2 --data-urlencode "code=$code" --data-urlencode user=walker --data-urlencode saved=1 --data-urlencode "totp=$(totp "$SECRET")")"
-[ ! -f scripts/walkthrough-seed.sql ] || docker exec -i "$pg" psql -U postgres -q -v ON_ERROR_STOP=1 < scripts/walkthrough-seed.sql >/dev/null || echo "SEED FAILED"
-curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d 'lang=en&next=/' "$address/preferences"
-mkdir -p "$out"
+# base 2.0: the setup may leave no session; then the sign-in asks the code after the password (/sign-in/code)
+if curl -s -o /dev/null -D - -b "$JAR" "$address/" | grep -qiE '^location: */?(sign-in|setup)'; then
+  sleep 31   # a new 30 s step: the setup's code is used once
+  echo "sign-in: $(form /sign-in --data-urlencode user=walker --data-urlencode "password=$PASS")"
+  echo "sign-in/code: $(form /sign-in/code --data-urlencode "code=$(totp "$SECRET")")"
+fi
+[ -n "$seed" ] || seed=scripts/walkthrough-seed.sql
+[ ! -f "$seed" ] || docker exec -i "$pg" psql -U postgres -q -v ON_ERROR_STOP=1 < "$seed" >/dev/null || echo "SEED FAILED"
+curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d 'lang=de&next=/' "$address/preferences"
 for pp in $pages; do n=${pp%%=*}; u=${pp#*=}
   st=$(curl -s -o "$out/$n.html" -w '%{http_code}' -b "$JAR" "$address$u"); echo "$n $u $st $(wc -c < "$out/$n.html")"
 done
