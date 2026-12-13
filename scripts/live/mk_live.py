@@ -5,7 +5,7 @@ cap,dest,pages=sys.argv[1],sys.argv[2],sys.argv[3]
 pm={}
 for pp in pages.split():
     n,u=pp.split('=',1); pm.setdefault(u.split('?')[0],n)
-KEEP={'Chart.js','Color.js','Copy.js','Dock.js','Dropdown.js','Menu.js','Table.js','SidePanel.js','CategoryPicker.js','FileDrop.js','dom.js','kit.js'}
+KEEP={'Chart.js','Color.js','Copy.js','Dock.js','Dropdown.js','Menu.js','Table.js','SidePanel.js','CategoryPicker.js','FileDrop.js','dom.js','kit.js','menu-at.js'}
 os.makedirs(dest+'/assets',exist_ok=True)
 # assets: everything fetched, minus the scripts that talk to the server or the browser's service worker
 for f in glob.glob(cap+'/_a/**/*',recursive=True):
@@ -14,6 +14,10 @@ for f in glob.glob(cap+'/_a/**/*',recursive=True):
     rel=re.sub(r'^a/[0-9a-f]+/','',rel)
     if rel.endswith('.js') and os.path.basename(rel) not in KEEP: continue
     t=dest+'/assets/'+rel;os.makedirs(os.path.dirname(t),exist_ok=True);shutil.copy(f,t)
+# kept scripts import the live stream; a static page follows no stream, so it gets a stand-in that does nothing
+for d in glob.glob(dest+'/assets/**/',recursive=True):
+    if any('./stream.js' in open(j,encoding='utf-8').read() for j in glob.glob(d+'*.js')):
+        open(d+'stream.js','w').write('// stand-in: a static page follows no live stream\nexport function subscribe() { return () => {}; }\n')
 NEUTRAL='<script>addEventListener("submit",function(e){e.preventDefault()},true);</script>'
 for n in set(pm.values()):
     h=open(cap+'/'+n+'.html',encoding='utf-8').read()
