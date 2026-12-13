@@ -151,7 +151,7 @@ CH = [('1. Jan. 2026', 'Gehalt', 'Gehaltserhöhung', '+6,7 % brutto · +6,4 % ne
       ('1. Jan. 2023', 'Gehalt', 'Gehaltserhöhung', '+6,0 % brutto · +5,3 % netto · real −0,6 %', 'ok', 'up', 'Jahresbrutto 52.000 € auf 55.120 €'),
       ('1. Sep. 2022', 'Job', 'Einstieg bei Muster GmbH', 'Jahresbrutto 52.000 €', '', 'up', 'Softwareentwicklerin')]
 SRC = '<p class="quiet">Reale Veränderung: nach den Verbraucherpreisen des Statistischen Bundesamts (Destatis, Beispielwerte).</p>'
-ADD = btn('Änderung hinzufügen', 'go', 'plus')
+ADD = '<span class="wide-only">' + btn('Änderung hinzufügen', 'go', 'plus') + '</span>'
 def tl_item(d, t, title, line, k, ic_, note):
     return (f'<li class="timeline-item"><span class="timeline-node">{ic("check" if k != "wait" else "clock")}</span><div class="timeline-card"><div class="timeline-top"><b>{title}</b>{tag(t)}<span class="timeline-time">{d}</span></div>'
             f'<div class="timeline-meta">{line}</div><div class="timeline-body">{note}</div><div class="cluster mt">{btn("Bearbeiten", "ghost", "edit")}{btn("Löschen", "ghost", "trash")}</div></div></li>')
@@ -160,9 +160,9 @@ page('verlauf-a', 'verlauf', 'Verlauf', head('Verlauf', 'Alle Änderungen, die n
 
 YEARS = [('2022', 52000, 34100, '', ''), ('2023', 55120, 35900, '+5,3 %', '−0,6 %'), ('2024', 61500, 39300, '+9,5 %', '+7,1 %'), ('2025', 64575, 41100, '+4,6 %', '+2,3 %'), ('2026', 68900, 43712, '+6,4 %', '+4,3 %')]
 def eur(v): return f'{v:,.0f}'.replace(',', '.') + ' €'
-ych = chart_frame('Brutto und Netto im Jahr', [(0, 'Brutto'), (2, 'Netto')], area([y[1] for y in YEARS], 80000, 0) + area([y[2] for y in YEARS], 80000, 2) +
+ych = chart_frame('Brutto und Netto im Jahr', [(0, 'Brutto'), (2, 'Netto')], area([y[1] for y in YEARS], 70000, 0, 30000) + area([y[2] for y in YEARS], 70000, 2, 30000) +
                   ''.join(f'<path class="ch-guide" d="M{x} 0V100"></path>' for x in (0, 25, 50, 75)),
-                  ['60.000 €', '40.000 €', '20.000 €'], [y[0] for y in YEARS], 210, '<p class="rm">Senkrechte Linien: Änderungen (Einstieg, Erhöhung, Teamleitung, bAV)</p>')
+                  ['60.000 €', '50.000 €', '40.000 €'], [y[0] for y in YEARS], 210, '<p class="rm">Senkrechte Linien: Änderungen (Einstieg, Erhöhung, Teamleitung, bAV)</p>')
 tbl = ('<div class="table-wrap"><table class="table" aria-label="Jahre"><thead><tr><th>Jahr</th><th class="num">Brutto</th><th class="num">Netto</th><th class="num">Netto nominal</th><th class="num">real</th></tr></thead><tbody>' +
        ''.join(f'<tr><td>{y[0]}</td><td class="num">{eur(y[1])}</td><td class="num">{eur(y[2])}</td><td class="num">{y[3] or "–"}</td><td class="num">{y[4] or "–"}</td></tr>' for y in reversed(YEARS)) + '</tbody></table></div>')
 page('verlauf-b', 'verlauf', 'Verlauf', head('Verlauf', 'Brutto und Netto je Jahr', ADD) + G(
@@ -200,7 +200,7 @@ def year_line(a, b):
 def inc_card(t, name, amt_, sub, a, b, z, icn, st):
     return card(f'<div class="row wrap">{M(icn)}<div class="g"><span class="rn">{name}</span><span class="rm">{t}</span></div><span class="rn tail">{amt_}<span class="rm">im Monat</span></span></div>' + year_line(a, b) +
                 f'<div class="head2"><span class="rm">2024</span><span class="rm">2025</span><span class="rm">2026</span><span class="rm">2027</span></div><p class="rm">{a} bis {b if b != "–" else "offen"} · {"zählt zum Einkommen" if z == "ja" else "zählt nicht zum Einkommen"}</p>', 'card pad stack')
-page('einkuenfte-b', 'einkuenfte', 'Weitere Einkünfte', head('Weitere Einkünfte', 'Jede Einkunft mit ihrem Zeitraum', ADD.replace('Änderung hinzufügen', 'Einkunft hinzufügen')) + G(
+page('einkuenfte-b', 'einkuenfte', 'Weitere Einkünfte', head('Weitere Einkünfte', 'Jede Einkunft mit ihrem Zeitraum', '<span class="wide-only">' + btn('Einkunft hinzufügen', 'go', 'plus') + '</span>') + G(
     cols('c2', *[inc_card(*i) for i in INC])), bar='Einkunft')
 trs = ''.join(f'<tr><td>{i[0]}</td><td>{i[1]}</td><td class="num">{i[2]}</td><td class="num">{i[4]}</td><td class="num">{i[5]}</td><td>{i[6]}</td><td>{btn("", "ghost icon-only", "edit")}</td></tr>' for i in INC)
 page('einkuenfte-c', 'einkuenfte', 'Weitere Einkünfte', head('Weitere Einkünfte', 'Alle Einkünfte in einer Tabelle', btn('Einkunft hinzufügen', 'go', 'plus')) + G(
