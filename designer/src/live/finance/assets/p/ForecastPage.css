@@ -1,0 +1,6 @@
+/* Prognose: the controls, the notes and the day form of the page (the lines of the chart are in app.css: Vermögen draws with them too) */
+.plan-chart .ch-plot { cursor: pointer; }
+.plan-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.plan-notes { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--text-s); }
+.plan-notes p { margin: 0; }
+.plan-day { display: flex; align-items: end; gap: var(--s2); flex-wrap: wrap; }

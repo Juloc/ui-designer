@@ -11,9 +11,9 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); projects=$
 # The name is the file name of the page (designer/src/live/<key>/<name>.html); the title on the stage is in designer/src/apps/<key>.json.
 TABLE=(
   "ki|ai|capture.sh|||home=/ providers=/providers apps=/apps app=/apps/00000000-0000-7000-8000-0000000000b1 usage=/usage mcp=/mcp settings=/settings"
-  "todo|todo|capture.sh|||home=/ items=/items item=/items/00000000-0000-7000-8000-000000000111 new=/items/new delete=/items/00000000-0000-7000-8000-000000000111/delete areas=/settings/areas reminders=/settings/reminders privacy=/privacy"
+  "todo|todo|capture.sh|||home=/ items=/items item=/items/00000000-0000-7000-8000-000000000111 new=/items/new edit=/items/00000000-0000-7000-8000-000000000111/edit areas=/settings/areas reminders=/settings/reminders privacy=/privacy"
   "caddy|caddy|capture.sh|||overview=/overview routes=/routes domains=/domains providers=/providers apps=/apps protection=/protection statistics=/statistics apply=/apply settings=/settings"
-  "docker|docker-app|docker-cap.sh|||machine=/ stacks=/stacks stack=/stacks/demo containers=/containers container=/containers/demo-web-1 updates=/updates history=/history databases=/databases databases-new=/databases/new settings=/settings/updates"
+  "docker|docker-app|docker-cap.sh|||stacks=/stacks stack=/stacks/demo containers=/containers container=/containers/demo-web-1 updates=/updates history=/history databases=/databases databases-new=/databases/new settings=/settings update-window=/updates?edit=window"
   "finance|finance|capture.sh|||start=/ accounts=/accounts bookings=/bookings contracts=/contracts budgets=/budgets forecast=/forecast wealth=/wealth analysis=/analysis settings=/settings"
   "pages|pages|capture.sh|||sites=/"
   "calendar|calendar|capture.sh|calendar.sql||day=/ week=/week plan=/plan changes=/changes settings=/settings fixed=/settings/fixed"
