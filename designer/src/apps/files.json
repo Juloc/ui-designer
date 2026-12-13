@@ -1,0 +1,41 @@
+{
+ "name": "Dateien",
+ "brand": "Dateien",
+ "icon": "folder",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "Dateien",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/files/files.html"
+  },
+  {
+   "name": "Verlauf",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/files/history.html"
+  },
+  {
+   "name": "Einstellungen (Dateien)",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/files/files-settings.html"
+  },
+  {
+   "name": "Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/files/settings.html"
+  }
+ ]
+}
