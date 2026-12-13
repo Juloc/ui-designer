@@ -10,6 +10,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .bar0 h1{margin:0 6px 0 0;font-size:20px;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
 .bar0 h1 b{font-weight:700}
 .sw2{display:inline-flex;gap:2px;padding:3px;border-radius:20px;background:var(--soft)}
+.sw2[hidden]{display:none}   /* display above would beat [hidden]: the Elemente page hides the view switch */
 .sw2 button{height:32px;padding:0 13px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:color .25s,background .35s var(--spring),box-shadow .35s,transform .25s var(--spring)}
 .sw2 button:active{transform:scale(.94)}
 .sw2 button[aria-pressed="true"]{color:var(--accent);font-weight:600;background:var(--card-solid);box-shadow:0 1px 2px rgba(76,50,170,.1),0 6px 14px -8px rgba(76,50,170,.55)}
@@ -286,7 +287,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
   .bar0 .sw2 button{padding:0 10px}
   .bar0 #theme button{padding:0 7px;font-size:12.5px}
   .bar0 h1{font-size:17px}
-  .bar0 .sw2[hidden]{display:none}
   .bar0 .sw2::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding-bottom:2px;overscroll-behavior-x:contain}
   .tabs button{flex:none;height:32px;padding:0 13px}
