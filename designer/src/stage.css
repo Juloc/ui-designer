@@ -10,6 +10,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .bar0 h1{margin:0 6px 0 0;font-size:20px;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
 .bar0 h1 b{font-weight:700}
 .sw2{display:inline-flex;gap:2px;padding:3px;border-radius:20px;background:var(--soft)}
+.sw2[hidden]{display:none}   /* display above would beat [hidden]: the Elemente page hides the view switch */
 .sw2 button{height:32px;padding:0 13px;border-radius:16px;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:color .25s,background .35s var(--spring),box-shadow .35s,transform .25s var(--spring)}
 .sw2 button:active{transform:scale(.94)}
 .sw2 button[aria-pressed="true"]{color:var(--accent);font-weight:600;background:var(--card-solid);box-shadow:0 1px 2px rgba(76,50,170,.1),0 6px 14px -8px rgba(76,50,170,.55)}
@@ -85,10 +86,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .elrow .btn{white-space:nowrap}
 @media (max-width:760px){.stage{flex-direction:column;align-items:center}.dcol{width:100%}}
 
-.ver{display:inline-flex;align-items:center}
-.ver .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ver select{height:32px;padding:0 30px 0 12px;border:0;border-radius:16px;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c5ce6' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;-webkit-appearance:none;appearance:none;cursor:pointer}
-.ver select:focus-visible{outline:none;box-shadow:0 0 0 3px var(--soft),0 0 0 1.5px var(--accent)}
 
 .v0{width:100%;max-width:1500px}
 .v0g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
@@ -236,7 +233,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .delrow .rn{color:var(--warn)}
 
 .kitwrap{width:100%;max-width:1500px}
-#kitf{width:100%;height:900px;border:0;border-radius:24px;background:var(--card-solid);box-shadow:var(--sh)}
 /* v2.2 slider knob (owner): white, a soft light shadow tinted with the colour, and in its centre a slight dent in the same white, no colour dot */
 .rng::-webkit-slider-thumb{background:radial-gradient(circle at 50% 50%,oklch(.93 .005 0) 0 4px,oklch(.97 0 0) 5.5px,oklch(1 0 0) 7px)!important;
   box-shadow:inset 0 1px 1px oklch(1 0 0),0 3px 10px -2px oklch(from var(--shc) l c h / .28),0 1px 2px oklch(from var(--shc) l c h / .12)!important}
@@ -254,10 +250,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .btn.go::after,.btn.dgo::after,.btn::after{content:none!important;animation:none!important}
 
 /* real pages (pictures of the running app in the kit) */
-.realph{overflow-y:auto;scrollbar-width:none}
-.realph .realimg{width:100%;display:block}
-.realwide{max-height:740px;overflow-y:auto;border-radius:24px;box-shadow:var(--sh);scrollbar-width:none}
-.realwide .realimg{width:100%;display:block}
 /* owner 2026-12-03: dark shadow C, minimal like B: a black whisper with a faint accent trace; the red glass only a tiny close shadow */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:inset 0 1px 0 oklch(1 0 0 / .04),0 12px 30px -22px oklch(0 0 0 / .3),0 8px 24px -18px oklch(from var(--accent) l c h / .06)}
   :root:not([data-theme="light"]) .btn.dgo{box-shadow:0 1px 2px oklch(0 0 0 / .25)!important}}
@@ -286,7 +278,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
   .bar0 .sw2 button{padding:0 10px}
   .bar0 #theme button{padding:0 7px;font-size:12.5px}
   .bar0 h1{font-size:17px}
-  .bar0 .sw2[hidden]{display:none}
   .bar0 .sw2::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px;padding-bottom:2px;overscroll-behavior-x:contain}
   .tabs button{flex:none;height:32px;padding:0 13px}
