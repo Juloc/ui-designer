@@ -19,7 +19,7 @@ TABLE=(
   "calendar|calendar|capture.sh|calendar.sql||day=/ week=/week plan=/plan changes=/changes settings=/settings fixed=/settings/fixed"
   "files|files|capture.sh|||files=/files history=/files/history files-settings=/files/settings settings=/settings"
   "remote|remote|capture.sh|||connections=/connections settings=/settings"
-  "julos|julos:next|capture.sh|||src/JulOS|desk=/ apps=/apps store=/store hosts=/hosts approvals=/approvals centre=/centre settings=/settings store-settings=/store/settings"
+  "julos|julos|capture.sh|||src/JulOS|desk=/ store=/store hosts=/hosts approvals=/approvals centre=/centre settings=/settings store-settings=/store/settings"
 )
 
 keys=("$@"); failed=0
