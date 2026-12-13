@@ -14,13 +14,14 @@
 <main class="stage" id="stage" data-view="both"><noscript><p class="plabel">Die Bühne braucht JavaScript.</p></noscript></main>
 <script>
 const APPS=/*APPS*/;const PAGES={};Object.entries(APPS).forEach(([k,v])=>PAGES[k]=v.pages);
-document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+k+'">'+v.name+'</button>').join("");
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}   // text and attribute values from the json go through this before innerHTML
+document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+esc(k)+'">'+esc(v.name)+'</button>').join("");
 const R=document.documentElement, st=document.getElementById('stage'), tabs=document.getElementById('tabs');
 let app='els', page=0, ver='';
 const ELS=/*ELS*/;
 function side(a,name){const A=APPS[a];const items=A.side||[];const act=(A.pages.find(p=>p.name===name)||{}).nav||name;
-  return '<aside class="side"><div class="brand"><span class="btile"><svg class="ic sm"><use href="#'+(A.icon||'spark')+'"/></svg></span><b>'+(A.brand||A.name)+'</b></div>'+
-  items.map(([i,n])=>'<a data-go="'+n+'"'+(n===act?' class="on"':'')+'><svg class="ic sm"><use href="#'+i+'"/></svg>'+n+'</a>').join('')+'<a class="foot"><svg class="ic sm"><use href="#gear"/></svg>Einstellungen</a></aside>'}
+  return '<aside class="side"><div class="brand"><span class="btile"><svg class="ic sm"><use href="#'+esc(A.icon||'spark')+'"/></svg></span><b>'+esc(A.brand||A.name)+'</b></div>'+
+  items.map(([i,n])=>'<a data-go="'+esc(n)+'"'+(n===act?' class="on"':'')+'><svg class="ic sm"><use href="#'+esc(i)+'"/></svg>'+esc(n)+'</a>').join('')+'<a class="foot"><svg class="ic sm"><use href="#gear"/></svg>Einstellungen</a></aside>'}
 function desk(p){
   if(p.kind==='app'||p.kind==='list') return '<div class="desk app">'+side(app,p.name)+'<div class="main"><div class="flow">'+p.body+'</div></div></div>';
   const bg='<div class="bgt">'+'<i></i>'.repeat(8)+'</div>';
@@ -37,7 +38,7 @@ function render(){
   const ap=document.querySelector('#apps [aria-pressed=true]');if(ap){const a=document.getElementById('apps');a.scrollLeft=ap.offsetLeft-(a.clientWidth-ap.offsetWidth)/2}
   const p=PAGES[app][page];
   if(p.kind==='live'){const fx=APPS[app].accent?' · feste Farbe':'';
-    st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+p.src+'" title="'+p.name+' (Computer)"></iframe></div></div>';
+    st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Computer)"></iframe></div></div>';
     st.querySelectorAll('iframe.liveframe').forEach(f=>{f.addEventListener('load',()=>liveHook(f));liveApply(f)});fit();return}
   if(p.kind==='real'){const dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;const I=p.img;
     st.innerHTML='<div class="pcol"><p class="plabel">Handy · echte Seite</p><div class="phone realph"><img class="realimg" src="'+(dk?I.phoneDark:I.phone)+'" alt=""></div></div><div class="dcol"><p class="plabel">Computer · echte Seite</p><div class="realwide"><img class="realimg" src="'+(dk?I.wideDark:I.wide)+'" alt=""></div></div>';return}
