@@ -7,7 +7,7 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); projects=${PROJECTS:-$HOME/projects}
 
 # stage key | repo folder | capture script | seed (optional, in scripts/live/seeds; else the repo's scripts/walkthrough-seed.sql) | project folder (optional) | "name=/path ..."
-# julos is MERGED into its folder (its other pages are kept); every other key's folder is made new.
+# The repo folder may carry a sub-folder ("julos:next" = repo julos, only next/ is exported, prefix stripped); every key's folder is made new.
 # The name is the file name of the page (designer/src/live/<key>/<name>.html); the title on the stage is in designer/src/apps/<key>.json.
 TABLE=(
   "ki|ai|capture.sh|||home=/ providers=/providers apps=/apps app=/apps/00000000-0000-7000-8000-0000000000b1 usage=/usage mcp=/mcp settings=/settings"
@@ -19,6 +19,7 @@ TABLE=(
   "calendar|calendar|capture.sh|calendar.sql||day=/ week=/week plan=/plan changes=/changes settings=/settings fixed=/settings/fixed"
   "files|files|capture.sh|||files=/files history=/files/history files-settings=/files/settings settings=/settings"
   "remote|remote|capture.sh|||connections=/connections settings=/settings"
+  "julos|julos:next|capture.sh|||src/JulOS|desk=/ apps=/apps store=/store hosts=/hosts approvals=/approvals centre=/centre settings=/settings store-settings=/store/settings"
 )
 
 keys=("$@"); failed=0
@@ -28,7 +29,12 @@ for row in "${TABLE[@]}"; do
   tmp=$(mktemp -d /tmp/uidcap-src.XXXXXX); out=$(mktemp -d /tmp/uidcap-out.XXXXXX); ok=1
   echo "== $key ($dir)"
   while [ "$(awk '{print int($1)}' /proc/loadavg)" -gt 10 ]; do echo "load $(cut -d' ' -f1 /proc/loadavg), waiting"; sleep 120; done
-  { git -C "$projects/$dir" fetch -q origin dev && git -C "$projects/$dir" archive origin/dev | tar -x -C "$tmp"; } || ok=0
+  rdir=${dir%%:*}; sub=""; [ "$rdir" = "$dir" ] || sub=${dir#*:}
+  if [ -z "$sub" ]; then
+    { git -C "$projects/$rdir" fetch -q origin dev && git -C "$projects/$rdir" archive origin/dev | tar -x -C "$tmp"; } || ok=0
+  else
+    { git -C "$projects/$rdir" fetch -q origin dev && git -C "$projects/$rdir" archive origin/dev "$sub" | tar -x --strip-components=1 -C "$tmp"; } || ok=0
+  fi
   seed=""; [ -z "$seedname" ] || seed="$here/seeds/$seedname"
   if [ $ok = 1 ]; then
     CAP_PROJECT="$project" "$here/$script" "$tmp" "$out" "$pages" ${seed:+"$seed"} >"$out.log" 2>&1 || ok=0
@@ -39,7 +45,7 @@ for row in "${TABLE[@]}"; do
     grep -E 'FAIL|FAILED|^setup2?: [45]|^sign-in' "$out.log" | sed 's/^/   ! /' ; [ $ok = 1 ] || tail -5 "$out.log" | sed 's/^/   | /'
   fi
   if [ $ok = 1 ]; then
-    [ "$key" = julos ] || rm -rf "$repo/designer/src/live/$key"; mkdir -p "$repo/designer/src/live/$key"
+    rm -rf "$repo/designer/src/live/$key"; mkdir -p "$repo/designer/src/live/$key"
     python3 -I "$here/mk_live.py" "$out" "$repo/designer/src/live/$key" "$pages" >/dev/null || ok=0
   fi
   rm -rf "$tmp" "$out" "$out.log"
