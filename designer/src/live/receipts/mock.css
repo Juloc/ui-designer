@@ -1,0 +1,19 @@
+/* Layout helpers of the Belege drafts (copied from Finanzen's mock.css, only what these pages use). Nothing here restyles a kit part. */
+.sprite { position: absolute; }
+.page-gap { display: flex; flex-direction: column; gap: var(--s4); }
+.page-gap > * { min-width: 0; }
+.head2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+.tail { text-align: right; font-variant-numeric: tabular-nums; }
+.cols { display: grid; gap: var(--s4); grid-template-columns: 1fr; align-items: start; }
+.cols > * { min-width: 0; }
+.cols .card, .cols .panel { margin: 0; }
+@media (min-width: 900px) {
+  .cols.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols.c32 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+.wide-only { display: none; }
+@media (min-width: 900px) { .wide-only { display: revert; } .phone-only { display: none; } }
+/* receipts: the two panes of the editor are tabs on a phone, both shown wide; a placeholder where the picture of the receipt will be */
+@media (max-width: 899px) { .pane.off { display: none; } }
+.orig { min-height: 280px; justify-content: center; }
+.orig-s .empty { padding: var(--s4); }
