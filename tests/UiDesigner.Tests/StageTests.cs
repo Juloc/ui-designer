@@ -41,8 +41,20 @@ public class StageTests
         Assert.Contains("liveframe", html);                // the stage's script, which shows the live pages in two frames
         Assert.Contains("\"todo\"", html);                 // the data of the apps is in it
         var csp = stage.Headers.GetValues("Content-Security-Policy").Single();
-        Assert.Contains("frame-src 'self'", csp);
-        Assert.Contains("frame-ancestors 'self'", csp);
+        // the whole documented exception (docs/DECISIONS.md, StageFiles.Csp), each directive as it is written
+        var directives = csp.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToDictionary(d => d.Split(' ')[0], d => d);
+        Assert.Equal("script-src 'self' 'unsafe-inline'", directives["script-src"]);
+        Assert.Equal("style-src 'self' 'unsafe-inline'", directives["style-src"]);
+        Assert.Equal("form-action 'none'", directives["form-action"]);
+        Assert.Equal("object-src 'none'", directives["object-src"]);
+        Assert.Equal("base-uri 'none'", directives["base-uri"]);
+        Assert.Equal("frame-src 'self'", directives["frame-src"]);
+        Assert.Equal("frame-ancestors 'self'", directives["frame-ancestors"]);
+        Assert.Equal("default-src 'self'", directives["default-src"]);
+        Assert.DoesNotContain("http:", csp);   // no foreign origin anywhere in it (also covers https:)
+        Assert.DoesNotContain("//", csp);
+        Assert.DoesNotContain("*", csp);
+        Assert.Equal(2, directives.Values.Count(d => d.Contains("unsafe-inline")));   // only script-src and style-src
         Assert.Equal("SAMEORIGIN", stage.Headers.GetValues("X-Frame-Options").Single());
         var cache = stage.Headers.GetValues("Cache-Control").Single();
         Assert.True(cache.Contains("private") && cache.Contains("no-cache"), cache);
