@@ -76,6 +76,19 @@ public class StageTests
     }
 
     [Theory]
+    [InlineData("/")]
+    [InlineData("/kit/kit.css")]
+    [InlineData(LivePage)]
+    public async Task A_signed_in_person_without_the_right_to_see_the_designer_is_refused(string path)
+    {
+        await using var kit = await AppKit.StartAsync();
+        var nobody = await kit.AddPersonAsync("Test Nobody", "nobody");   // a role the app does not define: no permission at all
+        var response = await kit.Client.SendAsync(kit.Get(path, nobody.Token));
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.DoesNotContain("liveframe", await response.Content.ReadAsStringAsync());
+    }
+
+    [Theory]
     // the test client collapses "/live/../x" and "/live/%2e%2e/x" before it sends, so those never reach the guard; these reach StageFiles.Find
     [InlineData("/live/a/..%2f..%2findex.html")]
     [InlineData("/kit/%2e%2e%2findex.html")]
