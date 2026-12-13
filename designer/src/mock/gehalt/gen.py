@@ -103,7 +103,7 @@ def page(key, cur, title, body, bar=None):
 
 # ============ 1. Übersicht ============
 YEAR = facts2(('Brutto', '63.600 €'), ('Netto', '40.300 €'), ('Steuern', '8.628 €'), ('Sozialabgaben', '13.572 €'), ('bAV', '1.100 €'))
-HINT = notice('Für 2027 liegen noch keine Regeln vor. Ab Januar rechnet Gehalt vorläufig mit den Regeln des Steuerjahres 2026.', 'accent', 'info')
+HINT = notice('Steuertarif 2027 ist noch nicht verkündet. Gehalt rechnet 2027 vorläufig mit dem Tarif 2026, die Sozialabgaben 2027 sind schon drin.', 'accent', 'info')
 hero = card(f'<div class="hs">{CALC}<span class="rm">Nächstes Gehalt</span></div><div class="big">3.412 €</div><div class="rm">netto am Mo, 28. Dez. 2026</div>' +
             trio([('5.300 €', 'Brutto Monat'), ('3.412 €', 'Netto Monat'), ('35,6 %', 'Abzüge')]), 'card hero2 stack')
 page('uebersicht-a', 'uebersicht', 'Übersicht', head('Übersicht', 'Alex Beispiel · Muster GmbH') + G(
@@ -160,11 +160,16 @@ page('verlauf-a', 'verlauf', 'Verlauf', head('Verlauf', 'Alle Änderungen, die n
 
 YEARS = [('2022', 52000, 34100, '', ''), ('2023', 55120, 35900, '+5,3 %', '−0,6 %'), ('2024', 61500, 39300, '+9,5 %', '+7,1 %'), ('2025', 64575, 41100, '+4,6 %', '+2,3 %'), ('2026', 68900, 43712, '+6,4 %', '+4,3 %')]
 def eur(v): return f'{v:,.0f}'.replace(',', '.') + ' €'
-ych = chart_frame('Brutto und Netto im Jahr', [(0, 'Brutto'), (2, 'Netto')], area([y[1] for y in YEARS], 70000, 0, 30000) + area([y[2] for y in YEARS], 70000, 2, 30000) +
-                  ''.join(f'<path class="ch-guide" d="M{x} 0V100"></path>' for x in (0, 25, 50, 75)),
-                  ['60.000 €', '50.000 €', '40.000 €'], [y[0] for y in YEARS], 210, '<p class="rm">Senkrechte Linien: Änderungen (Einstieg, Erhöhung, Teamleitung, bAV)</p>')
-tbl = ('<div class="table-wrap"><table class="table" aria-label="Jahre"><thead><tr><th>Jahr</th><th class="num">Brutto</th><th class="num">Netto</th><th class="num">Netto nominal</th><th class="num">real</th></tr></thead><tbody>' +
-       ''.join(f'<tr><td>{y[0]}</td><td class="num">{eur(y[1])}</td><td class="num">{eur(y[2])}</td><td class="num">{y[3] or "–"}</td><td class="num">{y[4] or "–"}</td></tr>' for y in reversed(YEARS)) + '</tbody></table></div>')
+def linepts(vals, lo, top):
+    n = len(vals); return ' '.join(('M' if i == 0 else 'L') + f'{i * 300 / (n - 1):.1f} {130 - (v - lo) / (top - lo) * 130:.1f}' for i, v in enumerate(vals))
+ych = card('<div class="ch-legend" role="group"><span class="ch-key"><i class="ch-swatch ch-s0"></i>Brutto</span><span class="ch-key"><i class="ch-swatch ch-s2"></i>Netto</span></div>'
+           '<div class="lines" role="img" aria-label="Brutto und Netto je Jahr, 2022 bis 2026"><svg viewBox="0 0 300 130" preserveAspectRatio="none" aria-hidden="true">'
+           + ''.join(f'<path class="ch-guide" d="M{x} 0V130"></path>' for x in (0, 75, 150, 225)) +
+           f'<path class="s1" d="{linepts([y[2] for y in YEARS], 30000, 70000)}"></path><path class="s2" d="{linepts([y[1] for y in YEARS], 30000, 70000)}"></path></svg></div>'
+           '<div class="head2">' + ''.join(f'<span class="rm">{y[0]}</span>' for y in YEARS) + '</div>'
+           '<p class="rm">Achse 30.000 bis 70.000 €. Senkrechte Linien: Änderungen (Einstieg, Erhöhung, Teamleitung, bAV)</p>', 'card pad stack', 'Brutto und Netto im Jahr')
+tbl = ('<div class="table-wrap"><table class="table" aria-label="Jahre"><thead><tr><th>Jahr</th><th class="num wide-only">Brutto</th><th class="num">Netto</th><th class="num">Netto nominal</th><th class="num">real</th></tr></thead><tbody>' +
+       ''.join(f'<tr><td>{y[0]}</td><td class="num wide-only">{eur(y[1])}</td><td class="num">{eur(y[2])}</td><td class="num">{y[3] or "–"}</td><td class="num">{y[4] or "–"}</td></tr>' for y in reversed(YEARS)) + '</tbody></table></div>')
 page('verlauf-b', 'verlauf', 'Verlauf', head('Verlauf', 'Brutto und Netto je Jahr', ADD) + G(
     cols('c32', col(ych), col(card(tbl, 'card pad stack', 'Jahre'), SRC))), bar='Hinzufügen')
 
@@ -202,9 +207,9 @@ def inc_card(t, name, amt_, sub, a, b, z, icn, st):
                 f'<div class="head2"><span class="rm">2024</span><span class="rm">2025</span><span class="rm">2026</span><span class="rm">2027</span></div><p class="rm">{a} bis {b if b != "–" else "offen"} · {"zählt zum Einkommen" if z == "ja" else "zählt nicht zum Einkommen"}</p>', 'card pad stack')
 page('einkuenfte-b', 'einkuenfte', 'Weitere Einkünfte', head('Weitere Einkünfte', 'Jede Einkunft mit ihrem Zeitraum', '<span class="wide-only">' + btn('Einkunft hinzufügen', 'go', 'plus') + '</span>') + G(
     cols('c2', *[inc_card(*i) for i in INC])), bar='Einkunft')
-trs = ''.join(f'<tr><td>{i[0]}</td><td>{i[1]}</td><td class="num">{i[2]}</td><td class="num">{i[4]}</td><td class="num">{i[5]}</td><td>{i[6]}</td><td>{btn("", "ghost icon-only", "edit")}</td></tr>' for i in INC)
+trs = ''.join(f'<tr><td>{i[0]}</td><td>{i[1]}</td><td class="num">{i[2]}</td><td class="num">{i[4]}</td><td class="num">{i[5]}</td><td class="wide-only">{i[6]}</td><td class="wide-only">{btn("", "ghost icon-only", "edit")}</td></tr>' for i in INC)
 page('einkuenfte-c', 'einkuenfte', 'Weitere Einkünfte', head('Weitere Einkünfte', 'Alle Einkünfte in einer Tabelle', btn('Einkunft hinzufügen', 'go', 'plus')) + G(
-    card('<div class="table-wrap"><table class="table" aria-label="Weitere Einkünfte"><thead><tr><th>Art</th><th>Bezeichnung</th><th class="num">Monat</th><th class="num">von</th><th class="num">bis</th><th>zählt</th><th></th></tr></thead><tbody>' + trs + '</tbody></table></div>', 'card pad stack')), bar='Einkunft')
+    card('<div class="table-wrap"><table class="table" aria-label="Weitere Einkünfte"><thead><tr><th>Art</th><th>Bezeichnung</th><th class="num">Monat</th><th class="num">von</th><th class="num">bis</th><th class="wide-only">zählt</th><th class="wide-only"></th></tr></thead><tbody>' + trs + '</tbody></table></div>', 'card pad stack')), bar='Einkunft')
 
 # ============ 5. Dialogs ============
 def sheet(title, body, foot):
