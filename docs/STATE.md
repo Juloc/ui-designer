@@ -1,6 +1,6 @@
 # State (hand-over page, short)
 
-Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with slice 2+3 (live pages).
+Slice 2+3 is done; the JulOS live pages are the one piece left before release 0.2.0.
 
 ## Done and running
 
@@ -16,18 +16,10 @@ Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with 
 - The Gehalt chief may add its M1 drafts on a branch `gehalt-m1-drafts` (new files only, no `designer/site`); waits too.
 - Not on base, so not on the stage yet: Jularr, FullWorth, Notizen, Drift, HA-Zähler, website.
 
-## Paused on 13 Dec 17:10 (coordinator: token limit); go on after midnight
+## Stopped on 13 Dec 23:05 (owner: clean stop by midnight)
 
-- On `dev` (pushed 7271c42; local, not pushed: merge of claude/fix-stage 58bd6fc): base 2.0.0, designer kit 2.0, all live pages recaptured, Belege drafts, review fixes D5-D10.
-- Full check on base 2.0.0: green except one walkthrough behaviour that opens `/` instead of `@start` (base fault, base builds it as decision 609, comes in dev.4).
-- Branch `claude/fix-server` (worktree ../ui-designer-fix-server): S1-S7 built, diff read by the chief, quick check NOT run yet (devq withdrawn). Next: `devq nice -n 10 base/tools/check.sh --quick` there, then merge.
-- Branch `claude/julos-live` (worktree ../ui-designer-julos): capture-all.sh takes julos at its repo root (pages desk, store, hosts, approvals, centre, settings, store-settings). Capture NOT run yet. Next: `devq nice -n 10 scripts/live/capture-all.sh julos`, check desk.html is the shell, KEEP only UI scripts, privacy grep, julos.json (Schreibtisch, Store, Rechner, Freigaben, Zentrale, Einstellungen, Store-Einstellungen), build, look 375/1440 light/dark. This removes the last stopgap (live/julos/shell-stopgap.css).
-- After julos-live: slice "capture" (D1-D4, D7 capture parts) from docs/reviews/2026-12-13-FIXES.md.
-- Base asks open: guarded static files helper (replaces StageFiles' own guard, S8).
-- Ready for release 0.2.0 once julos-live and fix-server are in and the full check is green (owner said yes in this chat; coordinator bundles releases).
-
-## Move back to the dev VM (13 Dec 17:45)
-
-- On GitHub: `dev` (checked work), `claude/fix-server` and `claude/julos-live` (WIP, unchecked, next steps above). The 4 old branches (base-16-mockup, caddy-locked-hosts, two project-thread julos-shell mockups) stay unmerged on purpose.
-- Only on the old PC, not needed: screenshots and logs in the chat's scratch folder, the walkthrough pictures in ~/.local/share/base-walkthrough/ui-designer. No keys or access were set up for this repo.
-- Running deploys: none. The server still runs 0.2.0-dev.1.
+- On `dev`: the server review fixes S1-S7 (PR 14, full check on GitHub green; the `%00` test case was dropped because the server refuses it before the app), the Gehalt M1 drafts (14 pages, looked at 1440 light and 375 dark), the Belege drafts. Not deployed: the server still runs 0.2.0-dev.1.
+- Next step, exactly: branch `claude/julos-live` (on GitHub, up to date with dev). Run `devq nice -n 10 scripts/live/capture-all.sh julos` there (it waited 50 min for a tier-3 slot tonight and never ran), check desk.html is the shell and only UI scripts are kept, privacy grep, set julos.json (Schreibtisch, Store, Rechner, Freigaben, Zentrale, Einstellungen, Store-Einstellungen), remove `live/julos/shell-stopgap.css`, build, look at 375/1440 light/dark, merge. Then the slice "capture" (D1-D4, D7) of docs/reviews/2026-12-13-FIXES.md.
+- Full checks run on GitHub through a pull request: `build.yml` has no `workflow_dispatch`, so `base/tools/check-gh.sh` cannot start it (a dispatch trigger works only once it is on `main`).
+- Base asks open: guarded static files helper (replaces StageFiles' own guard, S8); the walkthrough should open `@start` instead of `/` (base decision 609).
+- Ready for release 0.2.0 once julos-live is in (owner said yes in this chat; the coordinator bundles releases).
