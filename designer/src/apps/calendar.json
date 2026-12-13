@@ -14,14 +14,6 @@
    "src": "live/calendar/day.html"
   },
   {
-   "name": "Worte werden ein Eintrag",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/calendar/words.html"
-  },
-  {
    "name": "Woche",
    "kind": "live",
    "phone": "",
@@ -38,22 +30,6 @@
    "src": "live/calendar/plan.html"
   },
   {
-   "name": "Plan: Aufgaben",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/calendar/tasks.html"
-  },
-  {
-   "name": "Plan: Google Tasks",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/calendar/import.html"
-  },
-  {
    "name": "Änderungen",
    "kind": "live",
    "phone": "",
@@ -62,12 +38,12 @@
    "src": "live/calendar/changes.html"
   },
   {
-   "name": "Änderung (Durchlauf)",
+   "name": "Feste Termine und Geburtstage",
    "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/calendar/run.html"
+   "src": "live/calendar/fixed.html"
   },
   {
    "name": "Einstellungen",
@@ -76,22 +52,6 @@
    "wide": "",
    "body": "",
    "src": "live/calendar/settings.html"
-  },
-  {
-   "name": "Kalender (Einstellung)",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/calendar/calendar.html"
-  },
-  {
-   "name": "Feste Termine und Geburtstage",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/calendar/fixed.html"
   }
  ]
 }

@@ -12,30 +12,6 @@
    "wide": "",
    "body": "",
    "src": "live/pages/sites.html"
-  },
-  {
-   "name": "Seite (Entwurf)",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/pages/site-draft.html"
-  },
-  {
-   "name": "Seite (live)",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/pages/site-live.html"
-  },
-  {
-   "name": "Einstellungen",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/pages/settings.html"
   }
  ]
 }

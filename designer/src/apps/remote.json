@@ -1,0 +1,25 @@
+{
+ "name": "Remote",
+ "brand": "Remote",
+ "icon": "monitor",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "Verbindungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/remote/connections.html"
+  },
+  {
+   "name": "Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/remote/settings.html"
+  }
+ ]
+}

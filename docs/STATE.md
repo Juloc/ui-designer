@@ -1,0 +1,17 @@
+# State (hand-over page, short)
+
+Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with slice 2+3 (live pages).
+
+## Done and running
+
+- 0.2.0-dev.1 on `dev` and on the server: base 2.0.0-dev.68, store entry `store/install.json`, image built on `-dev.N` tags too, the stage on the phone with a compact header (one swipeable row for apps and one for pages), the chosen app stays marked and is kept in the address, old variants removed (docker-v1, docker-v2, julos-shell, kit15).
+- The server stack was updated with a database dump beside the compose file and a "way back" line to 0.1.3.
+
+## Open
+
+- `base/tools/check.sh` is red on one walkthrough behaviour only (LESSONS: the base's walkthrough opens `/`, which is the stage here, not a page with the shell). It needs a change in the base tool.
+- Slice 2+3 done on 13 Dec: every base app (KI, To-Do, Caddy, Docker, Finanzen, Pages, Kalender, Dateien, Remote) recaptured from its `origin/dev` in German with `devq nice -n 10 scripts/live/capture-all.sh`; the stage lists follow the captured pages; Dateien and Remote are new on the stage; the JulOS mock pages are German. Looked at 375 and 1440 px, light and dark.
+- Left from that slice: JulOS desk and phone home from base's start app (not decided with the owner yet). Dateien shows an empty folder and Remote only its "not connected" state (their seeds have no files or JulOS link). Fewer pages than before for Kalender, Finanzen, Pages: the capture list in `capture-all.sh` names only the pages that exist on each app's dev now.
+- Branch `receipts-drafts` (Belege drafts, new files only) waits for review and merge.
+- The Gehalt chief may add its M1 drafts on a branch `gehalt-m1-drafts` (new files only, no `designer/site`); waits too.
+- Not on base, so not on the stage yet: Jularr, FullWorth, Notizen, Drift, HA-Zähler, website.

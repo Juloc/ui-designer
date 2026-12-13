@@ -1,8 +1,65 @@
-/* The colour of the calendar is ONE variable (COLOR-01): the angle of the kit's accent, orange. The stage may set --accent-color over it. Nothing else lives here. */
-:root { --accent-hue: 28; }
+/* The app's own styles. The look comes from the base; here stands only what is special to this app.
+ * The colour of the app is ONE variable (COLOR-01): --accent-hue (an angle on the colour wheel, 0 to 360) or --accent-color (any colour, e.g. #00e5ff). */
+:root { --accent-color: #1f1f1f; }
+/* graphite on light, near white on dark, like Caddy (the owner's choice of 2026-12-08), set per scheme because a relative colour cannot read through light-dark() */
+@media (prefers-color-scheme: dark) { :root { --accent-color: #e8e8e8; } }
+:root[data-scheme="dark"] { --accent-color: #e8e8e8; }
+:root[data-scheme="light"] { --accent-color: #1f1f1f; }
 
-/* STOPGAP for the base (CODE-07), to be handed to the base chief: a time block of 30 minutes or less (one or two rows) is too low for two lines, so its title was cut off.
- * Here the title and the time stand on one line, so the title always shows (the calendar's day page, BASE-MOVE section 2). */
-.tg-block.tg-s-1, .tg-block.tg-s-2 { flex-direction: row; align-items: center; gap: 6px; padding-block: 0; line-height: 1; }
-.tg-block.tg-s-1 > span, .tg-block.tg-s-2 > span { flex: none; }
-.tg-week .tg-block.tg-s-1, .tg-week .tg-block.tg-s-2 { padding-block: 0; }
+/* ---- colours of entries (F24): the fill of a chip or block is a share of its colour; in dark it is stronger so the colours read as colours (the text stays the near-white --text on it, AA) ---- */
+:root { --cat-fill: 22%; }
+@media (prefers-color-scheme: dark) { :root { --cat-fill: 40%; } }
+:root[data-scheme="dark"] { --cat-fill: 40%; }
+:root[data-scheme="light"] { --cat-fill: 22%; }
+/* "tomato" (cat 8) is a clear red, apart from the pink (3) of the own calendar */
+.cat-8 { --cat: light-dark(oklch(0.60 0.23 27), oklch(0.68 0.23 27)); }
+.tg .tg-block { background: color-mix(in oklab, var(--cat, var(--accent)) var(--cat-fill), var(--surface)); }
+.tg a.tg-block:hover { background: color-mix(in oklab, var(--cat, var(--accent)) calc(var(--cat-fill) + 12%), var(--surface)); }
+
+/* STOPGAP until base fixes: a block of the time rail of 15 or 30 minutes is one or two rows high (12 or 24 px), too low for a title over a time. In the Day and the Week such a block puts the title and the time on one line. */
+.tg-block.tg-s-1, .tg-block.tg-s-2 { flex-direction: row; align-items: center; gap: var(--s2); padding-top: 0; padding-bottom: 0; }
+.tg-block.tg-s-1 { font-size: 11px; line-height: 1; }
+.tg-block.tg-s-1 > b, .tg-block.tg-s-2 > b { flex: 0 1 auto; min-width: 2ch; }
+/* F18: the title comes first and is kept; the time gives way (shrinks to nothing) before the title is cut */
+.tg-block.tg-s-1 > span, .tg-block.tg-s-2 > span { flex: 0 1000 auto; min-width: 0; }
+.tg-week .tg-block.tg-s-1, .tg-week .tg-block.tg-s-2 { gap: 0; }
+
+/* a part written twice, one for a phone and one for a wide screen (no script): the other one is hidden */
+@media (min-width: 600px) { html .v-phone { display: none; } }
+@media (max-width: 599px) { html .v-wide { display: none; } }
+
+/* Fields that only fit one choice of another field show only then (no script; the server ignores what is hidden anyway). :has() reads the chosen option. */
+#dialog-form:not(:has(select[name="repeat"] > option[value="custom"]:checked)) .fld-pair:has([name="every"]) { display: none; }
+#dialog-form:has(select[name="repeat"] > option[value="none"]:checked) .field:has([name="until"]) { display: none; }
+#dialog-form:not(:has(select[name="kind"] > option[value="break"]:checked)) .field:has([name="afterWorkMinutes"]) { display: none; }
+
+/* The head of the edit sheet (when, source note, state, Done/Skip): one column with room between its lines, and room before the first field. */
+.sheet-info { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); margin: var(--s2) 0 var(--s4); }
+.sheet-info > p { margin: 0; }
+.sheet-info > .cluster { gap: var(--s3); }
+/* The foot with a Delete (an icon button) at the start, Cancel and Save at the end: one row on a phone and wide, never a second row (F14) */
+.sheet-foot:has(> .sheet-foot-start) { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.sheet-foot-start .btn.icon-only { width: auto; min-width: 52px; }
+/* ---- Day, "overview and hints" (F05-F08) ---- */
+/* the chevron of a folded card turns down when open (the base's own rule did not win here) */
+.fold-card[open] > summary.fold-toggle > svg.fold-chevron, .fold-card[open] > summary.fold-toggle > .fold-chevron { transform: rotate(0deg); }
+.fold-card:not([open]) > summary.fold-toggle > .fold-chevron { transform: rotate(-90deg); }
+/* the words field: the bolt button stands beside the field, inside the card, not laid over its edge */
+.words-row { display: flex; align-items: flex-start; gap: var(--s2); }
+.words-row > :first-child { flex: 1 1 auto; min-width: 0; }
+.words-row > .btn { flex: none; position: static; }
+/* the plan-state line wraps instead of being cut */
+.hero2 .hs { flex-wrap: wrap; }
+.hero2 .hs > .rm { flex: 1 1 10rem; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; }
+/* the day overview: label above, a left-aligned list below */
+.fold-card .block.vals .kv { grid-template-columns: 1fr; gap: 2px; }
+.fold-card .block.vals .kv .k { white-space: normal; }
+.fold-card .block.vals .kv .v { text-align: left; }
+.ov-list > div { padding: 1px 0; }
+.ov-more { color: var(--text-2); font-size: var(--text-s); }
+
+/* R3-1: a To-Do chip keeps its title and the "opens To-Do" icon on one line: the icon after the text, the text cut with an ellipsis when it is too long */
+.sch-chip.todo, .mc-chip.todo, .chip.todo { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.chip.todo { display: inline-flex; }
+.todo > .chip-t { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo > .icon, .todo > svg { flex: none; width: 1em; height: 1em; }

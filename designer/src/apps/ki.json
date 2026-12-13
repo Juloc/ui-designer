@@ -54,12 +54,12 @@
    "src": "live/ki/mcp.html"
   },
   {
-   "name": "Personen",
+   "name": "Einstellungen",
    "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/ki/people.html"
+   "src": "live/ki/settings.html"
   }
  ]
 }

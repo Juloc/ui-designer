@@ -7,7 +7,7 @@ css=re.sub(r'rgba\(76,50,170,([.\d]+)\)',r'oklch(from var(--shc) l c h / \1)',cs
 syms=open(S+'symbols.svg').read()
 syms=syms.replace('</svg>',''.join(re.findall(r'<symbol id="(?:check|warn|unplug|moon|globe)".*?</symbol>',open(S+'symbols-a.svg').read(),re.S))+'</svg>',1)
 k=open(S+'kit/icons.svg').read(); syms=syms.replace('</svg>',k[k.find('<symbol'):k.rfind('</svg>')]+'</svg>',1)
-ORDER=['anfragen','ki','julos','finance','todo','calendar','caddy','docker','pages']
+ORDER=['anfragen','ki','julos','finance','todo','calendar','files','remote','caddy','docker','pages']
 APPS={}
 for key in ORDER+sorted(os.path.basename(f)[:-5] for f in glob.glob(S+'apps/*.json')):
     if key in APPS or not os.path.exists(S+'apps/%s.json'%key): continue

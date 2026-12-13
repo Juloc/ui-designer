@@ -27,7 +27,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/todo/items-00000000-0000-7000-8000-000000000111.html"
+   "src": "live/todo/item.html"
   },
   {
    "name": "Neu",
@@ -35,15 +35,23 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/todo/items-new.html"
+   "src": "live/todo/new.html"
   },
   {
-   "name": "Löschen",
+   "name": "Eintrag bearbeiten",
    "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/todo/items-00000000-0000-7000-8000-000000000111-delete.html"
+   "src": "live/todo/edit.html"
+  },
+  {
+   "name": "Erinnerungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/todo/reminders.html"
   },
   {
    "name": "Bereiche",
@@ -51,18 +59,10 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/todo/settings-areas.html"
+   "src": "live/todo/areas.html"
   },
   {
-   "name": "Google",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/todo/google.html"
-  },
-  {
-   "name": "Privacy",
+   "name": "Datenschutz",
    "kind": "live",
    "phone": "",
    "wide": "",
