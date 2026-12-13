@@ -12,9 +12,10 @@ APPS={}
 for key in ORDER+sorted(os.path.basename(f)[:-5] for f in glob.glob(S+'apps/*.json')):
     if key in APPS or not os.path.exists(S+'apps/%s.json'%key): continue
     APPS[key]=json.load(open(S+'apps/%s.json'%key))
-html=open(S+'stage.html').read().replace('/*CSS*/',css).replace('<!--SYMS-->',syms).replace('/*APPS*/',json.dumps(APPS,ensure_ascii=False)).replace('`+"`"+`','')
+html=open(S+'stage.html').read().replace('/*CSS*/',css).replace('/*APPS*/',json.dumps(APPS,ensure_ascii=False)).replace('`+"`"+`','')
 html=html.replace("const ELS=`"+"`;","")
-page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+html.split('\n',2)[0]+'</head><body>'+html+'</body></html>'
+head,body=html.split('<!--SYMS-->',1)   # stage.html: title, meta and style come first, the page after the symbols marker (the symbols are inserted here)
+page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+head+'</head><body>'+syms+body+'</body></html>'
 os.makedirs('site',exist_ok=True); open('site/index.html','w').write(page)
 import shutil
 for d in ('site/real','site/live'): shutil.rmtree(d,ignore_errors=True)   # no stale pictures or pages
