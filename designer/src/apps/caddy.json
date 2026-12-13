@@ -38,6 +38,14 @@
    "src": "live/caddy/apps.html"
   },
   {
+   "name": "Anbieter",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/caddy/providers.html"
+  },
+  {
    "name": "Schutz",
    "kind": "live",
    "phone": "",

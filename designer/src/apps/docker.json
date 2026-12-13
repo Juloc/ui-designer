@@ -6,15 +6,23 @@
  "real": true,
  "pages": [
   {
-   "name": "Was läuft",
+   "name": "Container",
    "kind": "live",
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/docker/machine.html"
+   "src": "live/docker/containers.html"
   },
   {
-   "name": "Stack",
+   "name": "Stacks",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker/stacks.html"
+  },
+  {
+   "name": "Ein Stack",
    "kind": "live",
    "phone": "",
    "wide": "",
@@ -22,7 +30,7 @@
    "src": "live/docker/stack.html"
   },
   {
-   "name": "Container",
+   "name": "Ein Container",
    "kind": "live",
    "phone": "",
    "wide": "",
@@ -52,6 +60,14 @@
    "wide": "",
    "body": "",
    "src": "live/docker/databases-new.html"
+  },
+  {
+   "name": "Verlauf",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker/history.html"
   },
   {
    "name": "Einstellungen",

@@ -19,7 +19,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/konten.html"
+   "src": "live/finance/accounts.html"
   },
   {
    "name": "Buchungen",
@@ -27,7 +27,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/buchungen.html"
+   "src": "live/finance/bookings.html"
   },
   {
    "name": "Verträge",
@@ -35,7 +35,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/vertraege.html"
+   "src": "live/finance/contracts.html"
   },
   {
    "name": "Budgets",
@@ -51,7 +51,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/prognose.html"
+   "src": "live/finance/forecast.html"
   },
   {
    "name": "Vermögen",
@@ -59,7 +59,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/vermoegen.html"
+   "src": "live/finance/wealth.html"
   },
   {
    "name": "Auswertung",
@@ -67,7 +67,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/analyse.html"
+   "src": "live/finance/analysis.html"
   },
   {
    "name": "Einstellungen",
@@ -75,23 +75,7 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance/einstellungen.html"
-  },
-  {
-   "name": "Kategorien",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/finance/kategorien.html"
-  },
-  {
-   "name": "Import aus Datei",
-   "kind": "live",
-   "phone": "",
-   "wide": "",
-   "body": "",
-   "src": "live/finance/import.html"
+   "src": "live/finance/settings.html"
   }
  ],
  "accent": "light-dark(oklch(0.2 0 0), oklch(0.97 0 0))"
