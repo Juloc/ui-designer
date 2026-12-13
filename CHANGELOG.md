@@ -2,6 +2,11 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## Unreleased (on dev)
+
+- Base 2.0.0.
+- Stage: the real pages of every app taken new, in German: KI, To-Do, Caddy, Docker, Finanzen, Pages, Kalender, and new Dateien and Remote. The JulOS drafts are German too.
+
 ## 0.2.0-dev.1 (on dev)
 
 - Base 2.0.0-dev.68.

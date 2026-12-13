@@ -1,5 +1,5 @@
 <Project>
-  <!-- Every package version stands here; projects name the package only. Runtime: Npgsql, Argon2, the token library of Microsoft and what base 2.0.0-dev.68 needs (Fido2, NetVips; CODE-02). -->
+  <!-- Every package version stands here; projects name the package only. Runtime: Npgsql, Argon2, the token library of Microsoft and what base 2.0.0 needs (Fido2, NetVips; CODE-02). -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
