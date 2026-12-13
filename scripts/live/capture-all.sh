@@ -28,7 +28,6 @@ for row in "${TABLE[@]}"; do
   if [ ${#keys[@]} -gt 0 ]; then case " ${keys[*]} " in *" $key "*) ;; *) continue;; esac; fi
   tmp=$(mktemp -d /tmp/uidcap-src.XXXXXX); out=$(mktemp -d /tmp/uidcap-out.XXXXXX); ok=1
   echo "== $key ($dir)"
-  while [ "$(awk '{print int($1)}' /proc/loadavg)" -gt 10 ]; do echo "load $(cut -d' ' -f1 /proc/loadavg), waiting"; sleep 120; done
   rdir=${dir%%:*}; sub=""; [ "$rdir" = "$dir" ] || sub=${dir#*:}
   if [ -z "$sub" ]; then
     { git -C "$projects/$rdir" fetch -q origin dev && git -C "$projects/$rdir" archive origin/dev | tar -x -C "$tmp"; } || ok=0
