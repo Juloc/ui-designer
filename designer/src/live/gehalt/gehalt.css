@@ -1,0 +1,14 @@
+/* Layout helpers of the Gehalt drafts (milestone 1). Nothing here restyles a kit part. Accent green, hue 160 (temporary). */
+:root { --accent-hue: 160; }
+.sprite { position: absolute; }
+.big { font: 600 34px/1.1 var(--font-head, var(--font)); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tail { text-align: right; font-variant-numeric: tabular-nums; }
+.tail .rm { display: block; }
+.cols { display: grid; gap: var(--s4); grid-template-columns: 1fr; align-items: start; }
+.cols > * { min-width: 0; }
+@media (min-width: 900px) { .cols.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols.c32 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } .cols.c23 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .phone-only { display: none; } }
+.head2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+.mt { margin-top: var(--s3); }
+.cols .card, .cols .panel { margin: 0; }
+.row.sub { padding-left: 52px; }
+.stack > .stack { display: flex; flex-direction: column; gap: var(--s4); }

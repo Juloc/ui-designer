@@ -1,0 +1,122 @@
+{
+ "name": "Gehalt",
+ "brand": "Gehalt",
+ "icon": "coins",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "Übersicht A · Karte oben",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/uebersicht-a.html"
+  },
+  {
+   "name": "Übersicht B · Monate",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/uebersicht-b.html"
+  },
+  {
+   "name": "Übersicht C · Liste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/uebersicht-c.html"
+  },
+  {
+   "name": "Rechner A · Zwei Spalten",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/rechner-a.html"
+  },
+  {
+   "name": "Rechner B · Schritte",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/rechner-b.html"
+  },
+  {
+   "name": "Rechner C · Ergebnis zuerst",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/rechner-c.html"
+  },
+  {
+   "name": "Verlauf A · Zeitleiste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/verlauf-a.html"
+  },
+  {
+   "name": "Verlauf B · Jahre",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/verlauf-b.html"
+  },
+  {
+   "name": "Verlauf C · Stufen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/verlauf-c.html"
+  },
+  {
+   "name": "Einkünfte A · Liste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/einkuenfte-a.html"
+  },
+  {
+   "name": "Einkünfte B · Karten",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/einkuenfte-b.html"
+  },
+  {
+   "name": "Einkünfte C · Tabelle",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/einkuenfte-c.html"
+  },
+  {
+   "name": "Dialog · Änderung hinzufügen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/dialog-hinzufuegen.html"
+  },
+  {
+   "name": "Dialog · Änderung löschen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/gehalt/dialog-loeschen.html"
+  }
+ ],
+ "accent": "light-dark(oklch(0.52 0.12 160), oklch(0.78 0.14 160))"
+}
