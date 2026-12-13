@@ -74,8 +74,9 @@ def fgroup_gehalt(k=''):
             pair(sel('Monat des 13. Gehalts', 'm13' + k, ['März', 'Juni', 'Juli', 'November', 'Dezember'], 'November'), sel('Zahltag', 'tag' + k, ['letzter Werktag', '15.', '25.', '28.'], '28.'))]
 def fgroup_steuer(k=''):
     return [pair(sel('Steuerklasse', 'sk' + k, ['I', 'II', 'III', 'IV', 'V', 'VI'], 'I'), sel('Kirche', 'kirche' + k, ['keine', 'evangelisch', 'katholisch'], 'keine')),
-            pair(fld('Kinder', 'kinder' + k, '0'), sel('Bundesland', 'land' + k, ['Bayern', 'Hessen', 'Nordrhein-Westfalen', 'Sachsen'], 'Nordrhein-Westfalen')),
-            pair(sel('Krankenkasse', 'kk' + k, ['gesetzlich', 'privat'], 'gesetzlich'), fld('Zusatzbeitrag', 'zb' + k, '2,9 %', 'Beispiel, ändert sich je Kasse'))]
+            pair(fld('Kinder', 'kinder' + k, '0'), sel('Krankenkasse', 'kk' + k, ['gesetzlich', 'privat'], 'gesetzlich')),
+            sel('Bundesland', 'land' + k, ['Bayern', 'Hessen', 'Nordrhein-Westfalen', 'Sachsen'], 'Nordrhein-Westfalen'),
+            fld('Zusatzbeitrag der Krankenkasse', 'zb' + k, '2,9 %', 'Beispiel, ändert sich je Kasse')]
 def fgroup_extras(k=''):
     return [fld('Betriebliche Altersvorsorge (bAV)', 'bav' + k, '100 € pro Monat'), fld('Bonus im Jahr', 'bonus' + k, '0 €'), swt('Firmenwagen', 'fw' + k, False, 'Geldwerter Vorteil nach der Ein-Prozent-Regel')]
 def form(*parts): return '<form class="stack" onsubmit="return false">' + ''.join(parts) + '</form>'
