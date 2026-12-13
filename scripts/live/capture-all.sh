@@ -7,7 +7,7 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); projects=${PROJECTS:-$HOME/projects}
 
 # stage key | repo folder | capture script | seed (optional, in scripts/live/seeds; else the repo's scripts/walkthrough-seed.sql) | project folder (optional) | "name=/path ..."
-# The repo folder may carry a sub-folder ("julos:next" = repo julos, only next/ is exported, prefix stripped); every key's folder is made new.
+# Every key's folder is made new.
 # The name is the file name of the page (designer/src/live/<key>/<name>.html); the title on the stage is in designer/src/apps/<key>.json.
 TABLE=(
   "ki|ai|capture.sh|||home=/ providers=/providers apps=/apps app=/apps/00000000-0000-7000-8000-0000000000b1 usage=/usage mcp=/mcp settings=/settings"
@@ -28,12 +28,7 @@ for row in "${TABLE[@]}"; do
   if [ ${#keys[@]} -gt 0 ]; then case " ${keys[*]} " in *" $key "*) ;; *) continue;; esac; fi
   tmp=$(mktemp -d /tmp/uidcap-src.XXXXXX); out=$(mktemp -d /tmp/uidcap-out.XXXXXX); ok=1
   echo "== $key ($dir)"
-  rdir=${dir%%:*}; sub=""; [ "$rdir" = "$dir" ] || sub=${dir#*:}
-  if [ -z "$sub" ]; then
-    { git -C "$projects/$rdir" fetch -q origin dev && git -C "$projects/$rdir" archive origin/dev | tar -x -C "$tmp"; } || ok=0
-  else
-    { git -C "$projects/$rdir" fetch -q origin dev && git -C "$projects/$rdir" archive origin/dev "$sub" | tar -x --strip-components=1 -C "$tmp"; } || ok=0
-  fi
+  { git -C "$projects/$dir" fetch -q origin dev && git -C "$projects/$dir" archive origin/dev | tar -x -C "$tmp"; } || ok=0
   seed=""; [ -z "$seedname" ] || seed="$here/seeds/$seedname"
   if [ $ok = 1 ]; then
     CAP_PROJECT="$project" "$here/$script" "$tmp" "$out" "$pages" ${seed:+"$seed"} >"$out.log" 2>&1 || ok=0
