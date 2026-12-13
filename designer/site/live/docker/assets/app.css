@@ -1,3 +1,680 @@
 /* The app's own styles. The look comes from the base (tokens.css, kit.css); here stands only what is special to this app.
- * The colour of the app is ONE variable (COLOR-01): --accent-hue (an angle on the colour wheel, 0 to 360) or --accent-color (any colour, e.g. #00e5ff). */
-:root { --accent-hue: 215; }
+ * The colour of the app is ONE variable (COLOR-01): --accent-color, the same as AccentColor in DockerAppHost.cs (black: the surfaces turn neutral grey). No other colour value stands here: only tokens of the kit. */
+:root { --accent-color: #1f1f1f; }
+/* graphite on light, near white on dark, like Caddy (the owner's choice of 2026-12-08), set per scheme because a relative colour cannot read through light-dark() */
+@media (prefers-color-scheme: dark) { :root { --accent-color: #e8e8e8; } }
+:root[data-scheme="dark"] { --accent-color: #e8e8e8; }
+:root[data-scheme="light"] { --accent-color: #1f1f1f; }
+
+/* ============================================================================================
+ * STOPGAPS for the base (CODE-07): a dense admin layer (the agreed look of the UI Designer's third round, docs/V1-BUILD.md).
+ * A wide screen (1024 px and more) is dense like an admin app; a phone and a tablet keep the kit's own look. No dividing line anywhere: rows are told apart by a tint on every second row, panels by their own surface.
+ * ============================================================================================ */
+
+/* the dense table: small rows, many columns */
+.table.dense { font-size: var(--text-s); }
+.table.dense th { padding: 7px 8px; font-size: var(--text-xs); }
+.table.dense td { padding: 0 8px; height: 32px; white-space: nowrap; }
+.table.dense :is(th, td):first-child { padding-left: 14px; }
+.table.dense :is(th, td):last-child { padding-right: 10px; }
+.table.dense .c-act { width: 1%; text-align: right; white-space: nowrap; }
+.table.dense .c-name a { color: inherit; text-decoration: none; }
+.table.dense .c-name a:hover { text-decoration: underline; }
+.table.dense th.num, .table.dense td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table.dense tbody tr:nth-child(even) > td { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.table.dense tbody tr:hover > td { background: color-mix(in oklab, var(--text) 9%, transparent); }
+.table.dense .btn.sm { min-height: 26px; padding: 0 10px; }
+.table.dense .btn.sm.icon-only { width: 28px; min-width: 28px; padding: 0; }
+.table.dense .dk-x { display: none; }
+.dk-kind { color: var(--text-2); }
+.mono { font-family: var(--font-mono); font-size: 12px; }
+.rm { color: var(--text-2); }
+
+/* the state is the base's StateTag (soft tag with its icon, never colour alone); nothing of its own here */
+.dk-up { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--accent-ink); font-weight: 600; }
+.dk-up .icon { width: 14px; height: 14px; }
+
+/* the buttons of a row: small icon buttons, each a form of its own; a phone reaches the actions through the page of the row */
+
+/* the bar over a table: the search and the chips in one row */
+.dk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: 8px 14px; }
+.dk-search { flex: 0 1 260px; min-width: 160px; }
+.dk-search .input { min-height: 32px; width: 100%; }
+.dk-bar .chips { margin: 0; }
+
+/* two columns on a wide screen (main and side), one on a phone */
+.dk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.dk-grid > .stack { min-width: 0; gap: var(--s3); }
+/* the head of a stack's page: its facts and what needs a look, side by side on a wide screen and of one height; the facts alone are no wider than a column */
+.dk-head-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
+.dk-head-row > * { min-width: 0; }
+@media (min-width: 900px) { .dk-head-row:not(.solo) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } .dk-head-row.solo { grid-template-columns: minmax(0, 560px); } }
+.dk-sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+@media (min-width: 900px) { .dk-grid { grid-template-columns: minmax(0, 1fr) 320px; } }
+
+/* a phone: the table row is the kit's two-line row, the name with its tag and one muted line under it.
+ * The row is as high as its two lines (the td's 32 px height of a wide screen is lifted: it cut the second line), the whole row is the link (the name's link
+ * is stretched over the row) and a chevron at the end says that it opens. */
+.m2, .m2-b, .m2-x { display: none; }
+@media (max-width: 599px) {
+  .table.dense.cards td.m-hide, .table.dense.cards th.m-hide { display: none; }
+  .table.dense.m2t.cards td:not(.c-name) { display: none; }
+  .table.dense.m2t.cards thead { display: none; }
+  .table.dense.m2t.cards tr { position: relative; height: auto; padding: 10px var(--s3); border-top: 0; }
+  .table.dense.m2t.cards tbody tr:nth-child(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+  .table.dense.m2t.cards tbody tr:nth-child(even) > td { background: none; }
+  .table.dense.m2t.cards td.c-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s2); row-gap: 2px; height: auto; padding: 0; font-size: var(--text-m); line-height: 1.3; text-align: left; justify-items: start; white-space: normal; }
+  .table.dense.m2t.cards td.c-name:has(> a) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .table.dense.m2t.cards td.c-name::before { content: none; }
+  .table.dense.m2t.cards td.c-name:has(> a)::after { content: "\203A"; grid-column: 3; grid-row: 1 / span 2; font-size: 24px; line-height: 1; color: var(--text-3); }
+  .table.dense.m2t.cards td.c-name > a { display: contents; }
+  .table.dense.m2t.cards td.c-name > a::after { content: ""; position: absolute; inset: 0; }
+  .m2 { display: contents; }
+  .table.dense.m2t.cards td.c-name .m-orig { display: none; }
+  .table.dense.m2t.cards td.c-name > a > b { display: block; grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; max-width: 100%; }
+  .m2-b { display: block; grid-column: 2; grid-row: 1; justify-self: end; }
+  .m2-x { display: block; grid-column: 1 / 3; margin: 0; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-size: var(--text-xs); }
+  /* the bar over a list: the search over the whole width; the chips wrap (a strip that scrolls hides its end) */
+  .dk-search { flex: 1 1 100%; }
+  /* the head of a panel may take two lines: its hint goes under the title, whole */
+  .dk-dpanel-h { flex-wrap: wrap; }
+  .dk-dpanel-h .rm { flex: 1 1 100%; order: 3; font-weight: 400; }
+  /* a detail with a side (the take-over): the side with its button comes first, the long file after it */
+  .dk-grid > .dk-first { order: -1; }
+  .dk-first > .dk-decide { order: -1; }
+}
+@media (max-width: 899px) {
+  /* the labels the base writes but hides in the pill: shown under the icons. The four places and "More" share the room the page's actions leave (up to 62 px each), so a page with the "+" and "..." never lays them over a place */
+  .pill .tab { flex: 1 1 0; min-width: 0; max-width: 62px; width: auto; height: 54px; align-content: center; gap: 1px; }
+  .pill .tab-pill { height: 24px; }
+  .pill-act { margin-left: 0; padding-left: 4px; gap: 2px; }
+  .pill-act .btn { width: 40px; min-width: 40px; min-height: 40px; }
+  .pill .tab > span:last-child { position: static; width: auto; height: auto; margin: 0; clip-path: none; max-width: 100%; font-size: 9.5px; line-height: 1.2; text-overflow: ellipsis; }
+}
+.dk-bar .chips.swipe { flex-wrap: wrap; overflow: visible; padding: 0; margin: 0; -webkit-mask-image: none; mask-image: none; }
+
+/* a slim banner over the dashboard: one line with its button */
+.dash .notice.slim { padding: 4px 10px; min-height: 0; gap: 8px; align-items: center; }
+.dash .notice.slim .notice-text { flex: 1 1 auto; }
+.dash .notice.slim .btn { min-height: 22px; }
+
+/* the dashboard */
+.dash { display: flex; flex-direction: column; gap: var(--s3); }
+.dk-strip { display: flex; flex-wrap: wrap; gap: 2px; }
+.dk-strip > div { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; min-width: 0; border-radius: 4px; background: var(--glass); }
+.dk-strip .k { font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.dk-strip .v { font: 600 13px/1.25 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-strip .v.d { color: var(--danger); }
+.dk-strip .v .u { font-weight: 400; color: var(--text-2); font-size: 11px; }
+.dash-low { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+@media (max-width: 599px) {
+  .dk-strip > div.dk-d { display: none; }
+  .dk-strip > div { flex: 1 1 40%; }
+  .dash-low { grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .dk-chart .dk-mm:last-child { display: none; }
+  .dk-chart .dk-mm { flex-wrap: wrap; gap: 0 8px; }
+  .dk-chart .big .now { font-size: 14px; }
+  .dk-sp { height: 28px; }
+  .dash .table-panel .dk-dpanel-h { padding-inline: var(--s3); }
+}
+.dk-dpanel-h { display: flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; }
+.dk-dpanel-h .grow { flex: 1; }
+.dk-dpanel-h a { font-weight: 400; color: var(--text-2); text-decoration: none; }
+.dk-dpanel-h a:hover { color: var(--text); text-decoration: underline; }
+.panel > .quiet { padding: 0 14px 12px; }
+
+/* what needs a look: a list of small rows, every second tinted */
+.mini-list { list-style: none; margin: 0; padding: 0; }
+.mini-list li { display: grid; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; font-size: 12.5px; }
+.mini-list li:nth-child(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.mini-list a { color: inherit; text-decoration: none; }
+.mini-list a:hover { text-decoration: underline; }
+.mini-list .icon { width: 14px; height: 14px; color: var(--text-2); }
+.mini-list .d .icon { color: var(--danger); }
+.mini-list .w .icon { color: var(--warn); }
+.ml-need li { grid-template-columns: 14px minmax(0, 1fr) auto; }
+.ml-need .t { display: flex; flex-direction: column; min-width: 0; }
+.ml-need .t span { color: var(--text-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the load of the last day: thin bars (a class sN is N twentieths of the height, a page may not write a style), the lowest, the average, the highest */
+.dk-chart { padding: 8px 12px; }
+.dk-chart .big { display: flex; align-items: baseline; justify-content: space-between; }
+.dk-chart .big b { font: 700 12px/1.3 var(--font); }
+.dk-chart .big .now { font: 600 16px/1.2 var(--font); font-variant-numeric: tabular-nums; }
+.dk-sp { display: flex; align-items: flex-end; gap: 1px; height: 44px; margin: 6px 0; }
+.dk-sp i { flex: 1 1 0; background: var(--accent); opacity: 0.8; border-radius: 1px 1px 0 0; }
+.dk-mm { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.dk-mm b { color: var(--text); font-weight: 600; }
+.dk-chart .big .now:empty::before { content: "\2013"; color: var(--text-2); }
+.dk-sp .s0 { height: 0; } .dk-sp .s1 { height: 5%; } .dk-sp .s2 { height: 10%; } .dk-sp .s3 { height: 15%; } .dk-sp .s4 { height: 20%; } .dk-sp .s5 { height: 25%; }
+.dk-sp .s6 { height: 30%; } .dk-sp .s7 { height: 35%; } .dk-sp .s8 { height: 40%; } .dk-sp .s9 { height: 45%; } .dk-sp .s10 { height: 50%; } .dk-sp .s11 { height: 55%; }
+.dk-sp .s12 { height: 60%; } .dk-sp .s13 { height: 65%; } .dk-sp .s14 { height: 70%; } .dk-sp .s15 { height: 75%; } .dk-sp .s16 { height: 80%; } .dk-sp .s17 { height: 85%; }
+.dk-sp .s18 { height: 90%; } .dk-sp .s19 { height: 95%; } .dk-sp .s20 { height: 100%; }
+
+/* the last lines of a log: time, level, text; a small box in a stack's page and a tall box of a fixed height in a container's page (so nothing moves when it fills) */
+.dk-log { font: 12px/1.55 var(--font-mono); max-height: 280px; overflow: auto; padding: 4px 0 8px; }
+.dk-log.tall { max-height: none; height: clamp(320px, calc(100vh - 230px), 720px); }
+.dk-ll { display: grid; grid-template-columns: 64px 50px minmax(0, 1fr); gap: 8px; padding: 0 14px; }
+.dk-ll:hover { background: var(--surface-2); }
+.dk-lt, .dk-lv { color: var(--text-2); }
+.dk-lm { overflow-wrap: anywhere; }
+.dk-ll.w .dk-lv, .dk-ll.w .dk-lm { color: var(--warn); }
+.dk-ll.e { background: var(--danger-soft); }
+.dk-ll.e .dk-lv, .dk-ll.e .dk-lm { color: var(--danger); }
+.dk-log > .quiet { margin: 0; padding: 8px 14px; }
+@media (max-width: 599px) { .dk-ll { grid-template-columns: 64px minmax(0, 1fr); gap: 6px; } .dk-lv { display: none; } .dk-log.tall { height: 420px; } }
+.table-panel > .muted { margin: 0; padding: 6px 14px 8px; font-size: var(--text-xs); }
+.panel > .field-hint { padding: 0 14px 10px; margin: 0; }
+.dk-grid .card > .kv { margin: 0; }
+.dk-grid .card > .meter-row { margin-top: 6px; }
+.dk-kvs { display: flex; flex-direction: column; padding: 0 8px 8px; }
+/* in a card the rows reach out by their own padding, so the text stands on the card's edge as its title does (UI-05) */
+.card > .dk-kvs { margin-inline: calc(var(--s2) * -1); padding: 0; }
+.dk-kvs > .kv { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 3px 8px; border-radius: 3px; font-size: var(--text-s); }
+.dk-kvs > .kv:nth-child(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+.dk-kvs > .kv .k { color: var(--text-2); }
+
+/* the buttons of a row that are links (restart, stop) look like the small icon buttons next to them */
+
+/* a file shown read only with its line numbers: a counter draws the number, so copying the text takes none along */
+.dk-code-ro { margin: 0; padding: var(--s3) 0; border-radius: var(--r-m); background: var(--surface-1); overflow-x: auto; }
+.dk-lines { margin: 0; padding: 0; list-style: none; counter-reset: ln; font-size: 12px; line-height: 1.6; }
+.dk-lines > li { counter-increment: ln; display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 14px; min-height: 1.6em; padding: 0 var(--s3); white-space: pre; }
+.dk-lines > li::before { content: counter(ln); text-align: right; color: var(--text-3); user-select: none; }
+.panel > .dk-code-ro { margin: 0 8px 8px; }
+.dk-pad { padding: 0 14px 12px; display: flex; flex-direction: column; gap: var(--s3); }
+.dk-pad > form .form-actions { justify-content: flex-start; }
+.ml-find li { grid-template-columns: 14px minmax(0, 1fr); min-height: 34px; align-items: start; padding-block: 8px; }
+.ml-find .t { white-space: normal; }
+.dk-bad { color: var(--danger); }
+.panel > .dk-bad, .panel > .quiet { display: flex; gap: 6px; align-items: flex-start; }
+
+/* ---- a wide screen: dense like an admin app (small type, flat panels) ---- */
+@media (min-width: 1024px) {
+  .shell { font-size: 13px; line-height: 1.35; --side-w: 200px; }
+  .shell .side { padding: 10px 8px; gap: 8px; }
+  .shell .side .brand { min-height: 0; padding: 2px 6px 8px; gap: 8px; font-size: 14px; }
+  .shell .side .brand .btile { width: 26px; height: 26px; border-radius: 6px; }
+  .shell .side .brand .btile .icon { width: 15px; height: 15px; }
+  .shell .nav { gap: 1px; }
+  .shell .nav-item { height: 30px; min-height: 30px; padding: 0 8px; gap: 8px; border-radius: 5px; font-size: 13px; }
+  .shell .nav-item .icon { width: 15px; height: 15px; }
+  .shell .person { min-height: 32px; padding: 2px 6px; }
+  .shell .person .avatar { width: 22px; height: 22px; font-size: 11px; }
+  .shell-main { padding: 12px 16px 24px; }
+  .shell .page-head { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 12px; margin: 0 0 10px; }
+  .shell .page-head-text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+  .shell .page-title { font: 700 20px/1.25 var(--font); letter-spacing: -0.01em; }
+  .shell .page-sub { margin: 0; font-size: 12px; color: var(--text-2); }
+  .shell .page.stack { gap: 8px; }
+  .shell :is(.card, .panel) { border-radius: 6px; box-shadow: none; border: 0; background: var(--glass); backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
+  .shell :is(.card, .panel):hover { transform: none; box-shadow: none; }
+  .shell .card, .shell .card.pad { padding: 8px 12px 10px; }
+  .shell .ct { padding: 0; font: 700 12px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--text); }
+  .shell .dk-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 8px; }
+  .shell .dk-grid > .stack { gap: 8px; }
+  .shell .dk-bar { padding: 6px 10px; gap: 6px 8px; min-height: 40px; font-size: 12px; }
+  .shell .dk-search { flex: 0 1 220px; }
+  .shell .dk-search .input { min-height: 28px; height: 28px; font-size: 12.5px; padding-block: 0; border-radius: 5px; }
+  .shell .search .icon { width: 14px; height: 14px; }
+  .shell .notice { padding: 6px 10px; min-height: 0; border-radius: 6px; font-size: 12.5px; gap: 8px; }
+  .shell .notice .icon { width: 15px; height: 15px; }
+  .shell .table-wrap { overflow: auto; }
+  .shell .table.dense { font-size: 12.5px; border-collapse: separate; border-spacing: 0; }
+  .shell .table.dense th { position: sticky; top: 0; z-index: 1; padding: 0 8px; height: 26px; font: 600 11.5px/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--text-2); background: var(--surface-1); text-align: left; white-space: nowrap; }
+  .shell .table.dense th.num { text-align: right; }
+  .shell .table.dense td { height: 28px; padding: 0 8px; line-height: 1.2; }
+  .shell .table.dense :is(th, td):first-child { padding-left: 10px; }
+  .shell .table.dense :is(th, td):last-child { padding-right: 6px; }
+  .shell .table.dense th.dk-x, .shell .table.dense td.dk-x { display: table-cell; }
+  .shell .table.dense .btn.sm.icon-only { width: 24px; min-width: 24px; padding: 0; }
+  .shell .table.dense .btn.sm.icon-only .icon { width: 16px; height: 16px; }
+  .shell .btn { min-height: 28px; height: 28px; padding: 0 10px; border-radius: 5px; font-size: 12.5px; gap: 5px; letter-spacing: 0; }
+  .shell .btn .icon { width: 15px; height: 15px; }
+  .shell .btn.icon-only { width: 28px; min-width: 28px; padding: 0; }
+  .shell .btn.icon-only .icon { width: 16px; height: 16px; }
+  .shell .chip { min-height: 24px; height: 24px; padding: 0 9px; font-size: 12px; border-radius: 4px; }
+  .shell .chips { gap: 4px; }
+  .shell .input, .shell .select { min-height: 28px; height: 28px; padding-block: 0; font-size: 12.5px; border-radius: 5px; }
+  .shell .kv { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; border-radius: 3px; font-size: 12.5px; min-height: 0; }
+  .shell .kv:nth-of-type(even) { background: color-mix(in oklab, var(--text) 6%, transparent); }
+  .shell .kv .k { color: var(--text-2); }
+  .shell .meter { height: 4px; }
+  .shell .mini-list li { min-height: 34px; }
+  .shell .tabbar { display: flex; gap: 0; padding: 0; margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none; height: 30px; min-height: 0; width: auto; align-self: stretch; }
+  .shell .tabbar-item { height: 30px; min-height: 0; padding: 0 12px; border-radius: 0; background: none; box-shadow: none; border-bottom: 2px solid transparent; font-size: 12.5px; color: var(--text-2); }
+  .shell .tabbar-item[aria-current="page"] { background: none; color: var(--text); font-weight: 600; border-bottom-color: var(--accent-ink); }
+  .shell .tabbar-item:hover { color: var(--text); background: none; }
+  .shell .dash { gap: 8px; }
+  .shell .dash-low { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .shell :is(.dash-two, .dash-three) { gap: 8px; }
+  .shell .dk-log { font-size: 12px; }
+}
+/* the kit draws the empty frame of the phone's pill as a bubble on a wide screen; there it is only a frame */
+@media (min-width: 900px) { .pill:not(:has(.pill-act)) { display: none; } }
+
+/* the history (slice 3a): who did it, with the icon of the kind of doer; a time that says what it is on a phone */
+.dk-who { display: inline-flex; align-items: center; gap: 6px; }
+.dk-who .icon { width: 14px; height: 14px; color: var(--text-2); }
+.m2-t { display: none; }
+@media (max-width: 599px) {
+  .table.dense.m2t.cards td.c-name > .m-orig { display: none; }
+  .m2-t { display: block; grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; max-width: 100%; }
+}
+/* the tick box of a question that stands beside its form (the copy before a deletion) */
+.check.dk-copy { align-items: flex-start; }
+.check.dk-copy .field-hint { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* ---- exceptions per stack (slice 3c, DECISIONS 71) ---- */
+.ml-exc li { grid-template-columns: 14px minmax(0, 1fr) auto; min-height: 48px; padding-block: 8px; }
+.ml-exc .t { white-space: normal; }
+.exc-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: space-between; }
+.exc-find .t { flex: 1 1 14rem; }
+
+/* the difference of two texts and the text view of a file (slice 4): lines on a grid, new and gone lines tinted, no dividing lines */
+.dk-diff { font-size: 12px; line-height: 1.6; padding: 6px 0; overflow-x: auto; }
+.dk-dl { display: grid; grid-template-columns: 4ch 2ch minmax(0, 1fr); gap: 0 8px; padding: 0 var(--s3); white-space: pre; min-width: max-content; }
+.dk-dn { color: var(--text-3); text-align: right; user-select: none; }
+.dk-dm { user-select: none; }
+.dk-dl.add { background: var(--ok-soft); }
+.dk-dl.del { background: var(--danger-soft); }
+.dk-dl.add .dk-dm { color: var(--ok); }
+.dk-dl.del .dk-dm { color: var(--danger); }
+.dk-dl.gap { color: var(--text-3); grid-template-columns: minmax(0, 1fr); font-style: italic; }
+.dk-edit .textarea { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; min-height: 5.5em; white-space: pre; overflow-x: auto; }
+.dk-edit.dk-text .textarea { min-height: 28rem; }
+.dk-svc + .dk-svc { margin-top: var(--s3); }
+
+/* the one save of a settings area is the action pill (UI-26): the card's own button stays out, Enter in a field still sends the form */
+form#settings > .form-actions { display: none; }
+/* the custom element of a dropdown is inline by default: its field then ends above the button and the next label touches it (base gap, reported) */
+b-dropdown.dd { display: block; }
+b-dropdown.dd { margin-bottom: var(--s3); }
+
+/* the explorer tables (decision 424): the foot wraps on a phone */
+.t-explorer .table-foot-row { flex-wrap: wrap; }
+.t-explorer .table-foot-row > :first-child { white-space: nowrap; }
+.t-explorer .table-foot-row > p.muted { flex: 1 1 12rem; min-width: 0; margin: 0; text-align: right; }   /* a long line of the engine (German) wraps instead of leaving the card on a phone */
+
+/* the columns of the explorer tables (decision 84): a fixed width for every column but the title, which takes the rest and ends in dots; the widths include the cell's padding of 24 px, so a date, a number, a state tag or a stack name is never cut at 1440 px.
+ * Base gap: a column has no width of its own, the table shares the rest equally. The columns are counted from the title (th.c-title + th + th ...), the check and the action column stand outside the count. */
+.t-explorer[data-key="containers"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th { width: 140px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th { width: 116px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th { width: 116px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th + th { width: 176px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th + th + th { width: 128px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th + th + th + th { width: 64px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th + th + th + th + th { width: 80px; }
+.t-explorer[data-key="containers"] .table.rich th.c-title + th + th + th + th + th + th + th + th { width: 112px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th { width: 92px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th + th { width: 168px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th + th + th { width: 100px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th + th + th + th { width: 240px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th + th + th + th + th { width: 128px; }
+.t-explorer[data-key="networks"] .table.rich th.c-title + th + th + th + th + th + th { width: 76px; }
+/* the schedules (decision 91): the name with a line of what it does under it, then when, last, next, state and the five places */
+.t-explorer[data-key="schedules"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="schedules"] .table.rich th.c-title + th { width: 188px; }
+.t-explorer[data-key="schedules"] .table.rich th.c-title + th + th { width: 176px; }
+.t-explorer[data-key="schedules"] .table.rich th.c-title + th + th + th { width: 152px; }
+.t-explorer[data-key="schedules"] .table.rich th.c-title + th + th + th + th { width: 128px; }
+.t-explorer[data-key="schedules"] .table.rich th.c-title + th + th + th + th + th { width: 196px; }
+@media (max-width: 1023px) { .t-explorer[data-key="schedules"] .table.rich td { height: auto; padding-block: var(--s2); } }   /* two lines need air above and below (UI-RULES: no touching text) */
+.sch-sub { display: block; margin-top: 2px; font-size: var(--text-s); line-height: 1.35; color: var(--text-2); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sch-why { color: var(--danger); }
+/* on a wide screen a row is one line (UI-17, rows 32 to 36 px): what it does follows the name, after a dot */
+@media (min-width: 1024px) { .t-explorer[data-key="schedules"] .sch-sub { display: inline; margin: 0 0 0 var(--s2); } .t-explorer[data-key="schedules"] .sch-sub::before { content: "· "; } }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th { width: 116px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th + th { width: 176px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th + th + th { width: 128px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th + th + th + th { width: 64px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th + th + th + th + th { width: 80px; }
+.t-explorer[data-key="stack-containers"] .table.rich th.c-title + th + th + th + th + th + th + th { width: 112px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th { width: 112px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th { width: 116px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th + th { width: 96px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th + th + th { width: 64px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th + th + th + th { width: 80px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th + th + th + th + th { width: 144px; }
+.t-explorer[data-key="stacks"] .table.rich th.c-title + th + th + th + th + th + th + th { width: 220px; }
+.t-explorer[data-key="stack-volumes"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="stack-volumes"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="stack-volumes"] .table.rich th.c-title + th + th { width: 100px; }
+.t-explorer[data-key="stack-volumes"] .table.rich th.c-title + th + th + th { width: 100px; }
+.t-explorer[data-key="images"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th + th { width: 128px; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th + th + th { width: 88px; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th + th + th + th { width: 112px; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th + th + th + th + th { width: 144px; }
+.t-explorer[data-key="images"] .table.rich th.c-title + th + th + th + th + th + th { width: 200px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th { width: 88px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th + th { width: 128px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th + th + th { width: 180px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th + th + th + th { width: 112px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th + th + th + th + th { width: 80px; }
+.t-explorer[data-key="volumes"] .table.rich th.c-title + th + th + th + th + th + th + th { width: 280px; }
+.t-explorer[data-key="updates"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="updates"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="updates"] .table.rich th.c-title + th + th { width: 150px; }
+.t-explorer[data-key="updates"] .table.rich th.c-title + th + th + th { width: 120px; }
+.t-explorer[data-key="updates"] .table.rich th.c-title + th + th + th + th { width: 100px; }
+.t-explorer[data-key="updates"] .table.rich th.c-title + th + th + th + th + th { width: 220px; }
+.t-explorer[data-key="updates-done"] .table.rich th.c-title { width: 140px; }
+.t-explorer[data-key="updates-done"] .table.rich th.c-title + th { width: auto; }
+.t-explorer[data-key="updates-done"] .table.rich th.c-title + th + th { width: 116px; }
+.t-explorer[data-key="updates-done"] .table.rich th.c-title + th + th + th { width: 160px; }
+.t-explorer[data-key="updates-done"] .table.rich th.c-title + th + th + th + th { width: 100px; }
+.t-explorer[data-key="history"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="history"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="history"] .table.rich th.c-title + th + th { width: 150px; }
+.t-explorer[data-key="history"] .table.rich th.c-title + th + th + th { width: 110px; }
+.t-explorer[data-key="history"] .table.rich th.c-title + th + th + th + th { width: 130px; }
+.t-explorer[data-key="history"] .table.rich th.c-title + th + th + th + th + th { width: 140px; }
+.t-explorer[data-key="versions"] .table.rich th.c-title { width: 96px; }
+.t-explorer[data-key="versions"] .table.rich th.c-title + th { width: 116px; }
+.t-explorer[data-key="versions"] .table.rich th.c-title + th + th { width: 120px; }
+.t-explorer[data-key="versions"] .table.rich th.c-title + th + th + th { width: 130px; }
+.t-explorer[data-key="versions"] .table.rich th.c-title + th + th + th + th { width: auto; }
+.t-explorer[data-key="versions"] .table.rich th.c-title + th + th + th + th + th { width: 180px; }
+.t-explorer[data-key="databases"] .table.rich th.c-title { width: auto; }
+.t-explorer[data-key="databases"] .table.rich th.c-title + th { width: 130px; }
+.t-explorer[data-key="databases"] .table.rich th.c-title + th + th { width: 88px; }
+.t-explorer[data-key="databases"] .table.rich th.c-title + th + th + th { width: 110px; }
+.t-explorer[data-key="databases"] .table.rich th.c-title + th + th + th + th { width: 160px; }
+
+/* the foot of a side panel: its buttons in a row that wraps, from the left (on a phone four buttons do not fit in one line) */
+.side-panel-foot .cluster.between { justify-content: flex-start; flex-wrap: wrap; gap: var(--s2) var(--s3); }
+
+/* the pill of actions sticks to the very bottom of the viewport on every page (UI-RULES D2): nearer to the edge than the base's 24 px on a wide screen, and on a phone it sits directly on the bar of places */
+@media (min-width: 900px) { .action-bar, .float-bar, .selection-bar, .pill-act { bottom: var(--s3); } }
+@media (max-width: 899px) { .action-bar, .float-bar, .selection-bar { bottom: calc(var(--pill-h) + var(--s3) + var(--s2) + env(safe-area-inset-bottom)); } }
+/* ============================================================================================
+ * The stacks list (owner's decision of 11 Dec 2026, the approved mockup): rows of cells in a grid, the same cells as columns on a wide screen and as cards under 640 px. A stack row opens its containers below it
+ * in the same columns. Colours only through the kit's tokens (COLOR-01). STOPGAP until base has a grid table with rows that fold open and a bottom sheet filled by a part (CODE-07).
+ * ============================================================================================ */
+.stk-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
+.stk-h1 { margin: 0; font: 650 var(--text-xxl)/1.1 var(--font-head); letter-spacing: -0.02em; }
+.stk-count { font: 600 13px/1 var(--font); background: var(--surface-3); padding: 5px 9px; border-radius: 10px; }
+.stk-top .grow { flex: 1 1 0; }
+.stk-top .list-bar { margin: 0; width: 240px; max-width: 100%; position: static; padding: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }   /* F5: no floating card with a big shadow */
+.stk-top .list-bar-search { background: var(--surface); border-radius: 999px; box-shadow: none; }
+.stk-top > .btn { min-height: 34px; height: 34px; padding: 0 14px; font-size: 13px; box-shadow: none; }   /* F35: a normal small button in the head */
+.stk-find-btn { display: none; }
+.stk-group-p { display: none; }
+.stk-group { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border-radius: 999px; padding: 4px 6px 4px 14px; font-size: 14px; white-space: nowrap; }
+.stk-group a { padding: 4px 10px; border-radius: 999px; color: var(--text-2); }
+.stk-group a.on { background: var(--surface-3); color: var(--text); font-weight: 600; }
+.stk-strip { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 14px 2px 10px; font-size: 13px; color: var(--text-2); }
+.stk-strip b { font: 650 16px/1 var(--font); color: var(--text); margin-right: 3px; font-variant-numeric: tabular-nums; }
+.stk-strip b.warn { color: var(--on-warn-soft); }
+.stk-strip b.bad { color: var(--danger); }
+.stk-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.stk-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 12px; border-radius: 999px; background: var(--surface); color: var(--text); white-space: nowrap; }
+.stk-chip.on { background: var(--text); color: var(--bg); font-weight: 600; }
+.stk-chip .stk-tag { margin: 0; }
+.stk-chips .vs { width: 1px; height: 20px; background: var(--hair-2); margin: 0 4px; }
+.stk-tag { font: 600 11px/1 var(--font); padding: 4px 7px; border-radius: 8px; margin-left: 6px; letter-spacing: 0.01em; white-space: nowrap; }
+.tg-core { background: color-mix(in oklab, var(--text) 12%, transparent); color: var(--text); }
+.tg-app { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+.tg-foreign { color: var(--text-2); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--text) 22%, transparent); }
+.tg-update { background: var(--warn-soft); color: var(--on-warn-soft); }
+.stk-card { container: stk / inline-size; background: var(--surface); border-radius: 20px; overflow: hidden; }
+/* an open row menu hangs out of the card on a wide screen: the card's rounded clip would cut its last entries off (found in the chief's look, 13 Dec) */
+.stk-card:has(details.menu-wrap[open]) { overflow: visible; }
+.stk { --stk-cols: minmax(190px, 1.7fr) minmax(104px, 1.1fr) 84px 104px 60px 68px minmax(96px, 0.9fr) minmax(100px, 1fr) minmax(88px, 0.9fr) 156px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.stk .num { text-align: right; }
+.stk .mut, .stk-card .mut { color: var(--text-3); }
+.stk-head, .stk-row { display: grid; grid-template-columns: var(--stk-cols); align-items: center; column-gap: 8px; padding: 0 10px; }
+.stk-head { font: 600 11px/1 var(--font); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; padding-block: 12px 10px; border-bottom: 1px solid var(--hair); }
+.stk-head .c-act { text-align: right; }
+.stk-row { min-height: 42px; border-bottom: 1px solid var(--hair); position: relative; }
+.stk-row > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stk-row.s { cursor: pointer; }
+.stk-s.open > .stk-row.s { background: var(--surface-1); }
+.stk-s.open > .stk-row.s .stk-nm { font-weight: 700; }
+.stk-row.s:hover { background: var(--surface-1); }
+.stk-row.k { min-height: 38px; background: color-mix(in oklab, var(--surface-1) 55%, var(--surface)); cursor: default; }
+.stk-row .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; background: var(--text-3); }
+.stk-row .dot.ok { background: var(--ok); } .stk-row .dot.warn { background: var(--warn); } .stk-row .dot.bad { background: var(--danger); }
+.stk-row.s > .dot { display: none; }
+.stk-row.k > .dot { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 30px; }
+.stk-row.k > .c-name { grid-column: 1; grid-row: 1; padding-left: 49px; }
+.stk-row .c-name { display: flex; align-items: center; gap: 0; }
+.stk-nm { font-weight: 600; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+.stk-row.k .stk-nm { font-weight: 500; font-size: 13px; }
+.stk-row .kimg { display: none; }
+.stk-chev { display: grid; place-items: center; width: 24px; height: 24px; margin-left: 0; border-radius: 8px; color: var(--text-3); grid-column: 1; grid-row: 1; justify-self: start; }
+.stk-chev .icon { width: 16px; height: 16px; transition: transform var(--dur-m) var(--ease-out); }
+.stk-s.open > .stk-row .stk-chev .icon { transform: rotate(90deg); }
+.stk-row.s > .c-name { grid-column: 1; grid-row: 1; padding-left: 28px; }
+.stk-row .st { font: 600 11.5px/1 var(--font); padding: 4px 8px; border-radius: 8px; display: inline-block; }
+.stk-row .st.ok { background: var(--ok-soft); color: var(--on-ok-soft); }
+.stk-row .st.warn { background: var(--warn-soft); color: var(--on-warn-soft); }
+.stk-row .st.bad { background: var(--danger-soft); color: var(--on-danger-soft); }
+.stk-row .st.neu { background: var(--surface-2); color: var(--text-2); }
+.stk-row .c-cpu { display: grid; justify-items: end; }
+.stk-bar { display: block; height: 3px; border-radius: 2px; background: var(--surface-3); width: 30px; margin-top: 3px; position: relative; overflow: hidden; }
+.stk-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--w, 0) * 5%); background: var(--text-2); border-radius: 2px; }
+.stk-bar.w0 { --w: 0; } .stk-bar.w1 { --w: 1; } .stk-bar.w2 { --w: 2; } .stk-bar.w3 { --w: 3; } .stk-bar.w4 { --w: 4; } .stk-bar.w5 { --w: 5; } .stk-bar.w6 { --w: 6; } .stk-bar.w7 { --w: 7; } .stk-bar.w8 { --w: 8; } .stk-bar.w9 { --w: 9; } .stk-bar.w10 { --w: 10; }
+.stk-bar.w11 { --w: 11; } .stk-bar.w12 { --w: 12; } .stk-bar.w13 { --w: 13; } .stk-bar.w14 { --w: 14; } .stk-bar.w15 { --w: 15; } .stk-bar.w16 { --w: 16; } .stk-bar.w17 { --w: 17; } .stk-bar.w18 { --w: 18; } .stk-bar.w19 { --w: 19; } .stk-bar.w20 { --w: 20; }
+.stk-ports { display: flex; gap: 4px; align-items: center; }
+.stk-port { font: 600 11.5px/1 var(--font); padding: 4px 7px; border-radius: 7px; background: var(--surface-2); color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.stk-more, .stk-none { color: var(--text-3); }
+.stk-row .c-act { overflow: visible; }
+.stk-acts { display: flex; justify-content: flex-end; align-items: center; gap: 0; }
+.stk-f { display: contents; margin: 0; }
+.ab { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--text-2); background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.ab .icon { width: 16px; height: 16px; }
+.ab:hover { background: var(--surface-3); color: var(--text); }
+.ab.off { opacity: 0.28; cursor: not-allowed; }
+.ab.gap { cursor: default; }
+.ab.gap:hover { background: none; }
+.stk-up.hi .ab { background: var(--warn-soft); color: var(--on-warn-soft); }
+.stk-kids { display: none; }
+.stk-s.open > .stk-kids { display: block; }
+.stk-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; padding: 10px 12px; background: var(--surface-1); font-size: 12.5px; border-bottom: 1px solid var(--hair); }
+.stk-foot .stk-ff { flex: 1 1 auto; min-width: 0; }
+.stk-foot .sep { margin: 0 10px; color: var(--text-3); }
+.stk-foot .links { display: flex; gap: 16px; margin-left: auto; }
+.stk-foot .links a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
+.stk-grp { display: flex; align-items: center; gap: 8px; padding: 12px 14px 6px; font-weight: 600; background: var(--surface); border-bottom: 1px solid var(--hair); }
+.stk-grp .stk-tag { margin: 0; }
+.stk-grp .n { color: var(--text-3); font-weight: 400; }
+.stk-pacts, .stk-row .c-line { display: none; }
+.stk-foot-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 10px 4px 0; font-size: 12.5px; }
+.stk-foot-line p { margin: 0; }
+.stk-foot-line .muted { color: var(--text-3); }
+/* in between: a narrower card gives up the columns that tell the least */
+@container stk (max-width: 1099px) { .stk { --stk-cols: minmax(170px, 1.7fr) 84px 104px 60px 68px minmax(96px, 0.9fr) minmax(88px, 0.9fr) 156px; } .stk .c-img, .stk .c-up { display: none; } }
+@container stk (max-width: 859px) { .stk { --stk-cols: minmax(150px, 1.7fr) 84px 68px minmax(96px, 0.9fr) 156px; } .stk .c-health, .stk .c-net, .stk .c-ports { display: none; } }
+.stk-facts { margin: 12px 0 0; background: var(--surface-1); border-radius: 16px; padding: 2px 14px; }
+.stk-facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 13.5px; border-bottom: 1px solid var(--hair); }
+.stk-facts > div:last-child { border: 0; }
+.stk-facts dt { color: var(--text-2); }
+.stk-facts dd { margin: 0; font-weight: 600; text-align: right; }
+/* the "..." of a row is the base's row menu; the base gives it the phone's sheet only inside its explorer table, so the stacks grid has the same look here (stopgap, reported to the base) */
+.stk-more { display: inline-grid; }
+.stk-more .menu-wrap > summary { width: 28px; height: 28px; min-height: 0; min-width: 0; padding: 0; border-radius: 8px; color: var(--text-2); }
+.stk-more .menu-wrap > summary:hover { background: var(--surface-3); color: var(--text); }
+@media (max-width: 599px) {
+  .stk-more .menu-wrap[open] > .menu { position: fixed; inset: auto 0 0 0 !important; width: auto; max-width: none; margin: 0; z-index: 60; translate: none !important; padding: var(--s3) var(--s3) calc(var(--s4) + env(safe-area-inset-bottom)); border-radius: var(--r-xl) var(--r-xl) 0 0; animation: sheet-in var(--dur-m) var(--ease-out); }
+  .stk-more .menu-wrap[open]::after { content: ""; position: fixed; inset: 0; z-index: 59; background: var(--scrim); }
+}
+.stk-top-acts { display: none; gap: 6px; }
+@media (min-width: 900px) { .stk-top-acts { display: flex; } }
+/* a phone: the same cells as cards (the approved mockup) */
+@media (max-width: 639px) {
+  .stk-top { gap: 8px; }
+  .stk-top .list-bar { width: 100%; order: 5; }
+  .stk-top .stk-group:not(.stk-group-p) { display: none; }
+  .stk-chips .stk-group-p { display: inline-flex; flex: none; padding: 2px 4px 2px 12px; font-size: 13px; }
+  .stk-top .btn { display: none; }
+  /* F11: the head is the title and an icon for the search; the field opens under it */
+  .stk-top.js .stk-find-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+  .stk-top.js:not(.find-open) .list-bar { display: none; }
+  .stk-strip { gap: 4px 14px; font-size: 12px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 8px 2px 8px; }
+  .stk-strip > span { flex: none; }
+  .stk-strip b { font-size: 14px; }
+  .stk-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .stk-chip { flex: none; }
+  .stk-card { border-radius: 20px; }
+  .stk-head, .stk-foot { display: none; }
+  .stk-row, .stk-row.k { grid-template-columns: 12px minmax(0, 1fr) auto auto; grid-template-areas: "dot name acts chev" "dot line acts chev"; column-gap: 10px; row-gap: 2px; padding: 10px 8px 10px 14px; min-height: 0; }
+  .stk-row.k { grid-template-areas: "dot name acts" "dot line acts" "dot l3 acts"; grid-template-columns: 12px minmax(0, 1fr) auto; padding-left: 26px; background: color-mix(in oklab, var(--surface-1) 55%, var(--surface)); }
+  .stk-row.s > .dot, .stk-row.k > .dot { display: inline-block; grid-column: auto; grid-row: auto; grid-area: dot; margin: 0; align-self: center; }
+  .stk-row.s > .c-name, .stk-row.k > .c-name { grid-column: auto; grid-row: auto; grid-area: name; padding: 0; overflow: hidden; }
+  .stk-row .c-img, .stk-row .c-state, .stk-row .c-health, .stk-row .c-up, .stk-row .c-cpu, .stk-row .c-mem, .stk-row .c-net, .stk-row .c-ports { display: none; }
+  .stk-row .c-line { display: block; grid-area: line; font-size: 12.5px; color: var(--text-2); }
+  .stk-row .c-line .st { background: none; padding: 0; color: inherit; font-weight: 400; font-size: inherit; }
+  .stk-row .c-line.l3 { grid-area: l3; }
+  .stk-row .c-act { grid-area: acts; }
+  .stk-row .stk-chev { grid-column: auto; grid-row: auto; grid-area: chev; width: 30px; height: 36px; justify-self: end; }
+  .stk-row .stk-chev .icon { transform: rotate(90deg); }
+  .stk-s.open > .stk-row .stk-chev .icon { transform: rotate(-90deg); }
+  .stk-row .kimg { display: inline; margin-left: 8px; overflow: hidden; text-overflow: ellipsis; }
+  .stk-nm, .stk-row.k .stk-nm { font-size: 15.5px; }
+  .stk-row .c-name > .stk-tag { flex: none; }
+  .stk-acts > * { display: none; }
+  .stk-acts > .q-more, .stk-row.s:not(.stopped) .stk-acts > .q-run, .stk-row.s.stopped .stk-acts > .q-stopped, .stk-row.k .stk-acts > .q-logs { display: inline-grid; }
+  .stk-acts .ab { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--text); margin-left: 8px; }
+  .stk-pacts { display: flex; gap: 6px; padding: 8px 10px 10px; background: var(--surface-1); }
+  .stk-pacts .stk-f { display: contents; }
+  .stk-pa { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 4px; font-size: 11.5px; background: var(--surface); border-radius: 12px; padding: 8px 2px; color: var(--text); border: 0; font-family: inherit; }
+  .stk-pa .icon { width: 17px; height: 17px; }
+  .stk-pa.off { opacity: 0.4; }
+}
+
+/* the containers list (owner's decisions 1 and 2): fourteen columns that all stay. Every column has a real width and 16 px stand between two cells; when the card is narrower than their sum the TABLE scrolls inside its card (like a desktop
+ * explorer), the name stays on the left and the actions on the right, the page never scrolls sideways. Base gap, reported: a column has no width of its own beyond 8 and 12 rem, so they are counted from the name (the same stopgap as the stacks list). */
+@container t-table (min-width: 640px) {
+  .t-explorer[data-key="containers-list"] .table-wrap { overflow-x: auto; overscroll-behavior-x: contain; padding: 0; }     /* no gutter: a sticky cell sits at the very edge, the gutter is in the cells' padding */
+  .t-explorer[data-key="containers-list"] .table.rich { min-width: 2000px; font-variant-numeric: tabular-nums; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td) { padding-inline: 8px; white-space: nowrap; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-title { padding-left: 20px; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-act { padding-right: 16px; }
+  /* the sort mark of a right-aligned head stands left of the word, so the word ends exactly above the numbers */
+  .t-explorer[data-key="containers-list"] .table.rich th.r .t-sort { position: relative; }
+  .t-explorer[data-key="containers-list"] .table.rich th.r .t-sort .icon { position: absolute; right: 100%; margin-right: 3px; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td):is(.c-title, .c-act) { position: sticky; z-index: 3; background: var(--surface); }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-title { left: 0; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-act { right: 0; }
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-act { box-shadow: -14px 0 12px -10px color-mix(in srgb, var(--text) 45%, transparent); }   /* the frozen edge shows that the columns go on below it (owner, 10 Dec: all columns, sideways scroll) */
+  .t-explorer[data-key="containers-list"] .table.rich :is(th, td).c-title { box-shadow: 14px 0 12px -10px color-mix(in srgb, var(--text) 45%, transparent); }
+  .t-explorer[data-key="containers-list"] .table.rich.rich :is(th, td).c-act { width: 292px; }
+  .t-explorer[data-key="containers-list"] .badge.fixed { width: 108px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(1) { width: auto; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(2) { width: 176px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(3), .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(4) { width: 124px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(5) { width: 92px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(6) { width: 100px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(7) { width: 72px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(8) { width: 156px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(9), .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(10) { width: 176px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(11) { width: 124px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(12) { width: 108px; }
+  .t-explorer[data-key="containers-list"] .table.rich.rich th:nth-child(13) { width: 152px; }
+}
+.t-explorer[data-key="containers-list"] .cl-img { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.t-explorer[data-key="containers-list"] [data-live="net"], .t-explorer[data-key="containers-list"] [data-live="disk"] { white-space: nowrap; }
+.t-explorer[data-key="containers-list"] .cl-more { color: var(--text-2); }
+.t-explorer[data-key="containers-list"] td.c-title a { overflow: hidden; text-overflow: ellipsis; }
+.t-explorer[data-key="containers-list"] td:nth-child(13) a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+@container t-table (max-width: 639px) { .t-explorer[data-key="containers-list"] .t-acts > :not(.cl-sheet) { display: none; } }
+.t-explorer[data-key="containers-list"] .t-acts > .cl-sheet { display: inline-flex; }
+
+/* the first page (owner's decision 7): the counters (five boxes: the base's strip holds four), the two lists side by side and the three panels of space and users; each stacks on a phone */
+.trio.n5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 599px) { .trio.n5 { grid-template-columns: repeat(3, 1fr); gap: 12px 8px; } }
+.brief-counts { padding: 10px 16px; }
+.brief-counts .trio { margin: 0; }
+.brief-counts .trio b.danger { color: var(--danger); }
+.brief-counts .trio b.warn { color: var(--warn); }
+.dash-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+.dash-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+@media (max-width: 899px) { .dash-two, .dash-three { grid-template-columns: minmax(0, 1fr); } }
+.brief-h { margin: var(--s2) 0 calc(var(--s2) * -1); font-size: 13px; font-weight: 700; }
+.ml-brief li { grid-template-columns: 14px minmax(0, 1fr) auto; min-height: 44px; }
+.ml-brief .t { display: flex; flex-direction: column; min-width: 0; }
+.ml-brief .t .who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-brief .t span { color: var(--text-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-brief .btn { white-space: nowrap; }
+.brief-more { padding-top: 8px; }
+.brief-meters { display: flex; flex-direction: column; gap: var(--s2); padding: 4px 14px 14px; }
+.ml-top li, .ml-recent li { grid-template-columns: minmax(0, 1fr) auto; min-height: 32px; }
+.ml-top b, .ml-recent .when { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.ml-recent .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash > .table-foot-row { font-size: 12px; color: var(--text-2); }   /* the engine's line under the strip of the first page is a small note, not text of the page */
+
+/* the notice "list changed" (the base's live table changes values only, decision 446): fixed, hidden until the script shows it, and takes no room in the page */
+.live-changed { position: fixed; z-index: 55; left: 0; right: 0; bottom: calc(var(--pill-h) + var(--s3) * 2 + env(safe-area-inset-bottom)); margin: 0 auto; width: fit-content; max-width: calc(100% - 2 * var(--s3)); padding: var(--s2) var(--s4); background: var(--text); border-radius: var(--r-m); box-shadow: var(--shadow-2); font-size: var(--text-s); visibility: hidden; }
+.live-changed.on { visibility: visible; }
+.live-changed a { color: var(--bg); font-weight: 600; }
+
+/* The logs page (decision 86): the chooser and the links of the container above the live log; on a phone they wrap and the log takes the whole width */
+.dk-logs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }
+.dk-logs-pick { display: flex; flex: 1 1 24rem; flex-direction: column; gap: var(--s2); min-width: 0; }
+.dk-logs-set { border: 0; margin: 0; padding: 0; min-width: 0; }
+.dk-logs-checks { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); max-height: 9rem; overflow: auto; }
+.dk-logs-go { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.dk-logs-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.stk .c-name a { color: inherit; text-decoration: none; }
+.stk .c-name a:hover { text-decoration: underline; }
+
+/* the head of a stack's page: back, name, tags, state; its actions; the four tabs */
+.stk-ph { display: grid; gap: 10px; margin-bottom: 12px; }
+.stk-pt { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.stk-pt .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.stk-pt .mut { color: var(--text-3); font-size: 13px; }
+.stk-pt .st { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--secondary-soft); color: var(--on-secondary-soft); }
+.stk-pt .st.ok { background: var(--ok-soft); color: var(--on-ok-soft); }
+.stk-pt .st.warn { background: var(--warn-soft); color: var(--on-warn-soft); }
+.stk-pt .st.bad { background: var(--danger-soft); color: var(--on-danger-soft); }
+.stk-pa-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stk-pa-row form { display: contents; }
+.stk-ha { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 0; font: inherit; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--text); text-decoration: none; cursor: pointer; }
+.stk-ha .icon { width: 16px; height: 16px; }
+.stk-ha[aria-disabled="true"], .stk-ha.off { opacity: 0.4; cursor: default; }
+.stk-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
+.stk-tabs a { white-space: nowrap; flex: none; padding: 9px 14px; font-size: 14px; font-weight: 600; color: var(--text-2); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+@media (max-width: 639px) { .stk-tabs a { padding: 9px 10px; } }
+.stk-tabs a.on { color: var(--text); border-bottom-color: var(--text); }
+.stk-pa, .stk-chips a, .stk-group a, .stk-chip, .stk-acts a { text-decoration: none; }
+.stk-pt .dot.ok { background: var(--ok); } .stk-pt .dot.warn { background: var(--warn); } .stk-pt .dot.bad { background: var(--danger); }
+
+/* a phone: the three places of the floating bar are one small row in the head instead (chief review of 12 Dec) */
+.stk-qa { display: none; }
+@media (max-width: 639px) {
+  .stk-qa { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 10px; }
+  .stk-qa .btn { flex: none; min-height: 32px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
+  body:has(.stk-qa) .action-bar.action-pill { display: none; }   /* only the stacks page: its three places are the row above; every other page keeps its own buttons (F19) */
+}
+
+
+/* F13: a word of a tile never breaks in the middle (the German "Herunter-fahren" carries a soft hyphen), and the tile text is a little smaller */
+
+@media (min-width: 640px) { .stk-chips .stk-group-p { display: none; } }   /* the phone copy of "group by" (F11) stays out of the wide row */
+
+/* F38: the clean-up's groups: a label may wrap (nothing cut) and a size stays on one line */
+.row:has(> .t-check[name="g"]) .rn { white-space: normal; overflow: visible; text-overflow: clip; }
+.row:has(> .t-check[name="g"]) > b { flex: none; white-space: nowrap; }
+/* F14: a question page on a phone is a card in the middle of a normal page (with the way back in the head), not an empty page with a sheet at its foot */
+@media (max-width: 639px) {
+  .shell-main:has(.sheet.as-page.size-s) { display: block; }
+  .shell-main .sheet.as-page.size-s { margin: var(--s4) 0; border: 1px solid var(--line); border-radius: var(--r-xl); min-height: 0; }
+  .shell-main .sheet.as-page.size-s .sheet-foot { padding-bottom: var(--s4); }
+  body:has(.sheet.as-page.size-s) .shell-main { padding-bottom: calc(var(--pill-h, 70px) + var(--s5)); }
+}
+/* F17: the second line of a card wraps instead of being cut */
+@media (max-width: 639px) { .stk-row .c-line { white-space: normal; overflow: visible; text-overflow: clip; } }
+
+/* a stack's overview (C11): the containers as in an open row, the facts under them */
+.stk-ov-facts { margin-top: 14px; }
+.stk-ov-facts .stk-facts { margin: 0; }
