@@ -9,7 +9,7 @@ Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with 
 
 ## Open
 
-- `base/tools/check.sh` is red on one walkthrough behaviour only (LESSONS: the base's walkthrough opens `/`, which is the stage here, not a page with the shell). It needs a change in the base tool.
+- `base/tools/check.sh` (13 Dec, base 2.0.0-dev.68): build, file rules, budgets and tests green; the walkthrough is red only on `designer/site/kit/demo.html`: its 'Cancel' and 'Save and add another' buttons have no icon (KIT-03). The kit demo comes with the old kit; renew it with the base 2.0.0 sync.
 - Slice 2+3 done on 13 Dec: every base app (KI, To-Do, Caddy, Docker, Finanzen, Pages, Kalender, Dateien, Remote) recaptured from its `origin/dev` in German with `devq nice -n 10 scripts/live/capture-all.sh`; the stage lists follow the captured pages; Dateien and Remote are new on the stage; the JulOS mock pages are German. Looked at 375 and 1440 px, light and dark.
 - Left from that slice: JulOS desk and phone home from base's start app (not decided with the owner yet). Dateien shows an empty folder and Remote only its "not connected" state (their seeds have no files or JulOS link). Fewer pages than before for Kalender, Finanzen, Pages: the capture list in `capture-all.sh` names only the pages that exist on each app's dev now.
 - Branch `receipts-drafts` (Belege drafts, new files only) waits for review and merge.
