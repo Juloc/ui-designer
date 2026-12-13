@@ -76,9 +76,13 @@ public class StageTests
     }
 
     [Theory]
-    [InlineData("/live/../index.html")]
-    [InlineData("/live/%2e%2e/index.html")]
+    // the test client collapses "/live/../x" and "/live/%2e%2e/x" before it sends, so those never reach the guard; these reach StageFiles.Find
+    [InlineData("/live/a/..%2f..%2findex.html")]
+    [InlineData("/kit/%2e%2e%2findex.html")]
     [InlineData("/kit/..%2findex.html")]
+    [InlineData("/kit/..%5cindex.html")]
+    [InlineData("/kit/a%5cb.css")]
+    [InlineData("/kit/kit.css%00.png")]
     [InlineData("/live/todo")]
     [InlineData("/live/todo/")]
     [InlineData("/live/nothing-here.html")]
