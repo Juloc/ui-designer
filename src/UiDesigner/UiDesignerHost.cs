@@ -33,16 +33,12 @@ public static class UiDesignerHost
         ],
     };
 
-    /// <summary>
-    /// Makes the app. The connection string comes from the setting BASE_DB. <paramref name="configure"/> lets a test change the host (for example the test server); <paramref name="options"/> lets it
-    /// change the app's definition (a place of the menu that only some roles may open).
-    /// </summary>
-    public static WebApplication Build(string[] args, Action<WebApplicationBuilder>? configure = null, Func<BaseAppOptions, BaseAppOptions>? options = null)
+    /// <summary>Makes the app. The connection string comes from the setting BASE_DB. <paramref name="configure"/> lets a test change the host (for example the test server).</summary>
+    public static WebApplication Build(string[] args, Action<WebApplicationBuilder>? configure = null)
     {
         var builder = WebApplication.CreateSlimBuilder(args);
         configure?.Invoke(builder);
-        var definition = options is null ? Options : options(Options);
-        builder.AddBase(definition);
+        builder.AddBase(Options);
         var app = builder.Build();
         app.UseBase();
         app.MapBase();
