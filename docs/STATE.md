@@ -25,3 +25,9 @@ Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with 
 - After julos-live: slice "capture" (D1-D4, D7 capture parts) from docs/reviews/2026-12-13-FIXES.md.
 - Base asks open: guarded static files helper (replaces StageFiles' own guard, S8).
 - Ready for release 0.2.0 once julos-live and fix-server are in and the full check is green (owner said yes in this chat; coordinator bundles releases).
+
+## Move back to the dev VM (13 Dec 17:45)
+
+- On GitHub: `dev` (checked work), `claude/fix-server` and `claude/julos-live` (WIP, unchecked, next steps above). The 4 old branches (base-16-mockup, caddy-locked-hosts, two project-thread julos-shell mockups) stay unmerged on purpose.
+- Only on the old PC, not needed: screenshots and logs in the chat's scratch folder, the walkthrough pictures in ~/.local/share/base-walkthrough/ui-designer. No keys or access were set up for this repo.
+- Running deploys: none. The server still runs 0.2.0-dev.1.
