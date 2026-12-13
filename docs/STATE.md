@@ -15,3 +15,19 @@ Paused on 12 Dec 2026 by the owner's decision; on 13 Dec he chose to go on with 
 - Branch `receipts-drafts` (Belege drafts, new files only) waits for review and merge.
 - The Gehalt chief may add its M1 drafts on a branch `gehalt-m1-drafts` (new files only, no `designer/site`); waits too.
 - Not on base, so not on the stage yet: Jularr, FullWorth, Notizen, Drift, HA-Zähler, website.
+
+## Paused on 13 Dec 17:10 (coordinator: token limit); go on after midnight
+
+- On `dev` (pushed 7271c42; local, not pushed: merge of claude/fix-stage 58bd6fc): base 2.0.0, designer kit 2.0, all live pages recaptured, Belege drafts, review fixes D5-D10.
+- Full check on base 2.0.0: green except one walkthrough behaviour that opens `/` instead of `@start` (base fault, base builds it as decision 609, comes in dev.4).
+- Branch `claude/fix-server` (worktree ../ui-designer-fix-server): S1-S7 built, diff read by the chief, quick check NOT run yet (devq withdrawn). Next: `devq nice -n 10 base/tools/check.sh --quick` there, then merge.
+- Branch `claude/julos-live` (worktree ../ui-designer-julos): capture-all.sh takes julos at its repo root (pages desk, store, hosts, approvals, centre, settings, store-settings). Capture NOT run yet. Next: `devq nice -n 10 scripts/live/capture-all.sh julos`, check desk.html is the shell, KEEP only UI scripts, privacy grep, julos.json (Schreibtisch, Store, Rechner, Freigaben, Zentrale, Einstellungen, Store-Einstellungen), build, look 375/1440 light/dark. This removes the last stopgap (live/julos/shell-stopgap.css).
+- After julos-live: slice "capture" (D1-D4, D7 capture parts) from docs/reviews/2026-12-13-FIXES.md.
+- Base asks open: guarded static files helper (replaces StageFiles' own guard, S8).
+- Ready for release 0.2.0 once julos-live and fix-server are in and the full check is green (owner said yes in this chat; coordinator bundles releases).
+
+## Move back to the dev VM (13 Dec 17:45)
+
+- On GitHub: `dev` (checked work), `claude/fix-server` and `claude/julos-live` (WIP, unchecked, next steps above). The 4 old branches (base-16-mockup, caddy-locked-hosts, two project-thread julos-shell mockups) stay unmerged on purpose.
+- Only on the old PC, not needed: screenshots and logs in the chat's scratch folder, the walkthrough pictures in ~/.local/share/base-walkthrough/ui-designer. No keys or access were set up for this repo.
+- Running deploys: none. The server still runs 0.2.0-dev.1.
