@@ -18,10 +18,9 @@ head,body=html.split('<!--SYMS-->',1)   # stage.html: title, meta and style come
 page='<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+head+'</head><body>'+syms+body+'</body></html>'
 os.makedirs('site',exist_ok=True); open('site/index.html','w').write(page)
 import shutil
-for d in ('site/real','site/live'): shutil.rmtree(d,ignore_errors=True)   # no stale pictures or pages
+shutil.rmtree('site/live',ignore_errors=True)   # no stale pages
 shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True)
 # the kit's demo page links to the base app's own catalogue (/base/catalog), which does not exist here: those links stay on the page
 d=open('site/kit/demo.html').read(); open('site/kit/demo.html','w').write(re.sub(r'href="/base/catalog[^"]*"','href="#"',d))
-if os.path.isdir(S+'real'): shutil.copytree(S+'real','site/real',dirs_exist_ok=True)   # pictures: none left, every app page is live
 if os.path.isdir(S+'live'): shutil.copytree(S+'live','site/live',dirs_exist_ok=True)   # live pages (HTML); the kit lies next to them in site/kit
 print('site/index.html',len(page),list(APPS))
