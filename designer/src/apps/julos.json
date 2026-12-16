@@ -6,6 +6,35 @@
  "real": true,
  "pages": [
   {
+   "name": "Desktop (Fenster, echt)",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/julos-desk/desk.html",
+   "compare": true,
+   "casesLabel": "Ansicht",
+   "cases": [
+    {
+     "key": "desk",
+     "label": "Wand, Dock, Fenster",
+     "src": "live/julos-desk/desk.html",
+     "select": ".d-icons .tl[data-app=\"julos.hosts\"]"
+    },
+    {
+     "key": "launcher",
+     "label": "Launcher",
+     "src": "live/julos-desk/desk.html",
+     "popover": "d-start"
+    },
+    {
+     "key": "search",
+     "label": "Suche",
+     "src": "live/julos-desk/search.html"
+    }
+   ]
+  },
+  {
    "name": "Start",
    "kind": "live",
    "phone": "",
@@ -214,5 +243,24 @@
    "body": "",
    "src": "live/julos/store-install-community.html"
   }
+ ],
+ "compare": "pages",
+ "targets": [
+  [
+   "Wand-Symbol",
+   ".d-icons .ico"
+  ],
+  [
+   "Dock",
+   ".d-dock .ico"
+  ],
+  [
+   "Fenster-Titelleiste",
+   ".d-win .d-wbar .ico"
+  ],
+  [
+   "Launcher",
+   ".d-start"
+  ]
  ]
 }

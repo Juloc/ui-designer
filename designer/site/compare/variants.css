@@ -3,13 +3,14 @@
  * Edit this file and reload the browser: nothing is built. Only colours and backgrounds are set (no sizes, no margins), so no position moves.
  * Targets are real classes of the capture: .btile (app icon), .shell-main (top of the page), .hero2 and .group-card (amount cards), .cat-soft (categories), .money.in (incoming money).
  * Font: Inter Tight is the kit's font already (data-font="inter-tight", bundled), nothing to set here.
- * Colours from the hand-drawn study (vergleich.html): --mint, --up and the edge, light and dark. */
+ * Colours from the hand-drawn study (vergleich.html): --mint, --up and the edge, light and dark; for the JulOS desk also --v, --violet, --tint, --end.
+ * JulOS desk (live/julos-desk, the real window desktop): .d-icons (wall), .d-dock (taskbar), .d-win .d-wbar (title bar), .d-start (launcher); the app icon is .ico (KIT-04). */
 
 /* the colours, per scheme (the stage sets data-scheme on <html>; "auto" leaves it off and the page follows the system) */
-html[data-variant]                       { --cmp-mint: #d4f5ea; --cmp-up: #08744b; --cmp-edge: #ffffffd9; --cmp-glow: #114a3412; }
-html[data-scheme="dark"][data-variant]   { --cmp-mint: #154c40; --cmp-up: #71e6b8; --cmp-edge: #ffffff14; --cmp-glow: #0d0a2445; }
+html[data-variant]                       { --cmp-mint: #d4f5ea; --cmp-up: #08744b; --cmp-edge: #ffffffd9; --cmp-glow: #114a3412; --cmp-v: #eee9ff; --cmp-violet: #724ade; --cmp-tint: #dcd3ff; --cmp-end: #f0edff; }
+html[data-scheme="dark"][data-variant]   { --cmp-mint: #154c40; --cmp-up: #71e6b8; --cmp-edge: #ffffff14; --cmp-glow: #0d0a2445; --cmp-v: #463660; --cmp-violet: #d0bbff; --cmp-tint: #493479; --cmp-end: #323044; }
 @media (prefers-color-scheme: dark) {
-  html:not([data-scheme="light"])[data-variant] { --cmp-mint: #154c40; --cmp-up: #71e6b8; --cmp-edge: #ffffff14; --cmp-glow: #0d0a2445; }
+  html:not([data-scheme="light"])[data-variant] { --cmp-mint: #154c40; --cmp-up: #71e6b8; --cmp-edge: #ffffff14; --cmp-glow: #0d0a2445; --cmp-v: #463660; --cmp-violet: #d0bbff; --cmp-tint: #493479; --cmp-end: #323044; }
 }
 
 /* 1 Dezent: graphite stays (the app's accent), the amount card is neutral, colour only in the app icon, the categories and incoming money */
@@ -28,3 +29,27 @@ html[data-variant="2"] .shell-main       { background-image: linear-gradient(180
 html[data-variant="2"] .hero2:is([data-cmp-neg], :has(.out, .neg, .down)),
 html[data-variant="2"] .group-card:has(.group-sum .money.out) { background-image: none; box-shadow: var(--sh); }
 html[data-variant="2"]:has(.hero2[data-cmp-neg]) .shell-main { background-image: none; }
+
+/* ---- JulOS desk (live/julos-desk) ----
+ * Only colours, backgrounds and one pseudo layer; no size, no position. KIT-04 stays: an app icon is the kit's symbol or the first letter on a tinted tile; here only the TINT changes.
+ * "Known" apps are the ids of JulOS's own places (data-app="julos.<place>"). Every other app (a linked app: a UUID, a letter) keeps the kit's tint. The one real motif is JulOS's own icon.svg,
+ * which exists in the capture (assets/icon.svg): it is drawn in the title bar of a window of JulOS's own pages (data-app="julos") and nowhere else. No picture from the web.
+ * 1 Dezent: tinted known icons (violet, --v behind, --violet for the symbol), a neutral launcher, a soft selection. 2 Mehr Farbe: as 1, plus a faint violet at the top edge that fades out towards the apps. */
+html[data-variant] .d-icons .tl[data-app^="julos."] .ico.themed,
+html[data-variant] .d-dock .d-dk[data-app^="julos."] .ico.themed,
+html[data-variant] .d-start .tl[data-app^="julos."] .ico.themed { --ico-bg: var(--cmp-v); --ico-fg: var(--cmp-violet); }
+html[data-variant] .d-win[data-app="julos"] .d-wbar .ico.themed { background: var(--cmp-v) url("../live/julos-desk/assets/icon.svg") center / cover no-repeat; color: transparent; }
+html[data-variant] .d-win[data-app="julos"] .d-wbar .ico.themed > .icon { opacity: 0; }
+
+/* soft selection: the chosen wall icon (the desk's class sel, or the keyboard focus) gets the study's soft violet instead of the accent tint */
+html[data-variant] .d-icons .tl.sel,
+html[data-variant] .d-icons .tl:focus-visible { background: linear-gradient(145deg, var(--cmp-end), var(--cmp-tint)); }
+html[data-variant] .d-dock .d-dk[data-app^="julos."]:hover { background: color-mix(in srgb, var(--cmp-tint) 55%, transparent); }
+
+/* neutral launcher: one calm surface instead of the glass that shows the wall's colours through */
+html[data-variant] .d-start { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* 2: a faint violet at the top edge (the study's window top: a tint at the top right and a fade), going out before the apps */
+html[data-variant="2"] .d-work::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: 0; pointer-events: none;
+  background: radial-gradient(125% 115% at 98% 0%, color-mix(in srgb, var(--cmp-tint) 70%, transparent), transparent 90%), linear-gradient(color-mix(in srgb, var(--cmp-end) 60%, transparent), transparent); }
+html[data-variant="2"] .d-start { background-image: radial-gradient(125% 115% at 98% 0%, var(--cmp-tint), transparent 90%), linear-gradient(var(--cmp-end), transparent); background-size: 100% 52%; background-repeat: no-repeat; }
