@@ -22,5 +22,7 @@ shutil.rmtree('site/live',ignore_errors=True)   # no stale pages
 shutil.copytree(S+'kit','site/kit',dirs_exist_ok=True)
 # the kit's demo page links to the base app's own catalogue (/base/catalog), which does not exist here: those links stay on the page
 d=open('site/kit/demo.html').read(); open('site/kit/demo.html','w').write(re.sub(r'href="/base/catalog[^"]*"','href="#"',d))
+shutil.rmtree('site/compare',ignore_errors=True)
+shutil.copytree(S+'compare','site/compare')   # the comparison view's one extra css file; scripts/compare-serve.sh serves it live from src instead
 if os.path.isdir(S+'live'): shutil.copytree(S+'live','site/live',dirs_exist_ok=True)   # live pages (HTML); the kit lies next to them in site/kit
 print('site/index.html',len(page),list(APPS))

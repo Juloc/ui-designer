@@ -1,0 +1,15 @@
+{
+ "app": "finance",
+ "route": "/",
+ "page": "start.html",
+ "appCommit": null,
+ "kitVersion": null,
+ "files": {
+  "assets/tokens.css": "26c1efcf65f72e9f0cdc20ff6c7ad5e56e907dc7cc66553f0f63ecd7fd030a45",
+  "assets/kit.css": "3a0a8ebc176b485cc9fd100801bb49450464f2c1add327b17771ce7c5c381158",
+  "assets/app.css": "186073e517d760858f8680e36cfb560442187839a88293daceb59407f4dfc7e5"
+ },
+ "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds",
+ "capturedAt": null,
+ "note": "Written by hand from the files of this folder. The capture did not record the app commit, the kit VERSION or the time; unknown stays null (the Git date of this copy is no proof of the app's state)."
+}
