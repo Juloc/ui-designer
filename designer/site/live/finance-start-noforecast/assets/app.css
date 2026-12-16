@@ -1,0 +1,144 @@
+/* The app's own styles. The look comes from the base; here stands only what is special to this app.
+ * The colour of the app is ONE variable (COLOR-01). The app is black and white (owner, 2026-12-04): colour only for incoming money (green) and for categories. */
+:root { --accent-color: #1f1f1f; }
+/* graphite on light, near white on dark, like Caddy (the owner's choice of 2026-12-08), set per scheme because a relative colour cannot read through light-dark() */
+@media (prefers-color-scheme: dark) { :root { --accent-color: #e8e8e8; } }
+:root[data-scheme="dark"] { --accent-color: #e8e8e8; }
+:root[data-scheme="light"] { --accent-color: #1f1f1f; }
+
+/* The mark where the app's name sits: the FullWorth logo (three bars and a W) instead of the sprite icon.
+ * Stopgap: the base takes an icon of its own sprite only, no mark of an app's own (CODE-07, told to the base chief chat). The file lies beside this one, so its address needs no build id. */
+.btile.btile > svg.icon { display: none; }      /* the kit shows an icon in a tile with a rule of 0,3,1 (":is(.step > .btn, ...) > :is(.icon, svg.ic)"); this is as strong and comes later, so the logo stays alone */
+.btile::before { content: ""; width: 22px; height: 12px; background: var(--accent-ink); mask: url(fullworth-logo.svg) center / contain no-repeat; }
+
+/* Money, the day list's extra columns, the group cards of Konten. Tokens only (COLOR-01); the rows are the base's (ListRow), the rest of the look too. */
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.loan-split { display: block; text-align: end; }
+.money.in { color: var(--income); font-weight: 600; }
+.money.zero { color: var(--text-2); }
+
+.bk-meta { display: none; align-items: center; gap: var(--s3); min-width: 0; color: var(--text-2); font-size: var(--text-s); }
+.bk-chip { padding: 2px var(--s2); border-radius: var(--r-full); background: var(--surface-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14em; }
+.bk-pending { font-size: .85em; padding: 0 var(--s2); border-radius: var(--r-full); background: var(--surface-2); white-space: nowrap; }
+.bk-chip.guess { font-style: italic; }
+.bk-contract, .bk-account { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12em; }
+.bk-balance { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 500; }
+.bk-incomplete { display: inline-flex; color: var(--warn); }
+@media (min-width: 820px) { .bk-meta { display: inline-flex; } .day-amount { display: inline-flex; align-items: center; gap: var(--s4); } }
+.chips-apart { margin-top: var(--s2); }
+
+/* Dense on a PC (BookingRows): from 1100 px the days are ONE card, a day is a thin band and a booking is one line in fixed columns (mark, Empfänger, Zweck, category / contract / account, Betrag). Same markup as the phone's two lines. */
+@media (min-width: 1100px) {
+  .day-list { --bk-cols: 28px minmax(0, 1.1fr) minmax(0, 1.6fr) 7.5em 6em 6em 8.5em; }
+  .day-list .day-days { gap: 0; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--sh); overflow: clip; }
+  .day-list .day { background: none; box-shadow: none; border-radius: 0; }
+  .day-list .day-head { min-height: 30px; padding: 4px var(--s4); background: var(--surface-1); }
+  .day-list .day-rows { padding: 0; }
+  .day-list .day-item + .day-item::before { left: var(--s4); right: var(--s4); }
+  .day-list .day-row { display: grid; grid-template-columns: var(--bk-cols); align-items: center; column-gap: var(--s3); min-height: 40px; padding: 4px var(--s4); }
+  .day-list :is(.day-text, .day-amount) { display: contents; }
+  .day-list .day-row > * { grid-row: 1; }
+  .day-list .day-lead.has-mark { width: 28px; height: 28px; grid-column: 1; }
+  .day-list .day-lead .avatar.av-row { width: 28px; height: 28px; font-size: var(--text-xs); }
+  .day-list .day-lead .avatar.av-row .icon { width: 16px; height: 16px; }
+  .day-list .day-title { grid-column: 2; min-width: 0; }
+  .day-list .day-sub { grid-column: 3; min-width: 0; }
+  .day-list .bk-meta { grid-column: 4 / 7; display: grid; grid-template-columns: subgrid; column-gap: var(--s3); min-width: 0; }
+  .day-list .bk-chip { grid-column: 1; justify-self: start; max-width: 100%; }
+  .day-list .bk-contract { grid-column: 2; }
+  .day-list .bk-account { grid-column: 3; }
+  .day-list .day-amount > .money { grid-column: 7; justify-self: end; }
+  .day-list .day-row:has(.bk-account) .bk-sub-account { display: none; }
+}
+
+
+/* The group of accounts on Konten: its head folds it, remembered per person, and a group goes on over pages (the base's FoldCard has neither). */
+.group-card { background: var(--surface); border-radius: var(--r-l); box-shadow: var(--sh); overflow: clip; }
+.group-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s3); row-gap: var(--s1); padding: var(--s4); cursor: pointer; list-style: none; }
+.group-head::-webkit-details-marker { display: none; }
+.group-head > .icon { transition: rotate 0.15s; rotate: -90deg; flex: none; }
+.group-card[open] > .group-head > .icon { rotate: 0deg; }
+.group-name { font-weight: 600; flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.group-count { color: var(--text-2); font-size: var(--text-xs); white-space: nowrap; }
+.fold-post { display: none; }
+.row-twin { color: var(--text-2); font-weight: 400; font-size: var(--text-s); }
+.group-sum { font-weight: 600; text-align: end; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.group-tools { display: flex; align-items: center; gap: var(--s1); }
+.group-tools > form { display: contents; }
+.group-head.quiet { cursor: default; padding-block: var(--s2); color: var(--text-2); font-size: var(--text-s); }
+.acc-more { display: flex; justify-content: center; padding: var(--s2) 0; }
+
+/* Bankverbindungen: the accounts and the last runs of a connection, inside its row. */
+.bank-concern { display: flex; align-items: flex-start; gap: var(--s1); }
+.bank-concern.warn { color: var(--warn); }
+.bank-concern.danger { color: var(--danger); }
+.bank-accounts { list-style: none; margin: 0; padding: 0; color: var(--text-2); font-size: var(--text-s); }
+.bank-runs { color: var(--text-2); font-size: var(--text-s); }
+.bank-runs > summary { cursor: pointer; }
+.bank-runs ul, .bank-run-list { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
+.bank-run-list { padding: var(--s3) var(--s4); }
+.bank-more { margin: var(--s2) 0 0; }
+.bank-app-id { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.bank-account-name { font-size: var(--text-m); margin: var(--s3) 0 0; overflow-wrap: anywhere; }
+.bank-account-row { display: flex; flex-direction: column; gap: var(--s1); }
+.bank-account-row > .bank-account-name { margin: 0; }
+.bank-account-meta { margin: 0; }
+.bank-account-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bank-reading { display: flex; flex-direction: column; gap: var(--s3); min-height: 4.5rem; }
+.bank-step { margin: 0; font-weight: 500; }
+.tan-text { white-space: pre-line; overflow-wrap: anywhere; margin: 0; }
+/* the wait for the bank holds its room from the start and shows once the form is sent (P-05, no layout shift) */
+.bank-asking { visibility: hidden; }
+form.asking .bank-asking { visibility: visible; }
+/* The ordering pages (M4): the round colour dots and symbol buttons of a category, a collection and a merchant. */
+.swatch-dot.swatch-cat { background: var(--cat); }
+.swatch-dot.none { background: var(--surface-2); }
+.swatch-dot.swatch-symbol { background: var(--surface-2); color: var(--text); }
+.swatch-dot.swatch-symbol .icon { width: 18px; height: 18px; }
+.offer-foot { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-top: 1px solid var(--hair); flex-wrap: wrap; }
+.offer-foot .muted { flex: 1 1 auto; }
+/* The balance expected at the end of a day is a sentence, in the quiet text. */
+.bk-expected { color: var(--text-2); font-weight: 400; }
+/* the figures of a budget in its page */
+.budget-total { margin: 0; padding: var(--s2) var(--s4); color: var(--text-2); font-size: var(--text-s); }
+.budget-figures { display: flex; flex-direction: column; gap: var(--s2); }
+.budget-spent { font-size: var(--text-l); }
+.row-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.budget-spark .spark { display: block; width: 100%; height: 36px; }
+
+/* The lines of the stopgap line chart (Components/PlanChart.cs; the plot, the numbers and the axis are the base's chart): Prognose and Vermögen draw with it. Every colour is a token, a page may not write a style. */
+.pc-line { fill: none; stroke: var(--text); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.pc-dash { stroke-dasharray: 6 5; }
+.pc-band { fill: color-mix(in oklab, var(--text) 8%, transparent); stroke: none; }
+.pc-zero { fill: none; stroke: var(--danger); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 2 3; opacity: 0.7; }
+.pc-cursor { fill: none; stroke: var(--text-2); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 3 3; }
+.pc-sw-line { --ch-c: var(--text); }
+.pc-sw-band { --ch-c: color-mix(in oklab, var(--text) 18%, transparent); }
+.pc-faint { opacity: 0.45; }
+.pc-sw-faint { --ch-c: color-mix(in oklab, var(--text) 45%, transparent); }
+
+/* Doppelte, a card per pair (the owner's mockup): the account and the day at the left, the amount large at the right, two tiles, what differs below. Tokens only (COLOR-01). */
+.pair-card .amt { font: 700 var(--text-l)/1.2 var(--font); white-space: nowrap; }
+.pair-card .amt.in { color: var(--pos, var(--ok)); }
+/* the kit's .card.stack has no gap (the card's own rows are spaced by their own rules), so the pair card says the stack gap itself: every text under a control sits a stack step below it */
+.card.stack.pair-card { gap: var(--s3); }
+.pair-card .choices.two { grid-template-columns: 1fr 1fr; }
+.pair-card .choice { padding: var(--s2) var(--s3); }
+.pair-card .choice-title { font-weight: 600; }
+.pair-card .choice-line { font-weight: 400; }
+.pair-card .choice { min-width: 0; }
+.pair-card .choice-title { display: flex; align-items: center; gap: var(--s2); }
+.pair-card .choice-title .icon { width: 16px; height: 16px; flex: none; }
+.pair-card .choice-line.val { font-size: var(--text-s); font-weight: 400; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.pair-card .choice .src { font-size: var(--text-xs); color: var(--text-2); }
+.pair-card .pk { font: 600 var(--text-xs)/1.3 var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+.pair-card .same-line { display: flex; align-items: center; gap: var(--s2); font-size: var(--text-xs); color: var(--text-2); }
+.pair-card .same-line .icon { width: 14px; height: 14px; }
+.pair-card .hint { font-size: var(--text-xs); color: var(--text-2); }
+.pair-card .alias { display: flex; align-items: center; gap: 8px; font-size: var(--text-s); }
+.pair-card .choice:has(input:checked) .choice-line.val { color: var(--text); }
+.pair-card .fields { padding-top: var(--s3); border-top: 1px solid var(--line-2); }
+.pair-card .pair-values { font-size: var(--text-s); min-width: 0; overflow-wrap: anywhere; }
+
+/* Start: the hints wrap instead of swiping, and a long one wraps inside its chip (a strip cut "27 Vorschläge wart…" at the edge of a phone) */
+.start-hero-link { white-space: nowrap; }

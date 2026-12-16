@@ -1,0 +1,17 @@
+{
+ "app": "finance",
+ "route": "/",
+ "page": "start.html",
+ "appCommit": "3e87cd1",
+ "kitVersion": null,
+ "files": {
+  "assets/tokens.css": "6b0ffa251a67ce92424f5de03133e15b53a74e6d24026280a7939d71d743cda8",
+  "assets/kit.css": "a693e9dd4851e04efacf1e707c7fa598cf8a8d63e30bfe993cdb18acb2c4853f",
+  "assets/app.css": "e612cfeb407377c1f0463874f3eae8dc37340878a0fa64af84481c56884b221b",
+  "assets/p/StartPage.css": "f3af4f5cd08e54e524dbf621151a103656492a7cd14c02cfe0bfea9cec481df1"
+ },
+ "dataCase": "Fehlende Prognose: keine Verträge, keine Vormerkungen, keine ältere Historie",
+ "dataCaseKey": "noforecast",
+ "capturedAt": "2026-12-16T19:06Z",
+ "note": "Captured with scripts/live/capture-cases.sh from a clean export of the app's origin/dev with throwaway data and the case seed scripts/live/seeds/finance-start-noforecast.sql. The capture does not record the kit VERSION; unknown stays null."
+}
