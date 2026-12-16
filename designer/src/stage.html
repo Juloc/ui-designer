@@ -18,6 +18,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+esc(k)+'">'+esc(v.name)+'</button>').join("");
 const R=document.documentElement, st=document.getElementById('stage'), tabs=document.getElementById('tabs');
 let app='els', page=0;
+let cmp=false, cv=['1','2'], cdev='desk';   // the comparison view: on/off, the variant of each frame ('o' original, '1', '2'), the one device of both frames
 const ELS=/*ELS*/;
 function side(a,name){const A=APPS[a];const items=A.side||[];const act=(A.pages.find(p=>p.name===name)||{}).nav||name;
   return '<aside class="side"><div class="brand"><span class="btile"><svg class="ic sm"><use href="#'+esc(A.icon||'spark')+'"/></svg></span><b>'+esc(A.brand||A.name)+'</b></div>'+
@@ -28,15 +29,22 @@ function desk(p){
   if(p.kind==='push') return bg+'<div class="toast">'+'<div class="anote">'+p.body+'</div></div>';
   return bg+'<div class="scrimd"></div><div class="dlg">'+p.body+'</div>'}
 function syncApp(){document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===app))}
+// the address keeps the whole state: #app/page?cmp=1,2&dev=desk&th=dark (cmp only in the comparison; th only when light or dark is chosen). An old link '#app/page' still works.
+function saveHash(){const q=[];if(cmpOn())q.push('cmp='+cv.join(','),'dev='+cdev);if(R.dataset.theme)q.push('th='+R.dataset.theme);
+  history.replaceState(null,'','#'+app+(page?'/'+page:'')+(q.length?'?'+q.join('&'):''))}
+function cmpOn(){const p=(PAGES[app]||[])[page];return cmp&&app!=='els'&&!!APPS[app]&&!!APPS[app].compare&&!!p&&p.kind==='live'}
 function render(){
-  syncApp();history.replaceState(null,'','#'+app+(page?'/'+page:''));
+  syncApp();saveHash();
   tabs.innerHTML='';document.getElementById('view').hidden=(app==='els');
   if(app==='els'){st.innerHTML='<div style="width:100%">'+ELS+'</div>';st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));return}
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
+  {const A=APPS[app],pg=PAGES[app][page];if(A.compare&&pg.kind==='live'){const b=document.createElement('button');b.id='cmpbtn';b.textContent='Vergleichen';b.setAttribute('aria-pressed',cmp);b.setAttribute('aria-label','Vergleichen: zwei Varianten nebeneinander');
+    b.onclick=()=>{cmp=!cmp;render();const nb=document.getElementById('cmpbtn');if(nb)nb.focus()};tabs.appendChild(b)}}
   const cur=tabs.children[page];if(cur)tabs.scrollLeft=cur.offsetLeft-(tabs.clientWidth-cur.offsetWidth)/2;
   const ap=document.querySelector('#apps [aria-pressed=true]');if(ap){const a=document.getElementById('apps');a.scrollLeft=ap.offsetLeft-(a.clientWidth-ap.offsetWidth)/2}
   const p=PAGES[app][page];
+  if(cmpOn()){renderCompare(p);return}
   if(p.kind==='live'){const fx=APPS[app].accent?' · feste Farbe':'';
     st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Computer)"></iframe></div></div>';
     st.querySelectorAll('iframe.liveframe').forEach(f=>{f.addEventListener('load',()=>liveHook(f));liveApply(f)});fit();return}
@@ -46,13 +54,13 @@ function render(){
   st.querySelectorAll('.phone,.dframe').forEach(f=>{f.classList.remove('play');void f.offsetWidth;f.classList.add('play')});
   fit()}
 function place(m){const bs=[...m.querySelectorAll('button')];const i=Math.max(0,bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'));m.querySelector('.thumb').style.transform='translateX('+(i*100)+'%)'}
-function fit(){const lw=st.querySelector('.lwrap');if(lw){const s=Math.min(1,lw.clientWidth/1440),f=lw.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
+function fit(){fitCmp();const lw=st.querySelector('.lwrap');if(lw){const s=Math.min(1,lw.clientWidth/1440),f=lw.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
   const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
 addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
 grp('apps','a',a=>{app=a;page=0;render()});
 grp('view','v',v=>{st.dataset.view=v;fit()});
-grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;liveAll()});
+grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;liveAll();saveHash()});
 // colour: favourites of all basic colours plus a free picker; sets the accent tokens for every screen
 const FAV=[['Lavendel','#7c5ce6'],['Indigo','#4f46e5'],['Blau','#2f7fd8'],['Himmel','#0ea5e9'],['Cyan','#0891b2'],['Petrol','#0f9488'],
   ['Grün','#2b9a74'],['Limette','#65a30d'],['Gelb','#ca9a04'],['Bernstein','#d97706'],['Orange','#ea580c'],['Rot','#dc2626'],
@@ -94,8 +102,67 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.classList.contains('rng')){e.target.style.setProperty('--p',e.target.value+'%');const r=e.target.previousElementSibling&&e.target.previousElementSibling.querySelector('.rv');if(r)r.textContent=e.target.value+' %'}});
 
+
+// ---- comparison view: the same live page twice, a variant each; the variants are ONE file, compare/variants.css, read anew on every load (no build) ----
+const VAR=[['o','Original'],['1','1 Dezent'],['2','2 Mehr Farbe']];
+const TARGETS=[['Betragskarte','.hero2, .group-card'],['Seitenkopf','.page-head, .shell-head'],['App-Symbol','.btile'],['Kategorien','.cat-soft'],['Eingang','.money.in']];   // what variants.css aims at, by class; a missing one is shown
+const narrow=matchMedia('(max-width:699px)');
+narrow.addEventListener('change',()=>{if(cmpOn())render()});
+let cmpCss='', cmpNotes={}, cmpMiss=[];
+function vname(v){return (VAR.find(x=>x[0]===v)||VAR[0])[1]}
+function renderCompare(p){
+  const one=narrow.matches, dev=one?'phone':cdev, n=one?1:2, dir=p.src.replace(/[^/]*$/,'');cmpNotes={};cmpMiss=[];
+  const col=i=>'<div class="cmpcol"><div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>'+
+    '<div class="'+(dev==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(p.src)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
+  st.innerHTML='<div class="cmp"><div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+
+    '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+[0,1].slice(0,n).map(col).join('')+'</div></div>';
+  st.querySelector('.cmpbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){cdev=b.dataset.d;render();const nb=document.querySelector('#cdev [data-d="'+cdev+'"]');if(nb)nb.focus()}
+    else if(b.id==='cmpcopy')copyCompare()});
+  st.querySelectorAll('.cmpsw').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+g.dataset.i;cv[i]=b.dataset.v;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));   // only the attribute in the open frame changes: no reload, the scroll stays, the focus stays on the switch
+    const f=st.querySelector('iframe[data-i="'+i+'"]');if(f)applyVariant(f,cv[i]);saveHash()}));
+  st.querySelectorAll('iframe.liveframe').forEach(f=>f.addEventListener('load',()=>{liveHook(f);applyVariant(f,cv[+f.dataset.i]);if(f.dataset.i==='0')checkTargets(f)}));
+  fit();checkProvenance(dir,p);
+  if(!cmpCss)cmpFetch()}
+function cmpFetch(){return fetch('compare/variants.css?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{cmpCss=t;note('css',null)},()=>note('css','Die Datei compare/variants.css fehlt: die Varianten ändern nichts.'))}
+function applyVariant(f,v){try{const d=f.contentDocument,r=d.documentElement;
+  if(!d.getElementById('cmp-variants')){const l=d.createElement('link');l.id='cmp-variants';l.rel='stylesheet';l.href=new URL('compare/variants.css',location.href).href+'?t='+Date.now();   // after the app's own css, read anew on every load
+    l.onerror=()=>note('css','Die Datei compare/variants.css fehlt: die Varianten ändern nichts.');d.head.appendChild(l)}
+  v==='o'?r.removeAttribute('data-variant'):r.setAttribute('data-variant',v)}catch(e){}}
+function checkTargets(f){try{const d=f.contentDocument;cmpMiss=TARGETS.filter(t=>!d.querySelector(t[1])).map(t=>t[0]+' ('+t[1]+')');
+  note('tg',cmpMiss.length?'Ziel fehlt auf dieser Seite, die Variante ändert dort nichts: '+cmpMiss.join(', '):null)}catch(e){}}
+function note(k,t,warn){if(t===null)delete cmpNotes[k];else cmpNotes[k]=[t,warn===undefined?true:warn];const u=document.getElementById('cmpnotes');if(!u)return;
+  u.innerHTML=Object.values(cmpNotes).map(([x,w])=>'<li'+(w?' class="warn"':'')+'>'+esc(x)+'</li>').join('')}
+let cmpProv=null;
+async function sha(url){const b=await (await fetch(url,{cache:'no-store'})).arrayBuffer();if(!(crypto&&crypto.subtle))throw 0;return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function checkProvenance(dir,p){
+  let pv;try{const r=await fetch(dir+'provenance.json',{cache:'no-store'});if(!r.ok)throw 0;pv=await r.json()}catch(e){cmpProv=null;note('pv','Herkunft der Aufnahme fehlt (provenance.json): Stand unbekannt. Die Galerie geht weiter.');return}
+  cmpProv=pv;
+  note('pv','Aufnahme · '+(pv.appCommit?'Stand '+pv.appCommit:'Stand unbekannt')+' · Kit '+(pv.kitVersion||'unbekannt')+' · Datenfall: '+(pv.dataCase||'unbekannt')+(pv.capturedAt?' · '+pv.capturedAt:''),!pv.appCommit);
+  const bad=[];try{for(const [f,h] of Object.entries(pv.files||{})){let g;try{g=await sha(dir+f)}catch(e){if(e===0)throw e;g=null}if(g!==h)bad.push(f+(g===null?' (fehlt)':''))}}catch(e){note('pv2','Prüfsummen nicht prüfbar (kein sicherer Kontext).',false);return}
+  note('pv2',bad.length?'Aufnahme und Herkunftsdatei passen nicht zusammen: '+bad.join(', ')+'. Aktualisieren: Aufnahme neu machen (scripts/live/capture.sh).':null)}
+function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,vals=(cmpCss.match(/--cmp-[a-z-]+:\s*#[0-9a-f]+/gi)||[]).slice(0,4).join('; ');
+  const lines=['Vergleich '+A.name+' · '+p.name+' ('+p.src+')',
+   'Stand: '+(cmpProv?(cmpProv.appCommit?'Aufnahme '+cmpProv.appCommit:'Aufnahme · Stand unbekannt')+', Kit '+(cmpProv.kitVersion||'unbekannt'):'Herkunft fehlt'),
+   'Datenfall: '+((cmpProv&&cmpProv.dataCase)||'unbekannt'),
+   'Gerät: '+(one||cdev==='phone'?'Handy 375':'Computer 1440')+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
+   'Varianten: '+(one?vname(cv[0]):'links '+vname(cv[0])+', rechts '+vname(cv[1])),
+   'Geänderte CSS-Werte (compare/variants.css, hell): '+(vals||'keine gelesen'),
+   'Fehlende Ziele: '+(cmpMiss.length?cmpMiss.join(', '):'keine'),
+   'Link: '+location.href];
+  const txt=lines.join('\n'),m=document.getElementById('cmpmsg'),done=()=>{if(m)m.textContent='Kopiert ('+lines.length+' Zeilen)'},fail=()=>{if(m)m.textContent='Kopieren nicht möglich'};
+  const old=()=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():fail()};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(done,old):old()}
+function fitCmp(){st.querySelectorAll('.cmpdesk').forEach(w=>{const s=Math.min(1,w.clientWidth/1440),f=w.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')'})}
+
 setAccent('#7c5ce6');
-function fromHash(){const h=location.hash.slice(1).split('/');if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}}
+function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0?raw:raw.slice(0,qi)).split('/'),q=new URLSearchParams(qi<0?'':raw.slice(qi+1));
+  if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}
+  cmp=q.has('cmp');if(cmp){const v=q.get('cmp').split(',');cv=[0,1].map(i=>VAR.some(x=>x[0]===v[i])?v[i]:['1','2'][i])}
+  cdev=q.get('dev')==='phone'?'phone':'desk';
+  const th=q.get('th');th==='light'||th==='dark'?R.dataset.theme=th:R.removeAttribute('data-theme');
+  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(th==='light'||th==='dark'?th:'auto')))}
 fromHash();addEventListener('hashchange',()=>{fromHash();render()});
 render();
 </script>

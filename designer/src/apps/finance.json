@@ -4,6 +4,7 @@
  "icon": "wallet",
  "side": [],
  "real": true,
+ "compare": true,
  "pages": [
   {
    "name": "Start",
