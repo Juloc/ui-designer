@@ -1,7 +1,5 @@
 {
  "app": "finance",
- "route": "/",
- "page": "start.html",
  "appCommit": null,
  "kitVersion": null,
  "files": {
@@ -11,5 +9,15 @@
  },
  "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds",
  "capturedAt": null,
- "note": "Written by hand from the files of this folder. The capture did not record the app commit, the kit VERSION or the time; unknown stays null (the Git date of this copy is no proof of the app's state)."
+ "note": "Written by hand from the files of this folder (all pages but Start; Start is in ../finance-start, captured on its own). The capture did not record the app commit, the kit VERSION or the time; unknown stays null (the Git date of this copy is no proof of the app's state).",
+ "pages": [
+  "accounts.html",
+  "analysis.html",
+  "bookings.html",
+  "budgets.html",
+  "contracts.html",
+  "forecast.html",
+  "settings.html",
+  "wealth.html"
+ ]
 }

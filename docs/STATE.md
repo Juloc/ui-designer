@@ -9,6 +9,8 @@ Slice 2+3 is done; the JulOS live pages are the one piece left before release 0.
 
 ## Open
 
+- Comparison view (branch `claude/compare`, not merged): stage button "Vergleichen" for Finanzen, two frames with Original / 1 Dezent / 2 Mehr Farbe from the one file `designer/src/compare/variants.css`, state in the hash, notices from `provenance.json`; serve it with `scripts/compare-serve.sh` (edit the css, reload, no build). Finanzen Start recaptured from finance `origin/dev` (3e87cd1) into `live/finance-start/`; the other Finanzen pages are still the older capture (commit unknown). Only Finanzen, only these two variants; JulOS and the catalogue are not part of it. See `docs/HOW.md`.
+
 - `base/tools/check.sh` (13 Dec, base 2.0.0-dev.68): build, file rules, budgets and tests green; the walkthrough is red only on `designer/site/kit/demo.html`: its 'Cancel' and 'Save and add another' buttons have no icon (KIT-03). The kit demo comes with the old kit; renew it with the base 2.0.0 sync.
 - Slice 2+3 done on 13 Dec: every base app (KI, To-Do, Caddy, Docker, Finanzen, Pages, Kalender, Dateien, Remote) recaptured from its `origin/dev` in German with `devq nice -n 10 scripts/live/capture-all.sh`; the stage lists follow the captured pages; Dateien and Remote are new on the stage; the JulOS mock pages are German. Looked at 375 and 1440 px, light and dark.
 - Left from that slice: JulOS desk and phone home from base's start app (not decided with the owner yet). Dateien shows an empty folder and Remote only its "not connected" state (their seeds have no files or JulOS link). Fewer pages than before for Kalender, Finanzen, Pages: the capture list in `capture-all.sh` names only the pages that exist on each app's dev now.
