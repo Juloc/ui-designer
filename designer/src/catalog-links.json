@@ -1,0 +1,8 @@
+{
+ "_about": "What a part of the designer's pages is called here, the classes its real markup uses (the Finanzen Start capture), and the demo example it is meant to match. build.py links an example to /base/catalog?only=<id> only when the example is in the kit demo, has ALL these classes, and its id is the slug of a title in the base's catalogue examples. An entry with id null is shown as open.",
+ "targets": [
+  {"name": "Betrag", "where": "Finanzen Start, Karte \"Verfügbar\"", "classes": ["hero2", "trio"], "id": "hero-card-with-a-number-trio"},
+  {"name": "Hinweise", "where": "Finanzen Start, Hinweis-Chips", "classes": ["chips", "chip"], "id": "chips"},
+  {"name": "Buchungszeile", "where": "Finanzen Start, Letzte Buchungen", "classes": ["row", "rn", "rm", "money"], "id": null}
+ ]
+}

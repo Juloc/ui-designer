@@ -1,0 +1,17 @@
+{
+ "name": "Katalog",
+ "brand": "Katalog",
+ "icon": "grid",
+ "side": [],
+ "real": true,
+ "pages": [
+  {
+   "name": "Beispiele",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/catalog/examples.html"
+  }
+ ]
+}
