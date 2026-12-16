@@ -12,7 +12,39 @@
    "phone": "",
    "wide": "",
    "body": "",
-   "src": "live/finance-start/start.html"
+   "src": "live/finance-start/start.html",
+   "cases": [
+    {
+     "key": "normal",
+     "label": "Normal",
+     "src": "live/finance-start/start.html"
+    },
+    {
+     "key": "empty",
+     "label": "Leer",
+     "src": "live/finance-start-empty/start.html"
+    },
+    {
+     "key": "noaccounts",
+     "label": "Keine Konten",
+     "src": "live/finance-start-noaccounts/start.html"
+    },
+    {
+     "key": "longlabel",
+     "label": "Lange Bezeichnung",
+     "src": "live/finance-start-longlabel/start.html"
+    },
+    {
+     "key": "negative",
+     "label": "Hoher Negativsaldo",
+     "src": "live/finance-start-negative/start.html"
+    },
+    {
+     "key": "noforecast",
+     "label": "Ohne Prognose",
+     "src": "live/finance-start-noforecast/start.html"
+    }
+   ]
   },
   {
    "name": "Konten",

@@ -303,3 +303,6 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .cmpdesk .liveframe{width:900px;transform-origin:0 0}
 .cmpcol .phone{flex:none;width:min(375px,100%)}
 @media (max-width:699px){.cmpcols{display:block}.cmpcol .phone{width:min(375px,calc(100vw - 32px));margin:0 auto}}
+.cmpcase{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.cmpcase .cmpw{margin:0;white-space:nowrap}
+.cmpwait{color:var(--ink2);font-size:13px}
