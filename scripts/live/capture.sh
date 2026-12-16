@@ -15,7 +15,7 @@ export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 [ "${CAP_BUILT:-}" = 1 ] || nice -n 10 dotnet build "$csproj" -clp:ErrorsOnly >"$work/build.log" 2>&1 || { tail -30 "$work/build.log"; exit 2; }
 dll="$(dotnet msbuild "$csproj" -getProperty:TargetPath 2>/dev/null)"
 image="$(grep -ohE 'image: +postgres:[A-Za-z0-9._-]+' docker-compose.yml 2>/dev/null | head -n1 | sed 's/image: *//')"
-docker run -d --rm --label agent.chat=ui-designer --name "$pg" -e POSTGRES_PASSWORD=walk-throwaway -p 127.0.0.1::5432 "${image:-postgres}" >/dev/null || exit 2
+docker run -d --rm --label agent.chat=${CAP_LABEL:-ui-designer} --name "$pg" -e POSTGRES_PASSWORD=walk-throwaway -p 127.0.0.1::5432 "${image:-postgres}" >/dev/null || exit 2
 port="$(docker port "$pg" 5432/tcp | head -n1 | sed 's/.*://')"
 for _ in $(seq 1 120); do docker exec "$pg" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 0.5; done
 code="$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
@@ -29,7 +29,7 @@ for _ in $(seq 1 240); do
 done
 [ -n "$address" ] || { tail -30 "$work/app.log"; exit 2; }
 JAR=$work/jar; PAGE=$work/page.html; PASS=$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')
-form(){ local path=$1; shift; curl -s -o "$PAGE" -w '%{http_code}' -c "$JAR" -b "$JAR" -H "Origin: $address" -X POST "$address$path" "$@"; }
+form(){ local path=$1; shift; curl -s -o "$PAGE" -w '%{http_code} %{redirect_url}' -c "$JAR" -b "$JAR" -H "Origin: $address" -X POST "$address$path" "$@"; }
 totp(){ python3 - "$1" <<'PY'
 import base64,hmac,hashlib,struct,sys,time
 s=sys.argv[1].upper().replace(" ","");k=base64.b32decode(s+"="*(-len(s)%8));c=struct.pack(">Q",int(time.time())//30)
@@ -38,21 +38,31 @@ print("%06d"%((struct.unpack(">I",h[o:o+4])[0]&0x7fffffff)%1000000))
 PY
 }
 echo "setup: $(form /setup --data-urlencode "code=$code" --data-urlencode user=walker --data-urlencode "password=$PASS")"
+if grep -q 'name="step" value="welcome"' "$PAGE"; then
+  # base 2.0.1 wizard (JulOS): step 1 Welcome (defaults), step 2 Account (the Password card, one name, one password); no second factor, the account is signed in
+  echo "welcome: $(form /setup --data-urlencode step=welcome --data-urlencode "code=$code" --data-urlencode language=de --data-urlencode timezone=UTC)"
+  echo "way: $(form /setup --data-urlencode step=account --data-urlencode "code=$code" --data-urlencode do=way --data-urlencode way=password)"
+  echo "account: $(form /setup --data-urlencode step=account --data-urlencode "code=$code" --data-urlencode way=password --data-urlencode user=walker --data-urlencode "password=$PASS")"
+else
 SECRET=$(python3 -I - "$PAGE" <<'PY'
 import re,sys
 m=re.search(r'<code class="secret[^"]*">([^<]+)</code>',open(sys.argv[1],encoding="utf-8").read());print(m.group(1).replace(" ","") if m else "")
 PY
 )
 echo "setup2: $(form /setup --data-urlencode step=2 --data-urlencode "code=$code" --data-urlencode user=walker --data-urlencode saved=1 --data-urlencode "totp=$(totp "$SECRET")")"
+fi
 # base 2.0: the setup may leave no session; then the sign-in asks the code after the password (/sign-in/code)
-if curl -s -o /dev/null -D - -b "$JAR" "$address/" | grep -qiE '^location: */?(sign-in|setup)'; then
+if [ -n "${SECRET:-}" ] && curl -s -o /dev/null -D - -b "$JAR" "$address/" | grep -qiE '^location: */?(sign-in|setup)'; then
   sleep 31   # a new 30 s step: the setup's code is used once
   echo "sign-in: $(form /sign-in --data-urlencode user=walker --data-urlencode "password=$PASS")"
   echo "sign-in/code: $(form /sign-in/code --data-urlencode "code=$(totp "$SECRET")")"
 fi
+echo "after sign-in, / answers: $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -b "$JAR" "$address/")"
 [ -n "$seed" ] || seed=scripts/walkthrough-seed.sql
 [ ! -f "$seed" ] || docker exec -i "$pg" psql -U postgres -q -v ON_ERROR_STOP=1 < "$seed" >/dev/null || echo "SEED FAILED"
 curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d 'lang=de&next=/' "$address/preferences"
+# optional: a snippet of the caller (CAP_AFTER) that shapes the data further through the app's own doors, with $address, $JAR and $pg at hand (JulOS desk: windows, folder)
+[ -z "${CAP_AFTER:-}" ] || . "$CAP_AFTER"
 for pp in $pages; do n=${pp%%=*}; u=${pp#*=}
   st=$(curl -s -o "$out/$n.html" -w '%{http_code}' -b "$JAR" "$address$u"); echo "$n $u $st $(wc -c < "$out/$n.html")"
 done
