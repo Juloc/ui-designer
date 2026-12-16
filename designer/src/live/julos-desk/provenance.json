@@ -1,0 +1,15 @@
+{
+ "app": "julos-desk",
+ "route": "/",
+ "page": "desk.html",
+ "appCommit": "28c32fa2",
+ "kitVersion": null,
+ "files": {
+  "assets/app.css": "944e34494c916284554527d3b8fb67943f7792eac7d176e7bb66f5d8c3144d03",
+  "assets/kit.css": "45e7b470d5dc7fb8dd96482a7285fda1458903345c1b945467bc0e3af80663ad",
+  "assets/tokens.css": "6b0ffa251a67ce92424f5de03133e15b53a74e6d24026280a7939d71d743cda8"
+ },
+ "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds der App",
+ "capturedAt": "2026-12-16T19:52Z",
+ "note": "Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."
+}
