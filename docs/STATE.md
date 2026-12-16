@@ -25,3 +25,4 @@ Slice 2+3 is done; the JulOS live pages are the one piece left before release 0.
 - Full checks run on GitHub through a pull request: `build.yml` has no `workflow_dispatch`, so `base/tools/check-gh.sh` cannot start it (a dispatch trigger works only once it is on `main`).
 - Base asks open: guarded static files helper (replaces StageFiles' own guard, S8); the walkthrough should open `@start` instead of `/` (base decision 609).
 - Ready for release 0.2.0 once julos-live is in (owner said yes in this chat; the coordinator bundles releases).
+- Full width (16 Dec, branch `claude/full-width`): the stage has no 1500 px cap; in Vergleichen each computer frame takes its column width as virtual width (900 px minimum, scaled down below), shown under the switch.
