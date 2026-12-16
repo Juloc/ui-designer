@@ -26,6 +26,13 @@ Slice 2+3 is done; the JulOS live pages are the one piece left before release 0.
 - **Section 2:** stage button "Katalog": the 53 kit-demo examples with preview and id, linked to `/base/catalog?only=<id>` when the id is in the base's catalogue examples (all 53 today). Named parts: Betrag and Hinweise confirmed, **Buchungszeile open** (no example has `.money`). `elements.html` stays; comparison in `docs/CATALOG-COVERAGE.md`.
 - **Not checked:** the link target itself (needs a signed-in base app); the base's `origin/dev` catalogue ids were read from the example titles (`git show`), not from a running catalogue; `check.sh` result below; no real phone.
 
+## Plan section 3 (16 Dec, branch `claude/plan-s3`, not merged)
+
+- **JulOS desk, real:** `live/julos-desk/` from JulOS `origin/dev` 28c32fa2 (window mode: wall, dock, two windows, folder, launcher, search); stage JulOS first page "Desktop (Fenster, echt)" with "Vergleichen" and the "Ansicht" switch. Variants 1 and 2 in `variants.css`. Docker Stacks and Container (`live/docker-start/`, docker-app `cfe8faf`) join the view: same file, same values (measured), no amount card there.
+- **Proposal, not applied:** `docs/proposals/2026-12-16-design-values.md` (values light and dark, base files and rules, what KIT-04 would need). Waits for the owner.
+- **Open cases:** real icons of linked apps (not reachable offline, KIT-04); only JulOS's own `icon.svg` is a real local motif. Black accent is the capture's own (graphite); a coloured stage accent shows linked apps in that accent and known icons in violet.
+- **Not checked:** JulOS built from the variants; a real phone; the windows' bodies (empty: apps not reachable); the old Finanzen pages still use their older capture.
+
 ## Stopped on 13 Dec 23:05 (owner: clean stop by midnight)
 
 - On `dev`: the server review fixes S1-S7 (PR 14, full check on GitHub green; the `%00` test case was dropped because the server refuses it before the app), the Gehalt M1 drafts (14 pages, looked at 1440 light and 375 dark), the Belege drafts. Not deployed: the server still runs 0.2.0-dev.1.
