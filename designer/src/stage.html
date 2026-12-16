@@ -54,7 +54,7 @@ function render(){
   st.querySelectorAll('.phone,.dframe').forEach(f=>{f.classList.remove('play');void f.offsetWidth;f.classList.add('play')});
   fit()}
 function place(m){const bs=[...m.querySelectorAll('button')];const i=Math.max(0,bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'));m.querySelector('.thumb').style.transform='translateX('+(i*100)+'%)'}
-function fit(){fitCmp();const lw=st.querySelector('.lwrap');if(lw){const s=Math.min(1,lw.clientWidth/1440),f=lw.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
+function fit(){fitCmp();const lw=st.querySelector('.lwrap');if(lw){const vw=Math.max(900,lw.clientWidth),s=Math.min(1,lw.clientWidth/vw),f=lw.querySelector('iframe');f.style.width=vw+'px';f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
   const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
 addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
@@ -112,7 +112,7 @@ let cmpCss='', cmpNotes={}, cmpMiss=[];
 function vname(v){return (VAR.find(x=>x[0]===v)||VAR[0])[1]}
 function renderCompare(p){
   const one=narrow.matches, dev=one?'phone':cdev, n=one?1:2, dir=p.src.replace(/[^/]*$/,'');cmpNotes={};cmpMiss=[];
-  const col=i=>'<div class="cmpcol"><div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>'+
+  const col=i=>'<div class="cmpcol"><div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>'+(dev==='phone'?'':'<span class="cmpw" data-i="'+i+'"></span>')+
     '<div class="'+(dev==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(p.src)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
   st.innerHTML='<div class="cmp"><div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+
     '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+[0,1].slice(0,n).map(col).join('')+'</div></div>';
@@ -146,7 +146,7 @@ function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,v
   const lines=['Vergleich '+A.name+' · '+p.name+' ('+p.src+')',
    'Stand: '+(cmpProv?(cmpProv.appCommit?'Aufnahme '+cmpProv.appCommit:'Aufnahme · Stand unbekannt')+', Kit '+(cmpProv.kitVersion||'unbekannt'):'Herkunft fehlt'),
    'Datenfall: '+((cmpProv&&cmpProv.dataCase)||'unbekannt'),
-   'Gerät: '+(one||cdev==='phone'?'Handy 375':'Computer 1440')+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
+   'Gerät: '+(one||cdev==='phone'?'Handy 375':'Computer '+cmpVW.join(' / '))+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
    'Varianten: '+(one?vname(cv[0]):'links '+vname(cv[0])+', rechts '+vname(cv[1])),
    'Geänderte CSS-Werte (compare/variants.css, hell): '+(vals||'keine gelesen'),
    'Fehlende Ziele: '+(cmpMiss.length?cmpMiss.join(', '):'keine'),
@@ -154,7 +154,10 @@ function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,v
   const txt=lines.join('\n'),m=document.getElementById('cmpmsg'),done=()=>{if(m)m.textContent='Kopiert ('+lines.length+' Zeilen)'},fail=()=>{if(m)m.textContent='Kopieren nicht möglich'};
   const old=()=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():fail()};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(done,old):old()}
-function fitCmp(){st.querySelectorAll('.cmpdesk').forEach(w=>{const s=Math.min(1,w.clientWidth/1440),f=w.querySelector('iframe');f.style.height=(740/s)+'px';f.style.transform='scale('+s+')'})}
+let cmpVW=[1440,1440];   // virtual width of each computer frame: the column width when >= 900, else 900 scaled down
+function fitCmp(){st.querySelectorAll('.cmpdesk').forEach((w,i)=>{const cw=w.clientWidth,vw=Math.max(900,Math.round(cw)),s=Math.min(1,cw/vw),f=w.querySelector('iframe');
+  w.style.height=Math.max(600,innerHeight-(w.getBoundingClientRect().top+scrollY)-16)+'px';const h=w.clientHeight;cmpVW[i]=vw;
+  f.style.width=vw+'px';f.style.height=(h/s)+'px';f.style.transform='scale('+s+')';const t=st.querySelector('.cmpw[data-i="'+i+'"]');if(t)t.textContent=vw+' px'+(s<1?' (verkleinert)':'')})}
 
 setAccent('#7c5ce6');
 function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0?raw:raw.slice(0,qi)).split('/'),q=new URLSearchParams(qi<0?'':raw.slice(qi+1));
