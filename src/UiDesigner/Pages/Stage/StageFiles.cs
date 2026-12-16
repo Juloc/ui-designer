@@ -25,13 +25,14 @@ public static class StageFiles
 
     private static readonly FileExtensionContentTypeProvider Types = new();
 
-    /// <summary>Maps the stage and its two folders. <paramref name="root"/> is the folder the build put the files in.</summary>
+    /// <summary>Maps the stage and its three folders. <paramref name="root"/> is the folder the build put the files in.</summary>
     public static void MapStage(this IEndpointRouteBuilder app, string root)
     {
         root = Path.GetFullPath(root);
         app.MapGet("/", (HttpContext ctx) => Serve(ctx, root, "index.html")).ExcludeFromDescription();
         app.MapGet("/kit/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "kit/" + path)).ExcludeFromDescription();
         app.MapGet("/live/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "live/" + path)).ExcludeFromDescription();
+        app.MapGet("/compare/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "compare/" + path)).ExcludeFromDescription();   // the comparison view's one css file
     }
 
     private static async Task Serve(HttpContext ctx, string root, string relative)

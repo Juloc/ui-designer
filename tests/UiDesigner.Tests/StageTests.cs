@@ -16,6 +16,7 @@ public class StageTests
     [InlineData("/kit/demo.html")]
     [InlineData(LivePage)]
     [InlineData("/live/todo/assets/missing.css")]
+    [InlineData("/compare/variants.css")]
     public async Task Nothing_of_the_designer_is_public(string path)
     {
         await using var kit = await AppKit.StartAsync();
@@ -72,6 +73,12 @@ public class StageTests
         var kitCss = await kit.Client.SendAsync(kit.Get("/kit/kit.css", member.Token));
         Assert.Equal(HttpStatusCode.OK, kitCss.StatusCode);
         Assert.StartsWith("text/css", kitCss.Content.Headers.ContentType?.ToString());
+
+        // the comparison view's one css file, scoped by the attribute the stage sets
+        var variants = await kit.Client.SendAsync(kit.Get("/compare/variants.css", member.Token));
+        Assert.Equal(HttpStatusCode.OK, variants.StatusCode);
+        Assert.StartsWith("text/css", variants.Content.Headers.ContentType?.ToString());
+        Assert.Contains("html[data-variant", await variants.Content.ReadAsStringAsync());
     }
 
     [Fact]
