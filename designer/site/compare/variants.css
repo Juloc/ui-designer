@@ -37,7 +37,8 @@ html[data-variant="2"]:has(.hero2[data-cmp-neg]) .shell-main { background-image:
  * 1 Dezent: tinted known icons (violet, --v behind, --violet for the symbol), a neutral launcher, a soft selection. 2 Mehr Farbe: as 1, plus a faint violet at the top edge that fades out towards the apps. */
 html[data-variant] .d-icons .tl[data-app^="julos."] .ico.themed,
 html[data-variant] .d-dock .d-dk[data-app^="julos."] .ico.themed,
-html[data-variant] .d-start .tl[data-app^="julos."] .ico.themed { --ico-bg: var(--cmp-v); --ico-fg: var(--cmp-violet); }
+html[data-variant] .d-start .tl[data-app^="julos."] .ico.themed,
+html[data-variant] .launcher .tl[data-app^="julos."] .ico.themed { --ico-bg: var(--cmp-v); --ico-fg: var(--cmp-violet); }
 html[data-variant] .d-win[data-app="julos"] .d-wbar .ico.themed { background: var(--cmp-v) url("../live/julos-desk/assets/icon.svg") center / cover no-repeat; color: transparent; }
 html[data-variant] .d-win[data-app="julos"] .d-wbar .ico.themed > .icon { opacity: 0; }
 
@@ -47,9 +48,12 @@ html[data-variant] .d-icons .tl:focus-visible { background: linear-gradient(145d
 html[data-variant] .d-dock .d-dk[data-app^="julos."]:hover { background: color-mix(in srgb, var(--cmp-tint) 55%, transparent); }
 
 /* neutral launcher: one calm surface instead of the glass that shows the wall's colours through */
-html[data-variant] .d-start { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html[data-variant] .d-start,
+html[data-variant] .l-drawer { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* 2: a faint violet at the top edge (the study's window top: a tint at the top right and a fade), going out before the apps */
 html[data-variant="2"] .d-work::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: 0; pointer-events: none;
+  background: radial-gradient(125% 115% at 98% 0%, color-mix(in srgb, var(--cmp-tint) 70%, transparent), transparent 90%), linear-gradient(color-mix(in srgb, var(--cmp-end) 60%, transparent), transparent); }
+html[data-variant="2"] .launcher::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; z-index: -1; pointer-events: none;
   background: radial-gradient(125% 115% at 98% 0%, color-mix(in srgb, var(--cmp-tint) 70%, transparent), transparent 90%), linear-gradient(color-mix(in srgb, var(--cmp-end) 60%, transparent), transparent); }
 html[data-variant="2"] .d-start { background-image: radial-gradient(125% 115% at 98% 0%, var(--cmp-tint), transparent 90%), linear-gradient(var(--cmp-end), transparent); background-size: 100% 52%; background-repeat: no-repeat; }

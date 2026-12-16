@@ -76,6 +76,39 @@
    "wide": "",
    "body": "",
    "src": "live/docker/settings.html"
+  },
+  {
+   "name": "Stacks · Vergleich",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-start/stacks.html",
+   "compare": true
+  },
+  {
+   "name": "Container · Vergleich",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/docker-start/containers.html",
+   "compare": true
   }
+ ],
+ "compare": "pages",
+ "targets": [
+  [
+   "App-Symbol",
+   ".btile"
+  ],
+  [
+   "Seitenkopf",
+   ".page-head, .shell-head"
+  ],
+  [
+   "Karte",
+   ".card, .stk-row"
+  ]
  ]
 }

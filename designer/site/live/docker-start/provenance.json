@@ -1,0 +1,15 @@
+{
+ "app": "docker-start",
+ "route": "/stacks",
+ "page": "stacks.html",
+ "appCommit": "cfe8faf",
+ "kitVersion": null,
+ "files": {
+  "assets/app.css": "da5090e4ef41570c29d6b64fba01c13c2ad352ef37cc6742d4e6ba4d563e302d",
+  "assets/kit.css": "3b97bd91bd1e926b658debc8993fe3215ee205d4c5df04be7d6357aa7ef602ea",
+  "assets/tokens.css": "6b0ffa251a67ce92424f5de03133e15b53a74e6d24026280a7939d71d743cda8"
+ },
+ "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds der App",
+ "capturedAt": "2026-12-16T19:56Z",
+ "note": "Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."
+}

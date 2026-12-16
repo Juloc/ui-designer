@@ -19,6 +19,8 @@ grep -E '^[a-z0-9-]+ /[^ ]* [0-9]{3} [0-9]+$' "$out.log" | sed 's/^/   /'
 grep -E '^[a-z0-9-]+ /[^ ]* [0-9]{3} ' "$out.log" | grep -vqE ' 200 ' && ok=0
 grep -qE '^[a-z0-9-]+ /[^ ]* 200 ' "$out.log" || ok=0; grep -q 'SEED FAILED' "$out.log" && ok=0
 [ $ok = 1 ] && { python3 -I "$here/mk_live.py" "$out" "$dest" "$pages" >/dev/null || ok=0; }
+# the fake Docker's made-up bridge addresses become documentation addresses (192.0.2.x), nothing else in a page looks like an address of ours
+sed -i -E 's/172\.18\.0\.([0-9]+)/192.0.2.\1/g' "$dest"/*.html 2>/dev/null
 # completeness: every page exists and every relative asset it names is there
 [ $ok = 1 ] && { python3 -I - "$dest" "$pages" <<'PY' || ok=0
 import re,sys,os
