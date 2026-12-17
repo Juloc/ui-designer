@@ -59,7 +59,7 @@ function fit(){fitCmp();const lw=st.querySelector('.lwrap');if(lw){const vw=Math
   const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
 addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
-grp('apps','a',a=>{app=a;page=0;render()});
+grp('apps','a',a=>{app=a;page=0;if(APPS[a].cmpDefault)cv=APPS[a].cmpDefault.slice();render()});
 grp('view','v',v=>{st.dataset.view=v;fit()});
 grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;liveAll();saveHash()});
 // colour: favourites of all basic colours plus a free picker; sets the accent tokens for every screen
@@ -105,7 +105,7 @@ document.addEventListener('input',e=>{if(e.target.classList.contains('rng')){e.t
 
 
 // ---- comparison view: the same live page twice, a variant each; the variants are ONE file, compare/variants.css, read anew on every load (no build) ----
-const VAR=[['o','Original'],['1','1 Dezent'],['2','2 Mehr Farbe']];
+const VAR=[['o','Original'],['1','1 Dezent'],['2','2 Mehr Farbe'],['3','3 Kante']];
 const TARGETS_FIN=[['Betragskarte','.hero2, .group-card'],['Seitenkopf','.page-head, .shell-head'],['App-Symbol','.btile'],['Kategorien','.cat-soft'],['Eingang','.money.in']];   // what variants.css aims at, by class; a missing one is shown
 const narrow=matchMedia('(max-width:699px)');
 narrow.addEventListener('change',()=>{if(cmpOn())render()});
@@ -194,7 +194,7 @@ function fitCmp(){st.querySelectorAll('.cmpdesk').forEach((w,i)=>{const cw=w.cli
 setAccent('#7c5ce6');
 function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0?raw:raw.slice(0,qi)).split('/'),q=new URLSearchParams(qi<0?'':raw.slice(qi+1));
   if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}
-  cmp=q.has('cmp');if(cmp){const v=q.get('cmp').split(',');cv=[0,1].map(i=>VAR.some(x=>x[0]===v[i])?v[i]:['1','2'][i])}
+  cmp=q.has('cmp');if(cmp){const v=q.get('cmp').split(',');cv=[0,1].map(i=>VAR.some(x=>x[0]===v[i])?v[i]:((APPS[app]||{}).cmpDefault||['1','2'])[i])}else if((APPS[app]||{}).cmpDefault)cv=APPS[app].cmpDefault.slice()
   cdev=q.get('dev')==='phone'?'phone':'desk';cs=q.get('case')||'';
   const th=q.get('th');th==='light'||th==='dark'?R.dataset.theme=th:R.removeAttribute('data-theme');
   document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(th==='light'||th==='dark'?th:'auto')))}

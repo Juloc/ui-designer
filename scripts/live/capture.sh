@@ -60,7 +60,7 @@ fi
 echo "after sign-in, / answers: $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -b "$JAR" "$address/")"
 [ -n "$seed" ] || seed=scripts/walkthrough-seed.sql
 [ ! -f "$seed" ] || docker exec -i "$pg" psql -U postgres -q -v ON_ERROR_STOP=1 < "$seed" >/dev/null || echo "SEED FAILED"
-curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d 'lang=de&next=/' "$address/preferences"
+curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d "lang=${CAP_LANG:-de}&next=/" "$address/preferences"
 # optional: a snippet of the caller (CAP_AFTER) that shapes the data further through the app's own doors, with $address, $JAR and $pg at hand (JulOS desk: windows, folder)
 [ -z "${CAP_AFTER:-}" ] || . "$CAP_AFTER"
 for pp in $pages; do n=${pp%%=*}; u=${pp#*=}

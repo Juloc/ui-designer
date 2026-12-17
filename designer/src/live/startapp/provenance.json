@@ -1,0 +1,16 @@
+{
+ "app": "startapp",
+ "route": "/",
+ "page": "list.html",
+ "appCommit": "290b89c1",
+ "kitVersion": null,
+ "files": {
+  "assets/app.css": "0e5cda651660acf9c5a46e35273507ec5bff9b567bbef0c6b4bdce57c965f278",
+  "assets/kit.css": "f88eb90b9a04036919fe8968b7734e25429ebd6f6a11a4a33995cc74832c4e75",
+  "assets/p/ItemsPage.css": "984e5f73bba2ae176053aac88bca2797e2cae71b33147c1239f1a1d09a0237df",
+  "assets/tokens.css": "6b0ffa251a67ce92424f5de03133e15b53a74e6d24026280a7939d71d743cda8"
+ },
+ "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds der App",
+ "capturedAt": "2026-12-17T20:45Z",
+ "note": "Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."
+}
