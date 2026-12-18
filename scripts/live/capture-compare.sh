@@ -2,15 +2,16 @@
 # usage: devq nice -n 10 scripts/live/capture-compare.sh <key> <repo-folder> <capture-script> <project-folder|-> "name=/path ..." [seed-file-in-scripts/live/seeds|-] [after-snippet-in-scripts/live/seeds]
 # Captures pages of ONE app for the comparison view into designer/src/live/<key>/ (own assets, own provenance.json), from a clean export of the repo's origin/dev
 # (git archive: the local checkout is never used or changed) with throwaway data. Temporary folders first; a failed capture leaves the existing folder alone.
+# CAP_BRANCH=<branch> captures from origin/<branch> instead of origin/dev (the base's StartApp on a look branch: CAP_BRANCH=feat/look-3d CAP_SEED=samples/StartApp/walkthrough-seed.sql).
 # Example (JulOS desk, window mode): capture-compare.sh julos-desk julos capture.sh src/JulOS "desk=/ windows=/?open=/hosts"
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); projects=${PROJECTS:-$HOME/projects}
-key=$1; dir=$2; script=$3; project=$4; pages=$5; seedname=${6:--}; aftername=${7:-}
+branch=${CAP_BRANCH:-dev}; key=$1; dir=$2; script=$3; project=$4; pages=$5; seedname=${6:--}; aftername=${7:-}
 while [ "$(awk '{print int($1)}' /proc/loadavg)" -gt 10 ]; do echo "load $(cut -d' ' -f1 /proc/loadavg), waiting"; sleep 120; done
 src=$(mktemp -d /tmp/uidcmp-src.XXXXXX); out=$(mktemp -d /tmp/uidcmp-out.XXXXXX); dest=$(mktemp -d /tmp/uidcmp-dest.XXXXXX); ok=1
 trap 'rm -rf "$src" "$out" "$out.log" "$dest"' EXIT
-{ git -C "$projects/$dir" fetch -q origin dev && git -C "$projects/$dir" archive origin/dev | tar -x -C "$src"; } || { echo "export failed"; exit 2; }
-commit=$(git -C "$projects/$dir" rev-parse --short origin/dev)
+{ git -C "$projects/$dir" fetch -q origin "$branch" && git -C "$projects/$dir" archive "origin/$branch" | tar -x -C "$src"; } || { echo "export failed"; exit 2; }
+commit=$(git -C "$projects/$dir" rev-parse --short "origin/$branch")
 seed=""; [ "$seedname" = - ] || seed="$here/seeds/$seedname"
 [ -z "$aftername" ] || export CAP_AFTER="$here/seeds/$aftername"
 export CAP_PROJECT=""; [ "$project" = - ] || CAP_PROJECT=$project
@@ -34,14 +35,15 @@ for pp in pages.split():
 PY
 }
 if [ $ok = 1 ]; then
-  python3 -I - "$dest" "$key" "$commit" "$pages" <<'PY' || ok=0
+  kit=""; [ -f "$src/VERSION" ] && kit=$(head -n1 "$src/VERSION")
+  python3 -I - "$dest" "$key" "$commit" "$pages" "$kit" "$branch" <<'PY' || ok=0
 import json,hashlib,sys,datetime,glob,os
-d,key,commit,pages=sys.argv[1:5]
+d,key,commit,pages,kit,branch=sys.argv[1:7]
 f={}
 for p in sorted(glob.glob(d+'/assets/*.css')+glob.glob(d+'/assets/p/*.css')):
     f[os.path.relpath(p,d)]=hashlib.sha256(open(p,'rb').read()).hexdigest()
 first=pages.split()[0]
-json.dump({'app':key,'route':first.split('=',1)[1],'page':first.split('=',1)[0]+'.html','appCommit':commit,'kitVersion':None,'files':f,
+json.dump({'app':key,'route':first.split('=',1)[1],'page':first.split('=',1)[0]+'.html','appCommit':commit,'branch':branch,'kitVersion':kit or None,'files':f,
  'dataCase':'Wegwerf-Beispieldaten des Walkthrough-Seeds der App','capturedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
  'note':"Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."},open(d+'/provenance.json','w'),indent=1,ensure_ascii=False)
 PY

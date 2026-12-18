@@ -14,7 +14,7 @@ trap cleanup EXIT
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 [ "${CAP_BUILT:-}" = 1 ] || nice -n 10 dotnet build "$csproj" -clp:ErrorsOnly >"$work/build.log" 2>&1 || { tail -30 "$work/build.log"; exit 2; }
 dll="$(dotnet msbuild "$csproj" -getProperty:TargetPath 2>/dev/null)"
-image="$(grep -ohE 'image: +postgres:[A-Za-z0-9._-]+' docker-compose.yml 2>/dev/null | head -n1 | sed 's/image: *//')"
+image="${CAP_PG_IMAGE:-$(grep -ohE 'image: +postgres:[A-Za-z0-9._-]+' docker-compose.yml 2>/dev/null | head -n1 | sed 's/image: *//')}"
 docker run -d --rm --label agent.chat=${CAP_LABEL:-ui-designer} --name "$pg" -e POSTGRES_PASSWORD=walk-throwaway -p 127.0.0.1::5432 "${image:-postgres}" >/dev/null || exit 2
 port="$(docker port "$pg" 5432/tcp | head -n1 | sed 's/.*://')"
 for _ in $(seq 1 120); do docker exec "$pg" pg_isready -U postgres >/dev/null 2>&1 && break; sleep 0.5; done
@@ -58,7 +58,7 @@ if [ -n "${SECRET:-}" ] && curl -s -o /dev/null -D - -b "$JAR" "$address/" | gre
   echo "sign-in/code: $(form /sign-in/code --data-urlencode "code=$(totp "$SECRET")")"
 fi
 echo "after sign-in, / answers: $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -b "$JAR" "$address/")"
-[ -n "$seed" ] || seed=scripts/walkthrough-seed.sql
+[ -n "$seed" ] || seed=${CAP_SEED:-scripts/walkthrough-seed.sql}
 [ ! -f "$seed" ] || docker exec -i "$pg" psql -U postgres -q -v ON_ERROR_STOP=1 < "$seed" >/dev/null || echo "SEED FAILED"
 curl -s -o /dev/null -b "$JAR" -H 'X-Base: 1' -H "Origin: $address" -d 'lang=de&next=/' "$address/preferences"
 # optional: a snippet of the caller (CAP_AFTER) that shapes the data further through the app's own doors, with $address, $JAR and $pg at hand (JulOS desk: windows, folder)
