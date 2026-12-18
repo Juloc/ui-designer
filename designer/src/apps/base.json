@@ -60,6 +60,24 @@
    "body": "",
    "src": "live/base-start/settings.html",
    "compare": true
+  },
+  {
+   "name": "Konto",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/account.html",
+   "compare": true
+  },
+  {
+   "name": "Darstellung",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/appearance.html",
+   "compare": true
   }
  ]
 }
