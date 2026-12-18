@@ -1,0 +1,65 @@
+{
+ "name": "Basis",
+ "brand": "Basis (Start App)",
+ "icon": "spark",
+ "side": [],
+ "real": true,
+ "compare": true,
+ "tokens": true,
+ "pages": [
+  {
+   "name": "Übersicht",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/overview.html",
+   "compare": true
+  },
+  {
+   "name": "Liste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/items.html",
+   "compare": true
+  },
+  {
+   "name": "Zeitleiste",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/timeline.html",
+   "compare": true
+  },
+  {
+   "name": "Eintrag",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/item.html",
+   "compare": true
+  },
+  {
+   "name": "Neuer Eintrag",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/new.html",
+   "compare": true
+  },
+  {
+   "name": "Einstellungen",
+   "kind": "live",
+   "phone": "",
+   "wide": "",
+   "body": "",
+   "src": "live/base-start/settings.html",
+   "compare": true
+  }
+ ]
+}
