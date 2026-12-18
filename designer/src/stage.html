@@ -18,7 +18,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+esc(k)+'">'+esc(v.name)+'</button>').join("");
 const R=document.documentElement, st=document.getElementById('stage'), tabs=document.getElementById('tabs');
 let app='els', page=0;
-let cmp=false, cv=['1','2'], cdev='desk', cs='';   // the comparison view: on/off, the variant of each frame ('o' original, '1', '2'), the one device of both frames
+let cmp=false, cv=['1','2'], cdev='desk', cs='', tk=[{},{}], tside=0;   // tside: which side shows below 700 px in token mode   // the comparison view: on/off, the variant of each frame ('o' original, '1', '2'), the one device of both frames
 const ELS=/*ELS*/;
 function side(a,name){const A=APPS[a];const items=A.side||[];const act=(A.pages.find(p=>p.name===name)||{}).nav||name;
   return '<aside class="side"><div class="brand"><span class="btile"><svg class="ic sm"><use href="#'+esc(A.icon||'spark')+'"/></svg></span><b>'+esc(A.brand||A.name)+'</b></div>'+
@@ -30,7 +30,7 @@ function desk(p){
   return bg+'<div class="scrimd"></div><div class="dlg">'+p.body+'</div>'}
 function syncApp(){document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===app))}
 // the address keeps the whole state: #app/page?cmp=1,2&dev=desk&case=negative&th=dark (cmp only in the comparison; th only when light or dark is chosen). An old link '#app/page' still works.
-function saveHash(){const q=[];if(cmpOn()){q.push('cmp='+cv.join(','),'dev='+cdev);const c=PAGES[app][page].cases;if(c&&cs&&cs!==c[0].key)q.push('case='+cs)}if(R.dataset.theme)q.push('th='+R.dataset.theme);
+function saveHash(){const q=[];if(cmpOn()){q.push('cmp='+cv.join(','),'dev='+cdev);const c=PAGES[app][page].cases;if(c&&cs&&cs!==c[0].key)q.push('case='+cs)}if(tokMode()&&(Object.keys(tk[0]).length||Object.keys(tk[1]).length))q.push('tk='+encodeURIComponent(JSON.stringify(tk)));if(tokMode()&&tside)q.push('side=B');if(R.dataset.theme)q.push('th='+R.dataset.theme);
   history.replaceState(null,'','#'+app+(page?'/'+page:'')+(q.length?'?'+q.join('&'):''))}
 function canCmp(A,p){return !!A&&!!A.compare&&!!p&&p.kind==='live'&&(A.compare!=='pages'||p.compare===true)}   // app "compare": true = every live page; "pages" = only pages with "compare": true
 function cmpOn(){const p=(PAGES[app]||[])[page];return cmp&&app!=='els'&&canCmp(APPS[app],p)}
@@ -136,14 +136,16 @@ async function renderCompare(p){
       cs=p.cases[f].key;saveHash()}
     csrcNow=p.cases.find(c=>c.key===cs).src}
   const one=narrow.matches, dev=one?'phone':cdev, n=one?1:2, dir=csrcNow.replace(/[^/]*$/,'');cmpNotes={};cmpMiss=[];
-  const col=i=>'<div class="cmpcol"><div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>'+(dev==='phone'?'':'<span class="cmpw" data-i="'+i+'"></span>')+
+  const tm=tokMode(), sl=i=>i?'B':'A', sides=tm&&n===1?[tside]:[0,1].slice(0,n);
+  const col=i=>'<div class="cmpcol">'+(tm?'<span class="cmpw">Seite '+sl(i)+'</span>':'<div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>')+(dev==='phone'?'':'<span class="cmpw" data-i="'+i+'"></span>')+
     '<div class="'+(dev==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(csrcNow)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
   const cases=p.cases?'<div class="cmpcase"><span class="cmpw" id="ccl">'+esc(p.casesLabel||'Datenfall')+'</span><div class="sw2" id="ccase" role="group" aria-labelledby="ccl">'+p.cases.map((c,i)=>{const r=skips.find(x=>x[0]===c);
     return '<button data-c="'+esc(c.key)+'" aria-pressed="'+(c.key===cs)+'"'+(r?' disabled title="'+esc(r[1].why)+'"':'')+'>'+esc(c.label)+(r?' ('+caseTag[r[1].s]+')':'')+'</button>'}).join('')+'</div></div>':'';
-  st.innerHTML='<div class="cmp"><div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+cases+
-    '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+[0,1].slice(0,n).map(col).join('')+'</div></div>';
+  st.innerHTML='<div class="cmp"><div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+(tm&&one?'<div class="sw2" id="tside" role="group" aria-label="Seite">'+[0,1].map(i=>'<button data-s="'+i+'" aria-pressed="'+(tside===i)+'">Seite '+sl(i)+'</button>').join('')+'</div>':'')+cases+
+    '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+sides.map(col).join('')+'</div>'+(tm?'<div class="tokdock">'+sides.map(i=>'<details class="tokp" data-i="'+i+'"><summary>Seite '+sl(i)+': Token <b class="tkn"></b></summary><p class="cmpw">Tokens werden gelesen …</p></details>').join('')+'</div>':'')+'</div>';
   st.querySelector('.cmpbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-    if(b.dataset.d){cdev=b.dataset.d;render();const nb=document.querySelector('#cdev [data-d="'+cdev+'"]');if(nb)nb.focus()}
+    if(b.dataset.s){tside=+b.dataset.s;render();const nb=document.querySelector('#tside [data-s="'+tside+'"]');if(nb)nb.focus()}
+    else if(b.dataset.d){cdev=b.dataset.d;render();const nb=document.querySelector('#cdev [data-d="'+cdev+'"]');if(nb)nb.focus()}
     else if(b.dataset.c){cs=b.dataset.c;cmpFocus=cs;render()}
     else if(b.id==='cmpcopy')copyCompare()});
   skips.forEach(([c,r])=>note('case-'+c.key,'Fall „'+c.label+'“ übersprungen: '+r.why,r.s!=='open'));
@@ -151,10 +153,10 @@ async function renderCompare(p){
     g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));   // only the attribute in the open frame changes: no reload, the scroll stays, the focus stays on the switch
     const f=st.querySelector('iframe[data-i="'+i+'"]');if(f)applyVariant(f,cv[i]);saveHash()}));
   const cc=p.cases?(p.cases.find(c=>c.key===cs)||{}):{},popId=cc.popover||'',selQ=cc.select||'';   // a case may show the page with one of its own popovers open (JulOS: the launcher drawer "d-start")
-  st.querySelectorAll('iframe.liveframe').forEach(f=>f.addEventListener('load',()=>{liveHook(f);applyVariant(f,cv[+f.dataset.i]);if(popId)try{f.contentDocument.getElementById(popId).showPopover()}catch(e){}if(selQ)try{f.contentDocument.querySelector(selQ).classList.add('sel')}catch(e){}if(f.dataset.i==='0')checkTargets(f)}));
-  fit();checkProvenance(dir,p);
+  st.querySelectorAll('iframe.liveframe').forEach(f=>f.addEventListener('load',()=>{liveHook(f);tm?applyTokens(f):applyVariant(f,cv[+f.dataset.i]);if(popId)try{f.contentDocument.getElementById(popId).showPopover()}catch(e){}if(selQ)try{f.contentDocument.querySelector(selQ).classList.add('sel')}catch(e){}if(f.dataset.i==='0'&&!tm)checkTargets(f)}));
+  fit();checkProvenance(dir,p);if(tm)tokPanels(dir);
   if(cmpFocus){const nb=document.querySelector('#ccase [data-c="'+cmpFocus+'"]');if(nb)nb.focus();cmpFocus=''}   // the focus stays on the switch
-  if(!cmpCss)cmpFetch()}
+  if(!cmpCss&&!tm)cmpFetch()}
 function cmpFetch(){return fetch('compare/variants.css?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{cmpCss=t;note('css',null)},()=>note('css','Die Datei compare/variants.css fehlt: die Varianten ändern nichts.'))}
 function applyVariant(f,v){try{const d=f.contentDocument,r=d.documentElement;
   if(!d.getElementById('cmp-variants')){const l=d.createElement('link');l.id='cmp-variants';l.rel='stylesheet';l.href=new URL('compare/variants.css',location.href).href+'?t='+Date.now();   // after the app's own css, read anew on every load
@@ -171,7 +173,7 @@ async function sha(url){const b=await (await fetch(url,{cache:'no-store'})).arra
 async function checkProvenance(dir,p){
   let pv;try{const r=await fetch(dir+'provenance.json',{cache:'no-store'});if(!r.ok)throw 0;pv=await r.json()}catch(e){cmpProv=null;note('pv','Herkunft der Aufnahme fehlt (provenance.json): Stand unbekannt. Die Galerie geht weiter.');return}
   cmpProv=pv;
-  note('pv','Aufnahme · '+(pv.appCommit?'Stand '+pv.appCommit:'Stand unbekannt')+' · Kit '+(pv.kitVersion||'unbekannt')+' · Datenfall: '+(pv.dataCase||'unbekannt')+(pv.capturedAt?' · '+pv.capturedAt:''),!pv.appCommit);
+  note('pv','Aufnahme · '+(pv.branch?pv.branch+' · ':'')+(pv.appCommit?'Stand '+pv.appCommit:'Stand unbekannt')+' · Kit '+(pv.kitVersion||'unbekannt')+' · Datenfall: '+(pv.dataCase||'unbekannt')+(pv.capturedAt?' · '+pv.capturedAt:''),!pv.appCommit);
   const bad=[];try{for(const [f,h] of Object.entries(pv.files||{})){let g;try{g=await sha(dir+f)}catch(e){if(e===0)throw e;g=null}if(g!==h)bad.push(f+(g===null?' (fehlt)':''))}}catch(e){note('pv2','Prüfsummen nicht prüfbar (kein sicherer Kontext).',false);return}
   note('pv2',bad.length?'Veraltet: Aufnahme und Herkunftsdatei passen nicht zusammen ('+bad.join(', ')+'). Aktualisieren: die Aufnahme neu machen (scripts/live/capture.sh, für Datenfälle scripts/live/capture-cases.sh).':null)}
 function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,vals=(cmpCss.match(/--cmp-[a-z-]+:\s*#[0-9a-f]+/gi)||[]).slice(0,4).join('; ');
@@ -179,15 +181,65 @@ function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,v
    'Stand: '+(cmpProv?(cmpProv.appCommit?'Aufnahme '+cmpProv.appCommit:'Aufnahme · Stand unbekannt')+', Kit '+(cmpProv.kitVersion||'unbekannt'):'Herkunft fehlt'),
    'Datenfall: '+((cmpProv&&cmpProv.dataCase)||'unbekannt'),
    'Gerät: '+(one||cdev==='phone'?'Handy 375':'Computer '+cmpVW.join(' / '))+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
-   'Varianten: '+(one?vname(cv[0]):'links '+vname(cv[0])+', rechts '+vname(cv[1])),
-   'Geänderte CSS-Werte (compare/variants.css, hell): '+(vals||'keine gelesen'),
+   ...(tokMode()?['Token: '+(one?[tside]:[0,1]).map(i=>'Seite '+'AB'[i]+' '+Object.keys(tk[i]).length+' geändert').join(', ')]:
+    ['Varianten: '+(one?vname(cv[0]):'links '+vname(cv[0])+', rechts '+vname(cv[1])),
+     'Geänderte CSS-Werte (compare/variants.css, hell): '+(vals||'keine gelesen')]),
    'Fehlende Ziele: '+(cmpMiss.length?cmpMiss.join(', '):'keine'),
    'Link: '+location.href];
-  const txt=lines.join('\n'),m=document.getElementById('cmpmsg'),done=()=>{if(m)m.textContent='Kopiert ('+lines.length+' Zeilen)'},fail=()=>{if(m)m.textContent='Kopieren nicht möglich'};
+  copyText(lines.join('\n'),lines.length+' Zeilen')}
+// one place that copies text (the comparison summary and the token diff): clipboard API, else a hidden textarea; the message shows in #cmpmsg
+function copyText(txt,what){const m=document.getElementById('cmpmsg'),done=()=>{if(m)m.textContent='Kopiert ('+what+')'},fail=()=>{if(m)m.textContent='Kopieren nicht möglich'};
   const old=()=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();ok?done():fail()};
   navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(done,old):old()}
+// ---- token mode (an app with "tokens": true, the base's StartApp): the same page twice, each side with its OWN small override sheet  :root{--token:value}  put into the frame's head after the app's css.
+// Real components, no css per component: a value changes in one place, so an approved value is changed once in base's tokens.css. The list of tokens is read from the capture's own assets/tokens.css.
+function tokMode(){return !!(APPS[app]&&APPS[app].tokens)}
+function tokOk(n,v){return /^--[a-z0-9-]+$/i.test(n)&&typeof v==='string'&&v.length<400&&!/[{};<>\\@]|url\(|\/\*/i.test(v)}   // a value from the address is never trusted: no block, no import, no url, no comment
+function tokParse(t){const o=[{},{}];if(!t)return o;try{const j=JSON.parse(t);[0,1].forEach(i=>Object.entries((j&&j[i])||{}).forEach(([n,v])=>{if(tokOk(n,v))o[i][n]=v}))}catch(e){}return o}
+// the :root blocks of tokens.css: comments away, then every "--name: value" up to its ";" (parentheses and quotes respected); a later block wins like in the cascade, the first place in the list stays
+function tokRead(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');const m=new Map(),re=/(?:^|\})\s*:root\s*\{/g;let b;
+  while((b=re.exec(css))){let i=re.lastIndex,d=0,q='',cur='';const end=()=>{const k=cur.indexOf(':');if(k>0){const n=cur.slice(0,k).trim(),v=cur.slice(k+1).trim();if(/^--[\w-]+$/.test(n))m.set(n,v)}cur=''};
+    for(;i<css.length;i++){const c=css[i];if(q){cur+=c;if(c===q)q='';continue}if(c==='"'||c==="'"){q=c;cur+=c;continue}if(c==='(')d++;if(c===')')d--;if(c===';'&&!d){end();continue}if(c==='}'&&!d){end();break}cur+=c}
+    re.lastIndex=i}
+  return [...m.entries()]}
+const TOKG=[['colour','Farben'],['material','Materialien'],['radius','Radius'],['space','Abstände'],['type','Schrift'],['other','Sonstiges']];
+function tokGroup(n){return /^--r-/.test(n)?'radius':/^--(s[1-7]|pad|row-h|control-h|side-w|head-h|bar-h|pill-h|input-h|touch)(-|$)/.test(n)?'space':/^--(font|text-(xs|s|m|l|xl|xxl|label))(-|$)/.test(n)?'type':
+  /^--(dur|ease|spring|blur|scrim-blur)(-|$)/.test(n)?'other':/^--(m-|raised|plate|set-in|key-fill|knob|shadow|sh-|sh$|tile|btn-fill|field-focus|field-error|ring|hi|fill-glow|tint|side-|accent-down|danger-down)/.test(n)?'material':'colour'}
+let TOK={dir:'',list:[]};
+function tokSheet(i){const e=Object.entries(tk[i]);return e.length?':root{'+e.map(([n,v])=>n+':'+v).join(';')+'}':''}
+function applyTokens(f){try{const d=f.contentDocument;let s=d.getElementById('cmp-tokens');if(!s){s=d.createElement('style');s.id='cmp-tokens';d.head.appendChild(s)}s.textContent=tokSheet(+f.dataset.i);tokSwatches(f)}catch(e){}}
+// the colour a token has in the frame (light-dark and relative colours already worked out by the browser), shown as a swatch; a token that is no colour gets none
+function tokSwatches(f){try{const d=f.contentDocument,i=f.dataset.i,box=st.querySelector('.tokp[data-i="'+i+'"]');if(!box||!box.open)return;const p=d.createElement('i');d.body.appendChild(p);
+  box.querySelectorAll('.tokrow').forEach(r=>{const n=r.dataset.n;if(r.dataset.g!=='colour'){return}p.style.cssText='display:none;background:none';p.style.background='var('+n+')';const c=d.defaultView.getComputedStyle(p).backgroundColor;
+    r.querySelector('.tokc').style.background=(c&&c!=='rgba(0, 0, 0, 0)')?c:'transparent'});p.remove()}catch(e){}}
+function tokCount(i){const n=Object.keys(tk[i]).length,box=st.querySelector('.tokp[data-i="'+i+'"]');if(box){box.querySelector('.tkn').textContent='('+(n?n+' geändert':'unverändert')+')'}}
+function tokDiff(i){const e=Object.entries(tk[i]);if(!e.length)return '';const pv=cmpProv||{};
+  return '/* '+e.length+' Token in tokens.css ('+(pv.branch||'?')+' '+(pv.appCommit||'?')+', Seite '+'AB'[i]+') */\n'+TOK.list.filter(([n])=>n in tk[i]).map(([n])=>'  '+n+': '+tk[i][n]+';').join('\n')+'\n'}
+async function tokPanels(dir){
+  if(TOK.dir!==dir){TOK={dir,list:[]};try{const r=await fetch(dir+'assets/tokens.css',{cache:'no-store'});if(!r.ok)throw 0;TOK.list=tokRead(await r.text())}catch(e){note('tok','Die Token-Liste fehlt: '+dir+'assets/tokens.css kann nicht gelesen werden.')}}
+  st.querySelectorAll('.tokp').forEach(box=>{const i=+box.dataset.i;
+    const rows=g=>TOK.list.filter(([n])=>tokGroup(n)===g).map(([n,v])=>'<label class="tokrow" data-n="'+esc(n)+'" data-g="'+g+'"><span class="tokn">'+esc(n)+'</span><i class="tokc"></i><input class="tokv" value="'+esc(n in tk[i]?tk[i][n]:v)+'" spellcheck="false" autocomplete="off" aria-label="'+esc(n)+'"><button type="button" class="tokx" aria-label="'+esc(n)+' zurücksetzen" title="Zurücksetzen">×</button></label>').join('');
+    box.innerHTML='<summary>Seite '+'AB'[i]+': Token <b class="tkn"></b></summary><div class="tokbar"><input type="search" class="tokq" placeholder="Token suchen" aria-label="Token suchen"><button type="button" class="cmpbtn" data-t="diff">Diff kopieren</button>'+
+      '<button type="button" class="cmpbtn" data-t="reset">Alle zurücksetzen</button>'+(narrow.matches?'':'<button type="button" class="cmpbtn" data-t="from">Von '+'BA'[i]+' übernehmen</button>')+'</div><div class="toklist">'+
+      TOKG.map(([g,l])=>{const h=rows(g);return h?'<details class="tokg" data-g="'+g+'"><summary>'+l+' <span class="cmpw">('+TOK.list.filter(([n])=>tokGroup(n)===g).length+')</span></summary>'+h+'</details>':''}).join('')+'</div>';
+    box.querySelectorAll('.tokrow').forEach(r=>r.classList.toggle('chg',r.dataset.n in tk[i]));tokCount(i);
+    if(box.dataset.wired)return;box.dataset.wired='1';   // the list is made again (reset, take over), the listeners are put on once
+    box.addEventListener('toggle',()=>{const f=st.querySelector('iframe[data-i="'+i+'"]');if(box.open&&f)tokSwatches(f)});
+    const fr=()=>st.querySelector('iframe[data-i="'+i+'"]'),upd=()=>{const f=fr();if(f)applyTokens(f);tokCount(i);saveHash()};
+    box.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('tokq')){const q=t.value.trim().toLowerCase();box.querySelectorAll('.tokrow').forEach(r=>r.hidden=!!q&&!r.dataset.n.includes(q));
+        box.querySelectorAll('.tokg').forEach(g=>{if(q)g.open=!!g.querySelector('.tokrow:not([hidden])')});return}
+      if(!t.classList.contains('tokv'))return;const r=t.closest('.tokrow'),n=r.dataset.n,def=(TOK.list.find(x=>x[0]===n)||[])[1],v=t.value.trim();
+      if(v===def||v===''){delete tk[i][n];r.classList.remove('chg')}else if(tokOk(n,v)){tk[i][n]=v;r.classList.add('chg');t.removeAttribute('aria-invalid')}else{t.setAttribute('aria-invalid','true');return}
+      upd()});
+    box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.classList.contains('tokx')){const r=b.closest('.tokrow'),n=r.dataset.n;delete tk[i][n];r.classList.remove('chg');r.querySelector('.tokv').value=(TOK.list.find(x=>x[0]===n)||[])[1];upd();return}
+      if(b.dataset.t==='diff'){const t=tokDiff(i);t?copyText(t,Object.keys(tk[i]).length+' Token'):(document.getElementById('cmpmsg').textContent='Nichts geändert')}
+      else if(b.dataset.t==='reset'){tk[i]={};tokPanels(dir);upd()}
+      else if(b.dataset.t==='from'){tk[i]={...tk[1-i]};tokPanels(dir);upd()}});
+    });
+  st.querySelectorAll('iframe.liveframe').forEach(applyTokens)}
 let cmpVW=[1440,1440];   // virtual width of each computer frame: the column width when >= 900, else 900 scaled down
-function fitCmp(){st.querySelectorAll('.cmpdesk').forEach((w,i)=>{const cw=w.clientWidth,vw=Math.max(900,Math.round(cw)),s=Math.min(1,cw/vw),f=w.querySelector('iframe');
+function fitCmp(){st.querySelectorAll('.cmpdesk').forEach((w,i)=>{const cw=w.clientWidth,vw=tokMode()?1280:Math.max(900,Math.round(cw)),s=Math.min(1,cw/vw),f=w.querySelector('iframe');
   w.style.height=Math.max(600,innerHeight-(w.getBoundingClientRect().top+scrollY)-16)+'px';const h=w.clientHeight;cmpVW[i]=vw;
   f.style.width=vw+'px';f.style.height=(h/s)+'px';f.style.transform='scale('+s+')';const t=st.querySelector('.cmpw[data-i="'+i+'"]');if(t)t.textContent=vw+' px'+(s<1?' (verkleinert)':'')})}
 
@@ -195,7 +247,7 @@ setAccent('#7c5ce6');
 function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0?raw:raw.slice(0,qi)).split('/'),q=new URLSearchParams(qi<0?'':raw.slice(qi+1));
   if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}
   cmp=q.has('cmp');if(cmp){const v=q.get('cmp').split(',');cv=[0,1].map(i=>VAR.some(x=>x[0]===v[i])?v[i]:['1','2'][i])}
-  cdev=q.get('dev')==='phone'?'phone':'desk';cs=q.get('case')||'';
+  cdev=q.get('dev')==='phone'?'phone':'desk';cs=q.get('case')||'';tk=tokParse(q.get('tk'));tside=q.get('side')==='B'?1:0;
   const th=q.get('th');th==='light'||th==='dark'?R.dataset.theme=th:R.removeAttribute('data-theme');
   document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(th==='light'||th==='dark'?th:'auto')))}
 fromHash();addEventListener('hashchange',()=>{fromHash();render()});

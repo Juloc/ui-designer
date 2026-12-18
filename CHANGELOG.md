@@ -5,6 +5,7 @@ Versions follow SemVer. The version stands in `Directory.Build.props`.
 ## Unreleased (on dev)
 
 - Base 2.0.0.
+- Stage: "Basis" shows pages of the base's StartApp twice (Seite A and B) with token values: a panel per side lists the tokens of base's `tokens.css`, a changed value shows live in the real page (375 and 1280, light and dark), "Diff kopieren" gives the changed lines for base.
 - Stage: the real pages of every app taken new, in German: KI, To-Do, Caddy, Docker, Finanzen, Pages, Kalender, and new Dateien and Remote. The JulOS drafts are German too.
 
 ## 0.2.0-dev.1 (on dev)

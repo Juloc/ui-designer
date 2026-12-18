@@ -306,3 +306,28 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .cmpcase{display:inline-flex;align-items:center;gap:8px;max-width:100%}
 .cmpcase .cmpw{margin:0;white-space:nowrap}
 .cmpwait{color:var(--ink2);font-size:13px}
+/* token mode of the comparison view: one panel per side, the list of tokens of the capture's tokens.css */
+.tokp{width:100%;font-size:13px;color:var(--ink)}
+.tokp>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;padding:0 4px;font-weight:600}
+.tokp>summary:focus-visible,.tokg>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tokbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.tokq,.tokv{height:32px;min-width:0;border-radius:12px;border:0;background:var(--card-solid);color:var(--ink);padding:0 10px;font:inherit}
+.tokq{flex:1 1 140px}
+.tokq:focus-visible,.tokv:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.tokv[aria-invalid="true"]{outline:3px solid var(--warn)}
+.toklist{max-height:min(46vh,420px);overflow:auto;border-radius:16px;background:var(--soft);padding:4px 8px}
+.tokg>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;font-weight:600}
+.tokrow{display:grid;grid-template-columns:minmax(0,9.5em) 18px minmax(0,1fr) 24px;align-items:center;gap:6px;padding:2px 0}
+.tokrow[hidden]{display:none}
+.tokn{font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tokc{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--soft)}
+.tokv{width:100%;height:28px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.tokx{visibility:hidden;width:24px;height:24px;border-radius:12px;color:var(--ink2);font-size:15px;line-height:1}
+.tokrow.chg .tokx{visibility:visible}
+.tokrow.chg .tokn{color:var(--ink);font-weight:700}
+.tokrow.chg .tokn::before{content:"\25CF\00a0"}   /* a changed value reads without colour: a dot and bold */
+/* the panels sit in a dock at the bottom of the window (sticky), so both frames stay in view while a value is edited */
+.tokdock{position:sticky;bottom:0;z-index:5;display:flex;gap:16px;align-items:flex-start;padding:6px 0 8px;background:var(--card-solid);border-radius:20px 20px 0 0;box-shadow:var(--sh)}
+.tokdock .tokp{flex:1 1 0;min-width:0;padding:0 12px}
+.tokdock .toklist{max-height:min(28vh,240px)}
+@media (max-width:699px){.tokdock{display:block}}

@@ -7,6 +7,11 @@ Slice 2+3 is done; the JulOS live pages are the one piece left before release 0.
 - 0.2.0-dev.1 on `dev` and on the server: base 2.0.0-dev.68, store entry `store/install.json`, image built on `-dev.N` tags too, the stage on the phone with a compact header (one swipeable row for apps and one for pages), the chosen app stays marked and is kept in the address, old variants removed (docker-v1, docker-v2, julos-shell, kit15).
 - The server stack was updated with a database dump beside the compose file and a "way back" line to 0.1.3.
 
+## Token variants (branch `feat/token-variants`, not merged)
+
+- Stage app "Basis": six pages of the base's StartApp (capture of base `feat/look-3d` 3a4fadb0, throwaway data) twice, Seite A / B, each with its own `:root{--token:value}` sheet; token panel per side from the capture's `tokens.css`, live, "Diff kopieren". How: `docs/HOW.md` (Token variants). Not checked: the clipboard in a real browser tab, a real phone, a side B on a phone below 700 px (only side A shows there).
+- What base would need: see the report of this slice (a token sheet needs no hook; a hook would only remove the `:root` specificity limit).
+
 ## Open
 
 - Comparison view (branch `claude/compare`, not merged): stage button "Vergleichen" for Finanzen, two frames with Original / 1 Dezent / 2 Mehr Farbe from the one file `designer/src/compare/variants.css`, state in the hash, notices from `provenance.json`; serve it with `scripts/compare-serve.sh` (edit the css, reload, no build). Finanzen Start recaptured from finance `origin/dev` (3e87cd1) into `live/finance-start/`; the other Finanzen pages are still the older capture (commit unknown). Only Finanzen, only these two variants; JulOS and the catalogue are not part of it. See `docs/HOW.md`.
