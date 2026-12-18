@@ -2,6 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## 0.2.0-dev.4 (on dev)
+
+- Stage: "Basis" taken new from base feat/look-pages 17b0fbb9 (table header sits right and sticks).
+
 ## 0.2.0-dev.3 (on dev)
 
 - Stage: "Basis" shows the base's new look (branch feat/look-pages, 557dc033, kit 2.0.1-dev.66): taken new, with two more pages, Konto and Darstellung.

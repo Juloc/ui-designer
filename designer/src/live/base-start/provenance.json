@@ -2,17 +2,17 @@
  "app": "base-start",
  "route": "/overview",
  "page": "overview.html",
- "appCommit": "557dc033",
+ "appCommit": "17b0fbb9",
  "branch": "feat/look-pages",
  "kitVersion": "2.0.1-dev.66",
  "files": {
   "assets/app.css": "0e5cda651660acf9c5a46e35273507ec5bff9b567bbef0c6b4bdce57c965f278",
-  "assets/kit.css": "0fd2fcf247b4b2dd33b3cffa8694c47a0c6f42264f9c04e8f31c4fa01e101218",
+  "assets/kit.css": "00199f7ae35c63f516752996f85deb68188df1909d319f31bf4c7fef11565497",
   "assets/p/ItemsPage.css": "984e5f73bba2ae176053aac88bca2797e2cae71b33147c1239f1a1d09a0237df",
   "assets/swatches.css": "04d9cd17011e28198b4d8c6b5c9cdda7cf2d0eb1d22cc378ebd6c8645d04b56a",
   "assets/tokens.css": "6dd511c57b6e3b7c6ce7ff88f88ad035dffd8186b866b008629cc813ee00ea1b"
  },
  "dataCase": "Wegwerf-Beispieldaten des Walkthrough-Seeds der App",
- "capturedAt": "2026-12-18T23:19Z",
+ "capturedAt": "2026-12-18T23:34Z",
  "note": "Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."
 }
