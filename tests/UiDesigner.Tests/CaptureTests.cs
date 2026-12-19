@@ -33,7 +33,9 @@ public sealed class CaptureTests : IDisposable
     {
         var store = Store();
         Assert.Null(store.Find("live/base-start/overview.html"));
+        Assert.False(store.HasCurrent);
         Assert.Null(store.Install(Zip()));
+        Assert.True(store.HasCurrent);
         Assert.NotNull(store.Find("live/base-start/overview.html"));
         Assert.NotNull(store.Find("live/base-start/assets/app.css"));
         Assert.Equal("abc1234", store.Info()?.Commit);

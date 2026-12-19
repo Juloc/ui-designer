@@ -35,6 +35,9 @@ public sealed class CaptureStore(string root)
         return file.Exists ? file : null;
     }
 
+    /// <summary>Whether a whole capture is installed (its <c>provenance.json</c> is there).</summary>
+    public bool HasCurrent => File.Exists(Path.Combine(Current, "provenance.json"));
+
     /// <summary>What the newest capture says about itself (branch, commit, time), or null when there is none.</summary>
     public CaptureInfo? Info()
     {

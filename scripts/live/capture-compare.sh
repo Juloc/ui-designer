@@ -3,15 +3,20 @@
 # Captures pages of ONE app for the comparison view into designer/src/live/<key>/ (own assets, own provenance.json), from a clean export of the repo's origin/dev
 # (git archive: the local checkout is never used or changed) with throwaway data. Temporary folders first; a failed capture leaves the existing folder alone.
 # CAP_BRANCH=<branch> captures from origin/<branch> instead of origin/dev (the base's StartApp on a look branch: CAP_BRANCH=feat/look-3d CAP_SEED=samples/StartApp/walkthrough-seed.sql).
+# CI (the workflow capture-base.yml, "Neu einlesen" in the app): CAP_SRC=<folder already checked out> CAP_COMMIT=<short commit> CAP_DEST=<folder for the result>: no git export, and the result goes to CAP_DEST
+# instead of designer/src/live/<key>. Same checks, same provenance.json.
 # Example (JulOS desk, window mode): capture-compare.sh julos-desk julos capture.sh src/JulOS "desk=/ windows=/?open=/hosts"
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); projects=${PROJECTS:-$HOME/projects}
 branch=${CAP_BRANCH:-dev}; key=$1; dir=$2; script=$3; project=$4; pages=$5; seedname=${6:--}; aftername=${7:-}
-while [ "$(awk '{print int($1)}' /proc/loadavg)" -gt 10 ]; do echo "load $(cut -d' ' -f1 /proc/loadavg), waiting"; sleep 120; done
+while [ -z "${CAP_SRC:-}" ] && [ "$(awk '{print int($1)}' /proc/loadavg)" -gt 10 ]; do echo "load $(cut -d' ' -f1 /proc/loadavg), waiting"; sleep 120; done
 src=$(mktemp -d /tmp/uidcmp-src.XXXXXX); out=$(mktemp -d /tmp/uidcmp-out.XXXXXX); dest=$(mktemp -d /tmp/uidcmp-dest.XXXXXX); ok=1
 trap 'rm -rf "$src" "$out" "$out.log" "$dest"' EXIT
-{ git -C "$projects/$dir" fetch -q origin "$branch" && git -C "$projects/$dir" archive "origin/$branch" | tar -x -C "$src"; } || { echo "export failed"; exit 2; }
-commit=$(git -C "$projects/$dir" rev-parse --short "origin/$branch")
+if [ -n "${CAP_SRC:-}" ]; then cp -a "$CAP_SRC/." "$src/"; commit=${CAP_COMMIT:-unknown}
+else
+  { git -C "$projects/$dir" fetch -q origin "$branch" && git -C "$projects/$dir" archive "origin/$branch" | tar -x -C "$src"; } || { echo "export failed"; exit 2; }
+  commit=$(git -C "$projects/$dir" rev-parse --short "origin/$branch")
+fi
 seed=""; [ "$seedname" = - ] || seed="$here/seeds/$seedname"
 [ -z "$aftername" ] || export CAP_AFTER="$here/seeds/$aftername"
 export CAP_PROJECT=""; [ "$project" = - ] || CAP_PROJECT=$project
@@ -48,5 +53,5 @@ json.dump({'app':key,'route':first.split('=',1)[1],'page':first.split('=',1)[0]+
  'note':"Captured with scripts/live/capture-compare.sh from a clean export of the app's origin/dev (commit above) with throwaway data. The capture does not record the kit VERSION; unknown stays null."},open(d+'/provenance.json','w'),indent=1,ensure_ascii=False)
 PY
 fi
-if [ $ok = 1 ]; then rm -rf "$repo/designer/src/live/$key"; cp -r "$dest" "$repo/designer/src/live/$key"; echo "ok $key ($commit)"
+if [ $ok = 1 ]; then target=${CAP_DEST:-$repo/designer/src/live/$key}; rm -rf "$target"; cp -r "$dest" "$target"; echo "ok $key ($commit)"
 else echo "failed $key; existing folder left alone"; grep -E 'ERROR|FAIL' "$out.log" | head -5 | sed 's/^/   ! /'; tail -8 "$out.log" | sed 's/^/   | /'; exit 1; fi

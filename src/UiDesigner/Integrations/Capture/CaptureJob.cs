@@ -23,7 +23,7 @@ public sealed record CaptureStatus(string State, string? Step, string? Branch, s
 /// The one capture job. Steps: <c>start</c> (ask the workflow), <c>wait</c> (it builds the base's StartApp on a throwaway database and takes the pages), <c>download</c>, <c>install</c>. A second press while one runs is refused.
 /// The old capture stays until the new one is installed whole; a failed job leaves it alone (CaptureStore.Install).
 /// </summary>
-public sealed class CaptureJob(CaptureStore store, ICaptureSource source, Func<TimeSpan, CancellationToken, Task>? delay = null, TimeSpan? poll = null, TimeSpan? limit = null)
+public sealed class CaptureJob(CaptureStore store, ICaptureSource source, Func<TimeSpan, CancellationToken, Task>? delay = null, TimeSpan? poll = null, TimeSpan? limit = null, TimeProvider? clock = null)
 {
     private readonly object _lock = new();
     private readonly Func<TimeSpan, CancellationToken, Task> _delay = delay ?? Task.Delay;
@@ -46,7 +46,7 @@ public sealed class CaptureJob(CaptureStore store, ICaptureSource source, Func<T
         lock (_lock)
         {
             if (_state == "running") return "capture.busy";
-            _state = "running"; _step = "start"; _branch = branch; _error = null; _started = DateTimeOffset.UtcNow;
+            _state = "running"; _step = "start"; _branch = branch; _error = null; _started = (clock ?? TimeProvider.System).GetUtcNow();
             _running = Task.Run(() => RunAsync(branch));
         }
         return null;

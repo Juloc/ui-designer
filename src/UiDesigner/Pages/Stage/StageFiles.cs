@@ -59,7 +59,9 @@ public static class StageFiles
         }
         if (!scope.Allows(Permission)) { await HttpErrors.WriteAsync(ctx, Error.Forbidden()); return; }
 
-        var file = ctx.RequestServices.GetService<UiDesigner.Capture.CaptureStore>()?.Find(relative) ?? Find(root, relative);   // the newest capture in the data volume first, then the image's own copy
+        // the capture of "Basis" is one whole folder: the newest one in the data volume when there is one (its own pages and assets, never mixed with the image's), else the image's own copy
+        var captures = ctx.RequestServices.GetService<UiDesigner.Capture.CaptureStore>();
+        var file = captures is not null && relative.StartsWith(UiDesigner.Capture.CaptureStore.Prefix, StringComparison.Ordinal) && captures.HasCurrent ? captures.Find(relative) : Find(root, relative);
         if (file is null) { await HttpErrors.WriteAsync(ctx, Error.NotFound()); return; }
         var response = ctx.Response;
         response.Headers.ContentSecurityPolicy = Csp;
