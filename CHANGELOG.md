@@ -2,6 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## 0.2.0-dev.6 (on dev)
+
+- Same as dev.5 with the stage site rebuilt (the dev.5 build failed on a stale designer/site).
+
 ## 0.2.0-dev.5 (on dev)
 
 - Stage: "Basis" taken new from base feat/look-pages ea001077 (phone bar sized like the approved mockup). New in the comparison view: owner-pickable variants per side for table rows (1 Ruhige Liste, 2 Karten-Zeilen, 3 Eingelassen) and charts (1 Kräftig 3D, 2 Kräftig flach, 3 Ton in Ton), `designer/src/compare/base-variants.css`.
