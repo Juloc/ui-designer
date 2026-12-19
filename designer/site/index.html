@@ -1197,6 +1197,19 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .tokdock .tokp{flex:1 1 0;min-width:0;padding:0 12px}
 .tokdock .toklist{max-height:min(28vh,240px)}
 @media (max-width:699px){.tokdock{display:block}}
+
+/* "Neu einlesen" (Basis): the server's own capture, branch field, live steps */
+.recap{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:12px;background:var(--soft);font-size:13px}
+.recaprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.recapnow{color:var(--ink2);overflow-wrap:anywhere}
+.recapin{height:32px;min-width:0;flex:1 1 180px;max-width:320px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card-solid);color:inherit;font:inherit}
+.recapin:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cmpbtn:disabled{opacity:.5;cursor:default}
+.recapsteps{margin:0;padding-left:20px;color:var(--ink2)}
+.recapsteps .now{font-weight:600;color:inherit}
+.recapsteps .done::marker{content:"\2713  "}
+.recapmsg{margin:0;min-height:1em}
+.recapmsg.bad{font-weight:600}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute">
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
@@ -1561,6 +1574,39 @@ async function caseCheck(c){
   return lost.length?{s:'aborted',why:'Import abgebrochen: Dateien fehlen ('+lost.sort().join(', ')+')'}:{s:'ok'}}
 const caseTag={open:'offen',missing:'Datei fehlt',aborted:'abgebrochen'};
 let cmpTok=0, cmpFocus='';
+// "Neu einlesen" (Basis): the server starts a capture of a base branch on GitHub Actions and keeps the result in its data volume; the stage serves the newest one. Live status, the old capture stays until the new one is whole.
+const RECAP_STEPS=[['start','Start bei GitHub'],['wait','Die Basis wird gebaut und aufgenommen (etwa 2 bis 4 Minuten)'],['download','Aufnahme laden'],['install','Aufnahme prüfen und einsetzen']];
+const RECAP_ERR={'capture.busy':'Es läuft schon eine Aufnahme.','capture.no_token':'Zuerst das GitHub-Token eintragen.','capture.bad_branch':'Dieser Zweigname ist nicht erlaubt.','capture.bad_token':'Das ist kein GitHub-Token.','capture.token_refused':'GitHub hat das Token abgelehnt (Repository und Rechte Actions lesen und schreiben prüfen).','capture.start_failed':'Die Aufnahme konnte bei GitHub nicht gestartet werden.','capture.run_failed':'Die Aufnahme bei GitHub ist fehlgeschlagen (gibt es den Zweig?). Die alte Aufnahme bleibt.','capture.no_artifact':'GitHub hat keine Aufnahme geliefert. Die alte bleibt.','capture.timeout':'Die Aufnahme hat zu lange gedauert. Die alte bleibt.','capture.unreachable':'GitHub ist nicht erreichbar.','capture.bad_zip':'Die Aufnahme ist unlesbar. Die alte bleibt.','capture.too_big':'Die Aufnahme ist zu groß. Die alte bleibt.','capture.incomplete':'Die Aufnahme ist unvollständig. Die alte bleibt.','forbidden':'Das darf nur ein Administrator.','auth.none':'Bitte neu anmelden.'};
+let recapBranch='dev',recapTimer=0,recapPrev='',recapMsg='';
+async function recapCall(method,path,body){try{const r=await fetch('/api/v1/capture'+path,{method,cache:'no-store',headers:{'X-Base':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,j}}catch(e){return {ok:false,j:{error:'capture.unreachable'}}}}
+function recapDraw(box,s){
+  if(!box.isConnected)return;
+  const run=s&&s.state==='running',cur=s&&s.current;
+  const when=cur&&cur.at?cur.at.replace('T',' ').replace('Z',' UTC'):'';
+  const stand=cur?'Aufnahme: '+esc(cur.branch||'?')+' · '+esc(cur.commit||'?')+(when?' · '+esc(when):'')+' (aus dem Datenvolumen)':'Aufnahme: die im Image (ohne neu einlesen)';
+  let h='<div class="recaprow"><span class="recapnow">'+stand+'</span></div>';
+  h+='<form class="recaprow" id="recapf"><label class="cmpw" for="recapb">Basis-Zweig</label><input id="recapb" class="recapin" value="'+esc(recapBranch)+'" maxlength="100" spellcheck="false" autocapitalize="off" autocomplete="off"'+(run?' disabled':'')+'><button class="cmpbtn" type="submit"'+(run||!s?' disabled':'')+'>Neu einlesen</button></form>';
+  if(s&&!s.tokenSet)h+='<form class="recaprow" id="recapt"><label class="cmpw" for="recaptok">GitHub-Token (einmalig, nur Administrator)</label><input id="recaptok" class="recapin" type="password" autocomplete="off" spellcheck="false" maxlength="255"><button class="cmpbtn" type="submit">Token speichern</button></form>';
+  if(run){const at=RECAP_STEPS.findIndex(x=>x[0]===s.step);
+    h+='<ol class="recapsteps" aria-label="Fortschritt">'+RECAP_STEPS.map((x,i)=>'<li'+(i<at?' class="done"':i===at?' class="now" aria-current="step"':'')+'>'+x[1]+'</li>').join('')+'</ol><p class="cmpw" id="recapel"></p>'}
+  const err=s&&s.state==='failed'?(RECAP_ERR[s.error]||'Die Aufnahme ist fehlgeschlagen.'):'';
+  h+='<p class="recapmsg'+(err||recapMsg.startsWith('!')?' bad':'')+'" role="status">'+esc(err||recapMsg.replace(/^!/,''))+'</p>';
+  box.innerHTML=h;
+  const el=box.querySelector('#recapel');if(el&&s.started){const t0=Date.parse(s.started),tick=()=>{if(el.isConnected)el.textContent='Läuft seit '+Math.max(0,Math.round((Date.now()-t0)/1000))+' s'};tick();setTimeout(function f(){if(el.isConnected){tick();setTimeout(f,1000)}},1000)}
+  box.querySelector('#recapb').addEventListener('input',e=>{recapBranch=e.target.value});
+  box.querySelector('#recapf').addEventListener('submit',async e=>{e.preventDefault();recapMsg='';const r=await recapCall('POST','',{branch:recapBranch.trim()||'dev'});
+    if(!r.ok)recapMsg='!'+(RECAP_ERR[r.j&&r.j.error]||'Das hat nicht geklappt.');recapLoad(box)});
+  const tf=box.querySelector('#recapt');if(tf)tf.addEventListener('submit',async e=>{e.preventDefault();const t=box.querySelector('#recaptok').value.trim();
+    const r=await recapCall('PUT','/token',{token:t});recapMsg=r.ok?'Token gespeichert.':'!'+(RECAP_ERR[r.j&&r.j.error]||'Das hat nicht geklappt.');recapLoad(box)});
+}
+async function recapLoad(box){
+  clearTimeout(recapTimer);const r=await recapCall('GET','');if(!box.isConnected)return;
+  if(!r.ok){box.innerHTML='<p class="recapmsg bad" role="status">'+esc(RECAP_ERR[r.j&&r.j.error]||'Der Stand der Aufnahme ist nicht lesbar.')+'</p>';return}
+  const s=r.j;
+  if(recapPrev==='running'&&s.state==='done'){recapMsg='Fertig: die neue Aufnahme ist eingesetzt.';recapPrev=s.state;render();return}   // render() draws the frames again, now from the new capture, and the panel anew
+  recapPrev=s.state;recapDraw(box,s);
+  if(s.state==='running')recapTimer=setTimeout(()=>recapLoad(box),3000)}
+
 async function renderCompare(p){
   const tok=++cmpTok;let skips=[],csrcNow=p.src;
   if(p.cases){
@@ -1579,8 +1625,9 @@ async function renderCompare(p){
     '<div class="'+(dev==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(csrcNow)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
   const cases=p.cases?'<div class="cmpcase"><span class="cmpw" id="ccl">'+esc(p.casesLabel||'Datenfall')+'</span><div class="sw2" id="ccase" role="group" aria-labelledby="ccl">'+p.cases.map((c,i)=>{const r=skips.find(x=>x[0]===c);
     return '<button data-c="'+esc(c.key)+'" aria-pressed="'+(c.key===cs)+'"'+(r?' disabled title="'+esc(r[1].why)+'"':'')+'>'+esc(c.label)+(r?' ('+caseTag[r[1].s]+')':'')+'</button>'}).join('')+'</div></div>':'';
-  st.innerHTML='<div class="cmp"><div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+(tm&&one?'<div class="sw2" id="tside" role="group" aria-label="Seite">'+[0,1].map(i=>'<button data-s="'+i+'" aria-pressed="'+(tside===i)+'">Seite '+sl(i)+'</button>').join('')+'</div>':'')+cases+
+  st.innerHTML='<div class="cmp">'+(tm?'<div class="recap" id="recap" aria-label="Neu einlesen"></div>':'')+'<div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+(tm&&one?'<div class="sw2" id="tside" role="group" aria-label="Seite">'+[0,1].map(i=>'<button data-s="'+i+'" aria-pressed="'+(tside===i)+'">Seite '+sl(i)+'</button>').join('')+'</div>':'')+cases+
     '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+sides.map(col).join('')+'</div>'+(tm?'<div class="tokdock">'+sides.map(i=>'<details class="tokp" data-i="'+i+'"><summary>Seite '+sl(i)+': Token <b class="tkn"></b></summary><p class="cmpw">Tokens werden gelesen …</p></details>').join('')+'</div>':'')+'</div>';
+  if(tm){const rb=st.querySelector('#recap');if(rb)recapLoad(rb)}
   st.querySelector('.cmpbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
     if(b.dataset.s){tside=+b.dataset.s;render();const nb=document.querySelector('#tside [data-s="'+tside+'"]');if(nb)nb.focus()}
     else if(b.dataset.d){cdev=b.dataset.d;render();const nb=document.querySelector('#cdev [data-d="'+cdev+'"]');if(nb)nb.focus()}
