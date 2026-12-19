@@ -2,7 +2,14 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
-## 0.2.0-dev.8 (on dev)
+## 0.2.0-dev.9 (on dev)
+
+- Stage made simple (owner, 19 Dec): row 1 holds only the apps and the tab "Alle Elemente" (the catalogue of the kit examples). Row 2: the page chips of the app, **Neu | Beide | Alt**, **Handy | Computer**, **Hell | Dunkel** and a menu "Mehr". One status line says what is shown ("Neu: feat/look-pages · Stand ea00107 · vor 3 Min"). The choice stays in the address and in this browser.
+- "Neu" is the newest capture, "Alt" the capture the image carries (shown only on Basis and only when it is another commit than the newest one), "Beide" side by side (stacked on a phone) and scrolling together. The server gives the image copy under `/live-image/` (behind the session like `/live/`).
+- "Mehr" holds: Stand and "Zweig wählen" with "Neu einlesen", the GitHub token field, "Varianten prüfen" (the old comparison view with variants, tables, charts, tokens; "Varianten beenden" leaves it) and the colour.
+- The "Elemente" page is no longer a tab (`#els` still opens it).
+
+## 0.2.0-dev.8
 
 - Stage: the bare address of the stage opens where this browser was last (app, page, view; kept in `localStorage`), the first time on "Basis". The address stays short.
 - The new state comes by itself: the app looks every two minutes at the head of the base branch of the newest capture (`dev` when there is none) with the stored token and starts a capture when the head differs from the capture's commit (one job at a time, a failed head is not tried again until it moves). The stage shows "Neuer Stand wird geladen ..." meanwhile and draws the frames again when it is in. The button stays as the manual way.

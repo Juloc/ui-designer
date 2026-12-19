@@ -17,6 +17,7 @@ public class StageTests
     [InlineData(LivePage)]
     [InlineData("/live/todo/assets/missing.css")]
     [InlineData("/compare/variants.css")]
+    [InlineData("/live-image/base-start/overview.html")]
     public async Task Nothing_of_the_designer_is_public(string path)
     {
         await using var kit = await AppKit.StartAsync();
@@ -27,6 +28,17 @@ public class StageTests
         Assert.True(response.StatusCode is HttpStatusCode.SeeOther or HttpStatusCode.Unauthorized, $"{path}: {(int)response.StatusCode}");
         Assert.DoesNotContain("liveframe", await response.Content.ReadAsStringAsync());
         if (path == "/") Assert.Equal("/sign-in?next=%2F", response.Headers.Location?.OriginalString);
+    }
+
+    [Fact]
+    public async Task The_image_copy_of_a_capture_is_served_under_live_image_to_a_signed_in_person_only()
+    {
+        await using var kit = await AppKit.StartAsync();
+        var member = await kit.AddPersonAsync("Test Member", "member");
+        var page = await kit.Client.SendAsync(kit.Get("/live-image/todo/home.html", member.Token));
+        Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await kit.Client.SendAsync(kit.Get("/live-image/todo/nothing.html", member.Token))).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await kit.Client.SendAsync(kit.Get("/live-image/a/..%2f..%2findex.html", member.Token))).StatusCode);
     }
 
     [Fact]

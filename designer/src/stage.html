@@ -2,24 +2,32 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>/*CSS*/</style>
 <!--SYMS-->
-<header class="bar0"><div class="in">
-  <h1><b>Family</b> Design</h1>
-  <div class="sw2" id="apps" role="group" aria-label="App"><button data-a="els" aria-pressed="true">Elemente</button><span id="appbtns" style="display:contents"></span></div>
-  <span class="sp0"></span>
-  <div class="sw2" id="view" role="group" aria-label="Ansicht"><button data-v="both" aria-pressed="true">Beide</button><button data-v="phone">Handy</button><button data-v="desk">Computer</button></div>
-  <div class="cwrap"><button class="cbtn" id="cbtn" aria-label="Farbe wählen" aria-expanded="false"></button><div class="pop" id="pop" hidden><div class="grid0" id="favs"></div><label class="own">Eigene Farbe <input type="color" id="pick" value="#7c5ce6"></label><button class="reset own" id="creset">Zurück zu Lavendel</button></div></div>
-  <div class="sw2" id="theme" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="auto" aria-pressed="true">Auto</button><button data-t="dark">Dunkel</button></div>
+<header class="bar0"><h1 class="vh">Family Design</h1><div class="in">
+  <div class="sw2 apptabs" id="apps" role="group" aria-label="App"><span id="appbtns" style="display:contents"></span></div>
 </div>
-<div class="tabs" id="tabs"></div></header>
+<div class="bar1" id="bar1">
+  <div class="tabs" id="tabs" role="group" aria-label="Seite"></div>
+  <div class="sw2" id="ver" role="group" aria-label="Version" hidden><button data-k="new" aria-pressed="true">Neu</button><button data-k="both" aria-pressed="false">Beide</button><button data-k="old" aria-pressed="false">Alt</button></div>
+  <div class="sw2" id="view" role="group" aria-label="Gerät"><button data-v="phone">Handy</button><button data-v="desk" aria-pressed="true">Computer</button></div>
+  <div class="sw2" id="theme" role="group" aria-label="Design"><button data-t="light">Hell</button><button data-t="dark">Dunkel</button></div>
+  <div class="mwrap"><button class="mbtn" id="morebtn" aria-haspopup="true" aria-expanded="false" aria-controls="pop"><span aria-hidden="true">&#8942;</span> Mehr</button>
+    <div class="pop" id="pop" hidden role="region" aria-label="Mehr">
+      <div class="msec" id="recapsec" hidden><p class="mh">Stand und Zweig</p><div class="recap" id="recap" aria-label="Neu einlesen"></div></div>
+      <div class="msec" id="varsec" hidden><p class="mh">Varianten</p><button class="cmpbtn" id="varbtn" aria-pressed="false">Varianten prüfen</button></div>
+      <div class="msec"><p class="mh">Farbe</p><div class="grid0" id="favs"></div><label class="own">Eigene Farbe <input type="color" id="pick" value="#7c5ce6"></label><button class="reset own" id="creset">Zurück zu Lavendel</button></div>
+    </div></div>
+</div>
+<p class="status" id="status" role="status"></p></header>
 <main class="stage" id="stage" data-view="both"><noscript><p class="plabel">Die Bühne braucht JavaScript.</p></noscript></main>
 <script>
 const APPS=/*APPS*/;const PAGES={};Object.entries(APPS).forEach(([k,v])=>PAGES[k]=v.pages);
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}   // text and attribute values from the json go through this before innerHTML
 document.getElementById("appbtns").innerHTML=Object.entries(APPS).map(([k,v])=>'<button data-a="'+esc(k)+'">'+esc(v.name)+'</button>').join("");
 const R=document.documentElement, st=document.getElementById('stage'), tabs=document.getElementById('tabs');
-let app='els', page=0;
+let app='els', page=0, ver='new', altOK=false, provNew=null, provOld=null;
+const narrow=matchMedia('(max-width:699px)');const defDev=()=>narrow.matches?'phone':'desk';let dev=defDev();   // dev: Handy or Computer; ver: Neu, Beide, Alt (Alt only when the image holds an older capture than the newest one)
 let bv={rw:['o','o'],ch:['o','o']};   // Basis: the table-row variant and the chart variant of side A and B ('o' original, '1' to '3'; compare/base-variants.css)
-let cmp=false, cv=['1','2'], cdev='desk', cs='', tk=[{},{}], tside=0;   // tside: which side shows below 700 px in token mode   // the comparison view: on/off, the variant of each frame ('o' original, '1', '2'), the one device of both frames
+let cmp=false, cv=['1','2'], cs='', tk=[{},{}], tside=0;   // tside: which side shows below 700 px in token mode   // the comparison view: on/off, the variant of each frame ('o' original, '1', '2'), the one device of both frames
 const ELS=/*ELS*/;
 function side(a,name){const A=APPS[a];const items=A.side||[];const act=(A.pages.find(p=>p.name===name)||{}).nav||name;
   return '<aside class="side"><div class="brand"><span class="btile"><svg class="ic sm"><use href="#'+esc(A.icon||'spark')+'"/></svg></span><b>'+esc(A.brand||A.name)+'</b></div>'+
@@ -31,38 +39,70 @@ function desk(p){
   return bg+'<div class="scrimd"></div><div class="dlg">'+p.body+'</div>'}
 function syncApp(){document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===app))}
 // the address keeps the whole state: #app/page?cmp=1,2&dev=desk&case=negative&th=dark (cmp only in the comparison; th only when light or dark is chosen). An old link '#app/page' still works.
-function saveHash(){const q=[];if(cmpOn()){q.push('cmp='+cv.join(','),'dev='+cdev);const c=PAGES[app][page].cases;if(c&&cs&&cs!==c[0].key)q.push('case='+cs)}if(tokMode()&&(Object.keys(tk[0]).length||Object.keys(tk[1]).length))q.push('tk='+encodeURIComponent(JSON.stringify(tk)));if(tokMode()&&tside)q.push('side=B');if(tokMode()){['rw','ch'].forEach(k=>{if(bv[k].some(x=>x!=='o'))q.push(k+'='+bv[k].join(','))})}if(R.dataset.theme)q.push('th='+R.dataset.theme);
+function saveHash(){const q=[];if(cmpOn())q.push('cmp='+cv.join(','));if(dev!==defDev())q.push('dev='+dev);if(ver!=='new'&&altOK)q.push('v='+ver);if(cmpOn()){const c=PAGES[app][page].cases;if(c&&cs&&cs!==c[0].key)q.push('case='+cs)}if(tokMode()&&(Object.keys(tk[0]).length||Object.keys(tk[1]).length))q.push('tk='+encodeURIComponent(JSON.stringify(tk)));if(tokMode()&&tside)q.push('side=B');if(tokMode()){['rw','ch'].forEach(k=>{if(bv[k].some(x=>x!=='o'))q.push(k+'='+bv[k].join(','))})}if(R.dataset.theme)q.push('th='+R.dataset.theme);
   const hs='#'+app+(page?'/'+page:'')+(q.length?'?'+q.join('&'):'');history.replaceState(null,'',hs);try{localStorage.setItem('uid-last',hs)}catch(e){}}   // the last place is kept in this browser: the bare address opens there
 function canCmp(A,p){return !!A&&!!A.compare&&!!p&&p.kind==='live'&&(A.compare!=='pages'||p.compare===true)}   // app "compare": true = every live page; "pages" = only pages with "compare": true
 function cmpOn(){const p=(PAGES[app]||[])[page];return cmp&&app!=='els'&&canCmp(APPS[app],p)}
 function render(){
   syncApp();saveHash();
-  tabs.innerHTML='';document.getElementById('view').hidden=(app==='els');
+  tabs.innerHTML='';st.dataset.view=dev;
+  const els=app==='els',pgc=!els&&PAGES[app]?PAGES[app][page]:null;
+  document.getElementById('view').hidden=els||(narrow.matches&&cmpOn());document.getElementById('tabs').hidden=els;
+  document.getElementById('ver').hidden=els||cmpOn()||!(app==='base'&&altOK);syncVer();
+  document.getElementById('recapsec').hidden=app!=='base';document.getElementById('varsec').hidden=els||!canCmp(APPS[app],pgc);
+  document.getElementById('varbtn').setAttribute('aria-pressed',cmpOn());
+  if(app==='base'){const rb=document.getElementById('recap');if(rb)recapLoad(rb)}
+  statusLine();loadProv();
   if(app==='els'){st.innerHTML='<div style="width:100%">'+ELS+'</div>';st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));return}
   if(!PAGES[app]){console.warn('no pages for',app);app=Object.keys(PAGES)[0];page=0}
   PAGES[app].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',i===page);b.onclick=()=>{page=i;render()};tabs.appendChild(b)});
-  {const A=APPS[app],pg=PAGES[app][page];if(canCmp(A,pg)){const b=document.createElement('button');b.id='cmpbtn';b.textContent='Vergleichen';b.setAttribute('aria-pressed',cmp);b.setAttribute('aria-label','Vergleichen: zwei Varianten nebeneinander');
-    b.onclick=()=>{cmp=!cmp;render();const nb=document.getElementById('cmpbtn');if(nb)nb.focus()};tabs.appendChild(b)}}
   const cur=tabs.children[page];if(cur)tabs.scrollLeft=cur.offsetLeft-(tabs.clientWidth-cur.offsetWidth)/2;
   const ap=document.querySelector('#apps [aria-pressed=true]');if(ap){const a=document.getElementById('apps');a.scrollLeft=ap.offsetLeft-(a.clientWidth-ap.offsetWidth)/2}
   const p=PAGES[app][page];
   if(cmpOn()){renderCompare(p);return}
-  if(p.kind==='live'){const fx=APPS[app].accent?' · feste Farbe':'';
-    st.innerHTML='<div class="pcol"><p class="plabel">Handy · live'+fx+'</p><div class="phone livep"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Handy)"></iframe></div></div><div class="dcol"><p class="plabel">Computer · live'+fx+'</p><div class="lwrap"><iframe class="liveframe" src="'+esc(p.src)+'" title="'+esc(p.name)+' (Computer)"></iframe></div></div>';
-    st.querySelectorAll('iframe.liveframe').forEach(f=>{f.addEventListener('load',()=>liveHook(f));liveApply(f)});fit();return}
+  if(p.kind==='live'){const vs=versions(),one=vs.length===1;
+    st.innerHTML='<div class="vcols">'+vs.map(v=>{const fr='<iframe class="liveframe" data-v="'+v+'" src="'+esc(v==='old'?altSrc(p.src):p.src)+'" title="'+esc(p.name+' ('+(v==='old'?'Alt':'Neu')+', '+(dev==='phone'?'Handy':'Computer')+')')+'"></iframe>';
+      return '<div class="vcol">'+(one?'':'<p class="plabel">'+(v==='old'?'Alt':'Neu')+'</p>')+(dev==='phone'?'<div class="phone livep">'+fr+'</div>':'<div class="lwrap">'+fr+'</div>')+'</div>'}).join('')+'</div>';
+    st.querySelectorAll('iframe.liveframe').forEach(f=>{f.addEventListener('load',()=>{liveHook(f);syncScroll()});liveApply(f)});fit();return}
   st.innerHTML='<div class="pcol"><p class="plabel">Handy</p><div class="phone">'+p.phone+'</div></div><div class="dcol"><p class="plabel">Computer</p><div class="dwrap"><div class="dscale"><div class="dframe">'+desk(p)+'</div></div></div></div>';
   st.querySelectorAll('.mini').forEach(m=>{const t=document.createElement('span');t.className='thumb';m.prepend(t);place(m)});
   st.querySelectorAll('.rng').forEach(g=>g.style.setProperty('--p',g.value+'%'));
   st.querySelectorAll('.phone,.dframe').forEach(f=>{f.classList.remove('play');void f.offsetWidth;f.classList.add('play')});
   fit()}
 function place(m){const bs=[...m.querySelectorAll('button')];const i=Math.max(0,bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'));m.querySelector('.thumb').style.transform='translateX('+(i*100)+'%)'}
-function fit(){fitCmp();const lw=st.querySelector('.lwrap');if(lw){const vw=Math.max(900,lw.clientWidth),s=Math.min(1,lw.clientWidth/vw),f=lw.querySelector('iframe');f.style.width=vw+'px';f.style.height=(740/s)+'px';f.style.transform='scale('+s+')';return}
+function fit(){fitCmp();const lws=st.querySelectorAll('.lwrap');if(lws.length){lws.forEach(lw=>{const vw=Math.max(900,lw.clientWidth),s=Math.min(1,lw.clientWidth/vw),f=lw.querySelector('iframe'),h=Math.max(600,innerHeight-(lw.getBoundingClientRect().top+scrollY)-16);
+    lw.style.height=h+'px';f.style.width=vw+'px';f.style.height=(h/s)+'px';f.style.transform='scale('+s+')'});return}
   const w=st.querySelector('.dwrap');if(!w)return;const s=Math.min(1,w.clientWidth/1180);const d=w.querySelector('.dscale');d.style.transform='scale('+s+')';w.style.height=(740*s)+'px'}
 addEventListener('resize',fit);
 function grp(id,attr,fn){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
 grp('apps','a',a=>{app=a;page=0;render()});
-grp('view','v',v=>{st.dataset.view=v;fit()});
-grp('theme','t',t=>{t==='auto'?R.removeAttribute('data-theme'):R.dataset.theme=t;liveAll();saveHash()});
+grp('view','v',v=>{dev=v;render()});
+grp('ver','k',k=>{ver=k;render()});
+grp('theme','t',t=>{R.dataset.theme=t;liveAll();saveHash()});
+function syncTheme(){const e=R.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===e))}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',syncTheme);
+function syncVer(){const e=altOK?ver:'new';document.querySelectorAll('#ver button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===e));document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===dev))}
+function versions(){return altOK&&app==='base'?(ver==='both'?['new','old']:ver==='old'?['old']:['new']):['new']}
+function altSrc(u){return u.replace(/^live\//,'live-image/')}   // the capture the image carries (the server serves it apart from the newest one in the data volume)
+// both frames of "Beide" scroll together
+function syncScroll(){const fs=[...st.querySelectorAll('iframe.liveframe')];if(fs.length<2)return;let lock=false;
+  fs.forEach(f=>{try{if(f.contentWindow.__sync)return;f.contentWindow.__sync=1;f.contentWindow.addEventListener('scroll',()=>{if(lock)return;lock=true;const w=f.contentWindow,de=w.document.documentElement,r=de.scrollTop/Math.max(1,de.scrollHeight-w.innerHeight);
+    fs.forEach(o=>{if(o===f)return;try{const ow=o.contentWindow,od=ow.document.documentElement;ow.scrollTo(0,r*Math.max(0,od.scrollHeight-ow.innerHeight))}catch(e){}});requestAnimationFrame(()=>lock=false)},{passive:true})}catch(e){}})}
+// the one line under the tabs: what is on the screen (branch, commit, age of each capture shown)
+function ago(t){const ms=Date.now()-Date.parse(t);if(!(ms>=0))return '';const m=Math.round(ms/60000);return m<1?'gerade eben':m<60?'vor '+m+' Min':m<1440?'vor '+Math.round(m/60)+' Std':'vor '+Math.round(m/1440)+' Tagen'}
+function provText(pv){if(!pv)return 'ohne Herkunftsangabe';return [pv.branch,pv.appCommit?'Stand '+String(pv.appCommit).slice(0,7):'Stand unbekannt',pv.capturedAt?ago(pv.capturedAt):''].filter(Boolean).join(' · ')}
+function statusLine(){const el=document.getElementById('status');if(app==='els'){el.textContent='Alle Elemente des Kits';return}
+  const p=PAGES[app][page];if(app==='catalog'){el.textContent='Alle Elemente des Kits, jedes mit seiner Id';return}if(!p||p.kind!=='live'){el.textContent='Gezeichneter Entwurf, keine Aufnahme';return}
+  const vs=cmpOn()?['new']:versions(),pv={new:provNew,old:provOld};
+  el.textContent=cmpOn()?'Varianten prüfen · Neu: '+provText(provNew):vs.map(v=>(v==='old'?'Alt: ':'Neu: ')+provText(pv[v])).join('   |   ')}
+// reads the provenance of the capture shown (newest) and of the image's copy; "Alt" exists only when the image's capture is another commit than the newest one
+let provTok=0;
+async function loadProv(){const tok=++provTok,p=(PAGES[app]||[])[page];if(!p||p.kind!=='live'){provNew=provOld=null;altOK=false;return}
+  const get=async u=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}},dir=u=>u.replace(/[^/]*$/,'')+'provenance.json';
+  const n=await get(dir(p.src)),o=app==='base'?await get(dir(altSrc(p.src))):null;if(tok!==provTok)return;
+  const ok=!!(o&&n&&o.appCommit!==n.appCommit),ch=ok!==altOK;provNew=n;provOld=o;altOK=ok;
+  if(ch&&ver!=='new'){render();return}
+  document.getElementById('ver').hidden=app==='els'||cmpOn()||!altOK;syncVer();statusLine()}
 // colour: favourites of all basic colours plus a free picker; sets the accent tokens for every screen
 const FAV=[['Lavendel','#7c5ce6'],['Indigo','#4f46e5'],['Blau','#2f7fd8'],['Himmel','#0ea5e9'],['Cyan','#0891b2'],['Petrol','#0f9488'],
   ['Grün','#2b9a74'],['Limette','#65a30d'],['Gelb','#ca9a04'],['Bernstein','#d97706'],['Orange','#ea580c'],['Rot','#dc2626'],
@@ -79,13 +119,16 @@ function liveHook(f){liveApply(f);try{f.contentDocument.addEventListener('click'
   const h=a.getAttribute('href');if(h&&h.charAt(0)!=='#'&&!/\.html$/.test(h.split('?')[0]))return;e.preventDefault();
   const i=PAGES[app].findIndex(p=>p.src&&p.src.split('/').pop()===h.split('?')[0]);if(i>=0&&i!==page){page=i;render()}})}catch(x){}}
 function setAccent(hex){curHex=hex||'#7c5ce6';R.style.setProperty('--ab',curHex);liveAll()}
-const favs=document.getElementById('favs'),pop=document.getElementById('pop'),cbtn=document.getElementById('cbtn'),pick=document.getElementById('pick');
+const favs=document.getElementById('favs'),pop=document.getElementById('pop'),mbtn=document.getElementById('morebtn'),pick=document.getElementById('pick');
 FAV.forEach(([n,hx],i)=>{const b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.style.setProperty('--c',hx);b.setAttribute('aria-pressed',i===0);
   b.onclick=()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));picked=true;setAccent(hx);pick.value=hx};favs.appendChild(b)});
 pick.addEventListener('input',()=>{favs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));picked=true;setAccent(pick.value)});
 document.getElementById('creset').onclick=()=>{picked=false;setAccent('#7c5ce6');pick.value='#7c5ce6';favs.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0))};
-cbtn.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;cbtn.setAttribute('aria-expanded',!pop.hidden)};
-document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('.cwrap')){pop.hidden=true;cbtn.setAttribute('aria-expanded','false')}});
+function menu(open){pop.hidden=!open;mbtn.setAttribute('aria-expanded',open);if(open){const r=mbtn.getBoundingClientRect();pop.style.top=(r.bottom+6)+'px';pop.style.right=Math.max(12,innerWidth-r.right)+'px';pop.style.maxHeight=(innerHeight-r.bottom-18)+'px'}}
+mbtn.onclick=e=>{e.stopPropagation();menu(pop.hidden)};
+document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('.mwrap'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){menu(false);mbtn.focus()}});
+document.getElementById('varbtn').onclick=()=>{cmp=!cmp;menu(false);render()};
 const X='M7 7l10 10M17 7L7 17', V='M5 12.5l4.5 4.5L19 7.5';
 function result(btn,yes){const s=btn.closest('.sheet,.dlg');const d=s&&s.querySelector('.done');if(!d)return;d.querySelector('path').setAttribute('d',yes?V:X);
   const h=d.querySelector('h3'),p=d.querySelector('p');h.textContent=yes?h.dataset.ok:'Abgelehnt';p.textContent=yes?p.dataset.ok:'Claude Code bekommt Bescheid';
@@ -109,7 +152,6 @@ document.addEventListener('input',e=>{if(e.target.classList.contains('rng')){e.t
 const VAR=[['o','Original'],['1','1 Dezent'],['2','2 Mehr Farbe']];
 const BVAR={rw:['Tabellenzeilen',[['o','Original'],['1','1 Ruhige Liste'],['2','2 Karten-Zeilen'],['3','3 Eingelassen']]],ch:['Diagramme',[['o','Original'],['1','1 Kräftig 3D'],['2','2 Kräftig flach'],['3','3 Ton in Ton']]]};
 const TARGETS_FIN=[['Betragskarte','.hero2, .group-card'],['Seitenkopf','.page-head, .shell-head'],['App-Symbol','.btile'],['Kategorien','.cat-soft'],['Eingang','.money.in']];   // what variants.css aims at, by class; a missing one is shown
-const narrow=matchMedia('(max-width:699px)');
 narrow.addEventListener('change',()=>{if(cmpOn())render()});
 let cmpCss='', cmpNotes={}, cmpMiss=[];
 function vname(v){return (VAR.find(x=>x[0]===v)||VAR[0])[1]}
@@ -129,15 +171,15 @@ let cmpTok=0, cmpFocus='';
 // "Neu einlesen" (Basis): the server starts a capture of a base branch on GitHub Actions and keeps the result in its data volume; the stage serves the newest one. Live status, the old capture stays until the new one is whole.
 const RECAP_STEPS=[['start','Start bei GitHub'],['wait','Die Basis wird gebaut und aufgenommen (meist 1 bis 2 Minuten)'],['download','Aufnahme laden'],['install','Aufnahme prüfen und einsetzen']];
 const RECAP_ERR={'capture.busy':'Es läuft schon eine Aufnahme.','capture.no_token':'Zuerst das GitHub-Token eintragen.','capture.bad_branch':'Dieser Zweigname ist nicht erlaubt.','capture.bad_token':'Das ist kein GitHub-Token.','capture.token_refused':'GitHub hat das Token abgelehnt (Repository und Rechte Actions lesen und schreiben prüfen).','capture.start_failed':'Die Aufnahme konnte bei GitHub nicht gestartet werden.','capture.run_failed':'Die Aufnahme bei GitHub ist fehlgeschlagen (gibt es den Zweig?). Die alte Aufnahme bleibt.','capture.no_artifact':'GitHub hat keine Aufnahme geliefert. Die alte bleibt.','capture.timeout':'Die Aufnahme hat zu lange gedauert. Die alte bleibt.','capture.unreachable':'GitHub ist nicht erreichbar.','capture.bad_zip':'Die Aufnahme ist unlesbar. Die alte bleibt.','capture.too_big':'Die Aufnahme ist zu groß. Die alte bleibt.','capture.incomplete':'Die Aufnahme ist unvollständig. Die alte bleibt.','forbidden':'Das darf nur ein Administrator.','auth.none':'Bitte neu anmelden.'};
-let recapBranch='dev',recapTimer=0,recapPrev='',recapMsg='';
+let recapTouched=false,recapBranch='dev',recapTimer=0,recapPrev='',recapMsg='';
 async function recapCall(method,path,body){try{const r=await fetch('/api/v1/capture'+path,{method,cache:'no-store',headers:{'X-Base':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,j}}catch(e){return {ok:false,j:{error:'capture.unreachable'}}}}
 function recapDraw(box,s){
   if(!box.isConnected)return;
   const run=s&&s.state==='running',cur=s&&s.current;
-  const when=cur&&cur.at?cur.at.replace('T',' ').replace('Z',' UTC'):'';
-  const stand=cur?'Aufnahme: '+esc(cur.branch||'?')+' · '+esc(cur.commit||'?')+(when?' · '+esc(when):'')+' (aus dem Datenvolumen)':'Aufnahme: die im Image (ohne neu einlesen)';
+  const stand=cur?'Stand: '+esc([cur.branch||'?',String(cur.commit||'?').slice(0,7),cur.at?ago(cur.at):''].filter(Boolean).join(' · ')):'Stand: die Aufnahme im Image (noch nicht neu eingelesen)';
+  if(!recapTouched&&cur&&cur.branch)recapBranch=cur.branch;
   let h='<div class="recaprow"><span class="recapnow">'+stand+'</span></div>';
-  h+='<form class="recaprow" id="recapf"><label class="cmpw" for="recapb">Basis-Zweig</label><input id="recapb" class="recapin" value="'+esc(recapBranch)+'" maxlength="100" spellcheck="false" autocapitalize="off" autocomplete="off"'+(run?' disabled':'')+'><button class="cmpbtn" type="submit"'+(run||!s?' disabled':'')+'>Neu einlesen</button></form>';
+  h+='<form class="recaprow" id="recapf"><label class="cmpw" for="recapb">Zweig wählen</label><input id="recapb" class="recapin" value="'+esc(recapBranch)+'" maxlength="100" spellcheck="false" autocapitalize="off" autocomplete="off"'+(run?' disabled':'')+'><button class="cmpbtn" type="submit"'+(run||!s?' disabled':'')+'>Neu einlesen</button></form>';
   if(s&&!s.tokenSet)h+='<form class="recaprow" id="recapt"><label class="cmpw" for="recaptok">GitHub-Token (einmalig, nur Administrator)</label><input id="recaptok" class="recapin" type="password" autocomplete="off" spellcheck="false" maxlength="255"><button class="cmpbtn" type="submit">Token speichern</button></form>';
   if(run){const at=RECAP_STEPS.findIndex(x=>x[0]===s.step);
     h+='<ol class="recapsteps" aria-label="Fortschritt">'+RECAP_STEPS.map((x,i)=>'<li'+(i<at?' class="done"':i===at?' class="now" aria-current="step"':'')+'>'+x[1]+'</li>').join('')+'</ol><p class="cmpw" id="recapel"></p>'}
@@ -145,7 +187,7 @@ function recapDraw(box,s){
   h+='<p class="recapmsg'+(err||recapMsg.startsWith('!')?' bad':'')+'" role="status">'+esc(err||recapMsg.replace(/^!/,''))+'</p>';
   box.innerHTML=h;
   const el=box.querySelector('#recapel');if(el&&s.started){const t0=Date.parse(s.started),tick=()=>{if(el.isConnected)el.textContent='Läuft seit '+Math.max(0,Math.round((Date.now()-t0)/1000))+' s'};tick();setTimeout(function f(){if(el.isConnected){tick();setTimeout(f,1000)}},1000)}
-  box.querySelector('#recapb').addEventListener('input',e=>{recapBranch=e.target.value});
+  box.querySelector('#recapb').addEventListener('input',e=>{recapTouched=true;recapBranch=e.target.value});
   box.querySelector('#recapf').addEventListener('submit',async e=>{e.preventDefault();recapMsg='';const r=await recapCall('POST','',{branch:recapBranch.trim()||'dev'});
     if(!r.ok)recapMsg='!'+(RECAP_ERR[r.j&&r.j.error]||'Das hat nicht geklappt.');recapLoad(box)});
   const tf=box.querySelector('#recapt');if(tf)tf.addEventListener('submit',async e=>{e.preventDefault();const t=box.querySelector('#recaptok').value.trim();
@@ -170,20 +212,19 @@ async function renderCompare(p){
       if(f<0){st.innerHTML='<div class="cmp"><ul class="cmpnotes">'+skips.map(([c,r])=>'<li class="warn">Fall „'+esc(c.label)+'“ übersprungen: '+esc(r.why)+'</li>').join('')+'</ul></div>';return}
       cs=p.cases[f].key;saveHash()}
     csrcNow=p.cases.find(c=>c.key===cs).src}
-  const one=narrow.matches, dev=one?'phone':cdev, n=one?1:2, dir=csrcNow.replace(/[^/]*$/,'');cmpNotes={};cmpMiss=[];
+  const one=narrow.matches, dv=one?'phone':dev, n=one?1:2, dir=csrcNow.replace(/[^/]*$/,'');cmpNotes={};cmpMiss=[];
   const tm=tokMode(), sl=i=>i?'B':'A', sides=tm&&n===1?[tside]:[0,1].slice(0,n);
   const bsw=(k,i)=>'<div class="sw2 bvsw" data-k="'+k+'" data-i="'+i+'" role="group" aria-label="'+BVAR[k][0]+' Seite '+sl(i)+'">'+BVAR[k][1].map(([v,l])=>'<button data-v="'+v+'" aria-pressed="'+(bv[k][i]===v)+'">'+l+'</button>').join('')+'</div>';
-  const col=i=>'<div class="cmpcol">'+(tm?'<span class="cmpw">Seite '+sl(i)+'</span><span class="cmpw">Tabellenzeilen</span>'+bsw('rw',i)+'<span class="cmpw">Diagramme</span>'+bsw('ch',i):'<div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>')+(dev==='phone'?'':'<span class="cmpw" data-i="'+i+'"></span>')+
-    '<div class="'+(dev==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(csrcNow)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
+  const col=i=>'<div class="cmpcol">'+(tm?'<span class="cmpw">Seite '+sl(i)+'</span><span class="cmpw">Tabellenzeilen</span>'+bsw('rw',i)+'<span class="cmpw">Diagramme</span>'+bsw('ch',i):'<div class="sw2 cmpsw" data-i="'+i+'" role="group" aria-label="Variante '+(n>1?(i?'rechts':'links'):'')+'">'+VAR.map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(cv[i]===k)+'">'+l+'</button>').join('')+'</div>')+(dv==='phone'?'':'<span class="cmpw" data-i="'+i+'"></span>')+
+    '<div class="'+(dv==='phone'?'phone livep':'cmpdesk')+'"><iframe class="liveframe" src="'+esc(csrcNow)+'" data-i="'+i+'" title="'+esc(p.name)+' ('+(n>1?(i?'rechts':'links'):'Variante')+')"></iframe></div></div>';
   const cases=p.cases?'<div class="cmpcase"><span class="cmpw" id="ccl">'+esc(p.casesLabel||'Datenfall')+'</span><div class="sw2" id="ccase" role="group" aria-labelledby="ccl">'+p.cases.map((c,i)=>{const r=skips.find(x=>x[0]===c);
     return '<button data-c="'+esc(c.key)+'" aria-pressed="'+(c.key===cs)+'"'+(r?' disabled title="'+esc(r[1].why)+'"':'')+'>'+esc(c.label)+(r?' ('+caseTag[r[1].s]+')':'')+'</button>'}).join('')+'</div></div>':'';
-  st.innerHTML='<div class="cmp">'+(tm?'<div class="recap" id="recap" aria-label="Neu einlesen"></div>':'')+'<div class="cmpbar">'+(one?'':'<div class="sw2" id="cdev" role="group" aria-label="Gerät"><button data-d="phone" aria-pressed="'+(dev==='phone')+'">Handy</button><button data-d="desk" aria-pressed="'+(dev==='desk')+'">Computer</button></div>')+(tm&&one?'<div class="sw2" id="tside" role="group" aria-label="Seite">'+[0,1].map(i=>'<button data-s="'+i+'" aria-pressed="'+(tside===i)+'">Seite '+sl(i)+'</button>').join('')+'</div>':'')+cases+
+  st.innerHTML='<div class="cmp"><div class="cmpbar"><button class="cmpbtn" id="cmpoff">Varianten beenden</button>'+(tm&&one?'<div class="sw2" id="tside" role="group" aria-label="Seite">'+[0,1].map(i=>'<button data-s="'+i+'" aria-pressed="'+(tside===i)+'">Seite '+sl(i)+'</button>').join('')+'</div>':'')+cases+
     '<button class="cmpbtn" id="cmpcopy">Vergleich kopieren</button><span class="cmpmsg" id="cmpmsg" role="status"></span></div><ul class="cmpnotes" id="cmpnotes"></ul><div class="cmpcols">'+sides.map(col).join('')+'</div>'+(tm?'<div class="tokdock">'+sides.map(i=>'<details class="tokp" data-i="'+i+'"><summary>Seite '+sl(i)+': Token <b class="tkn"></b></summary><p class="cmpw">Tokens werden gelesen …</p></details>').join('')+'</div>':'')+'</div>';
-  if(tm){const rb=st.querySelector('#recap');if(rb)recapLoad(rb)}
   st.querySelector('.cmpbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
     if(b.dataset.s){tside=+b.dataset.s;render();const nb=document.querySelector('#tside [data-s="'+tside+'"]');if(nb)nb.focus()}
-    else if(b.dataset.d){cdev=b.dataset.d;render();const nb=document.querySelector('#cdev [data-d="'+cdev+'"]');if(nb)nb.focus()}
     else if(b.dataset.c){cs=b.dataset.c;cmpFocus=cs;render()}
+    else if(b.id==='cmpoff'){cmp=false;render()}
     else if(b.id==='cmpcopy')copyCompare()});
   skips.forEach(([c,r])=>note('case-'+c.key,'Fall „'+c.label+'“ übersprungen: '+r.why,r.s!=='open'));
   st.querySelectorAll('.cmpsw').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+g.dataset.i;cv[i]=b.dataset.v;
@@ -223,7 +264,7 @@ function copyCompare(){const A=APPS[app],p=PAGES[app][page],one=narrow.matches,v
   const lines=['Vergleich '+A.name+' · '+p.name+' ('+(p.cases&&cs?(p.cases.find(c=>c.key===cs)||p.cases[0]).src:p.src)+')',
    'Stand: '+(cmpProv?(cmpProv.appCommit?'Aufnahme '+cmpProv.appCommit:'Aufnahme · Stand unbekannt')+', Kit '+(cmpProv.kitVersion||'unbekannt'):'Herkunft fehlt'),
    'Datenfall: '+((cmpProv&&cmpProv.dataCase)||'unbekannt'),
-   'Gerät: '+(one||cdev==='phone'?'Handy 375':'Computer '+cmpVW.join(' / '))+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
+   'Gerät: '+(one||dev==='phone'?'Handy 375':'Computer '+cmpVW.join(' / '))+' · Schema: '+({light:'hell',dark:'dunkel'}[R.dataset.theme]||'auto'),
    ...(tokMode()?['Token: '+(one?[tside]:[0,1]).map(i=>'Seite '+'AB'[i]+' '+Object.keys(tk[i]).length+' geändert').join(', '),'Tabellenzeilen: '+(one?[tside]:[0,1]).map(i=>'Seite '+'AB'[i]+' '+BVAR.rw[1].find(x=>x[0]===bv.rw[i])[1]).join(', '),'Diagramme: '+(one?[tside]:[0,1]).map(i=>'Seite '+'AB'[i]+' '+BVAR.ch[1].find(x=>x[0]===bv.ch[i])[1]).join(', ')]:
     ['Varianten: '+(one?vname(cv[0]):'links '+vname(cv[0])+', rechts '+vname(cv[1])),
      'Geänderte CSS-Werte (compare/variants.css, hell): '+(vals||'keine gelesen')]),
@@ -290,9 +331,9 @@ setAccent('#7c5ce6');
 function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0?raw:raw.slice(0,qi)).split('/'),q=new URLSearchParams(qi<0?'':raw.slice(qi+1));
   if(h[0]==='els'||PAGES[h[0]]){app=h[0];page=Math.max(0,Math.min(parseInt(h[1])||0,(PAGES[app]||[1]).length-1))}
   cmp=q.has('cmp');if(cmp){const v=q.get('cmp').split(',');cv=[0,1].map(i=>VAR.some(x=>x[0]===v[i])?v[i]:['1','2'][i])}
-  cdev=q.get('dev')==='phone'?'phone':'desk';cs=q.get('case')||'';tk=tokParse(q.get('tk'));tside=q.get('side')==='B'?1:0;['rw','ch'].forEach(k=>{const v=(q.get(k)||'').split(',');bv[k]=[0,1].map(i=>BVAR[k][1].some(x=>x[0]===v[i])?v[i]:'o')});
+  dev=q.get('dev')==='phone'?'phone':q.get('dev')==='desk'?'desk':defDev();ver=['both','old'].includes(q.get('v'))?q.get('v'):'new';cs=q.get('case')||'';tk=tokParse(q.get('tk'));tside=q.get('side')==='B'?1:0;['rw','ch'].forEach(k=>{const v=(q.get(k)||'').split(',');bv[k]=[0,1].map(i=>BVAR[k][1].some(x=>x[0]===v[i])?v[i]:'o')});
   const th=q.get('th');th==='light'||th==='dark'?R.dataset.theme=th:R.removeAttribute('data-theme');
-  document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(th==='light'||th==='dark'?th:'auto')))}
+  syncTheme()}
 // the bare address (no #) opens where this browser was last, the first time on Basis
 if(!location.hash){let l='#base';try{const v=localStorage.getItem('uid-last');if(v&&/^#[\w-]+(\/\d+)?(\?[\w=,.%&-]*)?$/.test(v))l=v}catch(e){}history.replaceState(null,'',l)}
 fromHash();addEventListener('hashchange',()=>{fromHash();render()});

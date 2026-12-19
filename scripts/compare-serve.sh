@@ -8,5 +8,6 @@ python3 -I "$root/designer/src/build.py" >/dev/null
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 for f in "$root"/designer/site/*; do [ "$(basename "$f")" = compare ] || ln -s "$f" "$tmp/$(basename "$f")"; done
 ln -s "$root/designer/src/compare" "$tmp/compare"
+ln -s "$root/designer/site/live" "$tmp/live-image"   # the stage asks for "Alt" here (the server serves the image copy under /live-image/)
 echo "stage: http://127.0.0.1:$port/#finance/0?cmp=1,2   (variants: designer/src/compare/variants.css, read live on every reload)"
 python3 -m http.server "$port" --bind 127.0.0.1 --directory "$tmp"

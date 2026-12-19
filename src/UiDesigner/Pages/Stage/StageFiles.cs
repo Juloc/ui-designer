@@ -32,6 +32,7 @@ public static class StageFiles
         app.MapGet("/", (HttpContext ctx) => Serve(ctx, root, "index.html")).ExcludeFromDescription();
         app.MapGet("/kit/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "kit/" + path)).ExcludeFromDescription();
         app.MapGet("/live/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "live/" + path)).ExcludeFromDescription();
+        app.MapGet("/live-image/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "live-image/" + path)).ExcludeFromDescription();   // the capture the image carries, apart from the newest one in the data volume ("Alt" on the stage)
         app.MapGet("/compare/{**path}", (HttpContext ctx, string path) => Serve(ctx, root, "compare/" + path)).ExcludeFromDescription();   // the comparison view's one css file
     }
 
@@ -60,8 +61,10 @@ public static class StageFiles
         if (!scope.Allows(Permission)) { await HttpErrors.WriteAsync(ctx, Error.Forbidden()); return; }
 
         // the capture of "Basis" is one whole folder: the newest one in the data volume when there is one (its own pages and assets, never mixed with the image's), else the image's own copy
+        var imageOnly = relative.StartsWith("live-image/", StringComparison.Ordinal);
+        if (imageOnly) relative = "live/" + relative["live-image/".Length..];
         var captures = ctx.RequestServices.GetService<UiDesigner.Capture.CaptureStore>();
-        var file = captures is not null && relative.StartsWith(UiDesigner.Capture.CaptureStore.Prefix, StringComparison.Ordinal) && captures.HasCurrent ? captures.Find(relative) : Find(root, relative);
+        var file = !imageOnly && captures is not null && relative.StartsWith(UiDesigner.Capture.CaptureStore.Prefix, StringComparison.Ordinal) && captures.HasCurrent ? captures.Find(relative) : Find(root, relative);
         if (file is null) { await HttpErrors.WriteAsync(ctx, Error.NotFound()); return; }
         var response = ctx.Response;
         response.Headers.ContentSecurityPolicy = Csp;
