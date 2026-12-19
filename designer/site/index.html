@@ -1210,6 +1210,8 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .recapsteps .done::marker{content:"\2713  "}
 .recapmsg{margin:0;min-height:1em}
 .recapmsg.bad{font-weight:600}
+.recapnote{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;padding:6px 12px;border-radius:999px;background:var(--card-solid);border:1px solid var(--line);color:var(--ink2);font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.recapnote[hidden]{display:none}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute">
   <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
@@ -1480,7 +1482,7 @@ function desk(p){
 function syncApp(){document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===app))}
 // the address keeps the whole state: #app/page?cmp=1,2&dev=desk&case=negative&th=dark (cmp only in the comparison; th only when light or dark is chosen). An old link '#app/page' still works.
 function saveHash(){const q=[];if(cmpOn()){q.push('cmp='+cv.join(','),'dev='+cdev);const c=PAGES[app][page].cases;if(c&&cs&&cs!==c[0].key)q.push('case='+cs)}if(tokMode()&&(Object.keys(tk[0]).length||Object.keys(tk[1]).length))q.push('tk='+encodeURIComponent(JSON.stringify(tk)));if(tokMode()&&tside)q.push('side=B');if(tokMode()){['rw','ch'].forEach(k=>{if(bv[k].some(x=>x!=='o'))q.push(k+'='+bv[k].join(','))})}if(R.dataset.theme)q.push('th='+R.dataset.theme);
-  history.replaceState(null,'','#'+app+(page?'/'+page:'')+(q.length?'?'+q.join('&'):''))}
+  const hs='#'+app+(page?'/'+page:'')+(q.length?'?'+q.join('&'):'');history.replaceState(null,'',hs);try{localStorage.setItem('uid-last',hs)}catch(e){}}   // the last place is kept in this browser: the bare address opens there
 function canCmp(A,p){return !!A&&!!A.compare&&!!p&&p.kind==='live'&&(A.compare!=='pages'||p.compare===true)}   // app "compare": true = every live page; "pages" = only pages with "compare": true
 function cmpOn(){const p=(PAGES[app]||[])[page];return cmp&&app!=='els'&&canCmp(APPS[app],p)}
 function render(){
@@ -1575,7 +1577,7 @@ async function caseCheck(c){
 const caseTag={open:'offen',missing:'Datei fehlt',aborted:'abgebrochen'};
 let cmpTok=0, cmpFocus='';
 // "Neu einlesen" (Basis): the server starts a capture of a base branch on GitHub Actions and keeps the result in its data volume; the stage serves the newest one. Live status, the old capture stays until the new one is whole.
-const RECAP_STEPS=[['start','Start bei GitHub'],['wait','Die Basis wird gebaut und aufgenommen (etwa 2 bis 4 Minuten)'],['download','Aufnahme laden'],['install','Aufnahme prüfen und einsetzen']];
+const RECAP_STEPS=[['start','Start bei GitHub'],['wait','Die Basis wird gebaut und aufgenommen (meist 1 bis 2 Minuten)'],['download','Aufnahme laden'],['install','Aufnahme prüfen und einsetzen']];
 const RECAP_ERR={'capture.busy':'Es läuft schon eine Aufnahme.','capture.no_token':'Zuerst das GitHub-Token eintragen.','capture.bad_branch':'Dieser Zweigname ist nicht erlaubt.','capture.bad_token':'Das ist kein GitHub-Token.','capture.token_refused':'GitHub hat das Token abgelehnt (Repository und Rechte Actions lesen und schreiben prüfen).','capture.start_failed':'Die Aufnahme konnte bei GitHub nicht gestartet werden.','capture.run_failed':'Die Aufnahme bei GitHub ist fehlgeschlagen (gibt es den Zweig?). Die alte Aufnahme bleibt.','capture.no_artifact':'GitHub hat keine Aufnahme geliefert. Die alte bleibt.','capture.timeout':'Die Aufnahme hat zu lange gedauert. Die alte bleibt.','capture.unreachable':'GitHub ist nicht erreichbar.','capture.bad_zip':'Die Aufnahme ist unlesbar. Die alte bleibt.','capture.too_big':'Die Aufnahme ist zu groß. Die alte bleibt.','capture.incomplete':'Die Aufnahme ist unvollständig. Die alte bleibt.','forbidden':'Das darf nur ein Administrator.','auth.none':'Bitte neu anmelden.'};
 let recapBranch='dev',recapTimer=0,recapPrev='',recapMsg='';
 async function recapCall(method,path,body){try{const r=await fetch('/api/v1/capture'+path,{method,cache:'no-store',headers:{'X-Base':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,j}}catch(e){return {ok:false,j:{error:'capture.unreachable'}}}}
@@ -1741,7 +1743,15 @@ function fromHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=(qi<0
   cdev=q.get('dev')==='phone'?'phone':'desk';cs=q.get('case')||'';tk=tokParse(q.get('tk'));tside=q.get('side')==='B'?1:0;['rw','ch'].forEach(k=>{const v=(q.get(k)||'').split(',');bv[k]=[0,1].map(i=>BVAR[k][1].some(x=>x[0]===v[i])?v[i]:'o')});
   const th=q.get('th');th==='light'||th==='dark'?R.dataset.theme=th:R.removeAttribute('data-theme');
   document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(th==='light'||th==='dark'?th:'auto')))}
+// the bare address (no #) opens where this browser was last, the first time on Basis
+if(!location.hash){let l='#base';try{const v=localStorage.getItem('uid-last');if(v&&/^#[\w-]+(\/\d+)?(\?[\w=,.%&-]*)?$/.test(v))l=v}catch(e){}history.replaceState(null,'',l)}
 fromHash();addEventListener('hashchange',()=>{fromHash();render()});
 render();
+// the server watches the base branch by itself and takes a new capture; while one is made a small note shows, when it is in the frames are drawn again from it (no button needed)
+const rnote=document.createElement('div');rnote.className='recapnote';rnote.hidden=true;rnote.setAttribute('role','status');rnote.textContent='Neuer Stand wird geladen …';document.body.append(rnote);
+let autoPrev='';
+(async function autoWatch(){let s=null;if(!document.hidden){const r=await recapCall('GET','');s=r.ok?r.j:null;
+  if(s){rnote.hidden=s.state!=='running';if(autoPrev==='running'&&s.state==='done')render();autoPrev=s.state}}
+  setTimeout(autoWatch,s&&s.state==='running'?4000:20000)})();
 </script>
 </body></html>

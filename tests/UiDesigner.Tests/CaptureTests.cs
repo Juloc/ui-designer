@@ -100,10 +100,12 @@ public sealed class CaptureTests : IDisposable
 
     private sealed class FakeSource(Func<int, RunState> poll, Func<MemoryStream?>? zip = null, string? startError = null) : ICaptureSource
     {
-        public string? Branch; public int Polls;
-        public Task<string?> StartAsync(string branch, string job, CancellationToken ct) { Branch = branch; return Task.FromResult(startError); }
+        public string? Branch, Head; public int Polls, Starts;
+        public Task<string?> StartAsync(string branch, string job, CancellationToken ct) { Branch = branch; Starts++; return Task.FromResult(startError); }
         public Task<RunState> PollAsync(string job, CancellationToken ct) => Task.FromResult(poll(++Polls));
         public Task<Stream?> DownloadAsync(long artifact, CancellationToken ct) => Task.FromResult<Stream?>((zip ?? (() => Zip()))());
+        public Task<string?> HeadAsync(string branch, CancellationToken ct) { HeadBranch = branch; return Task.FromResult(Head); }
+        public string? HeadBranch;
     }
 
     private static CaptureJob Job(CaptureStore store, ICaptureSource source, TimeSpan? limit = null) => new(store, source, (_, ct) => Task.CompletedTask, TimeSpan.Zero, limit);
@@ -172,5 +174,48 @@ public sealed class CaptureTests : IDisposable
         var job = Job(Store(), new FakeSource(_ => new(RunPhase.NotFound), startError: "capture.token_refused"));
         job.Start("dev"); await job.Idle();
         Assert.Equal("capture.token_refused", job.Status().Error);
+    }
+
+    [Fact]
+    public async Task The_watch_starts_a_capture_only_when_the_head_moved_and_never_loops_on_a_failing_one()
+    {
+        var store = Store();
+        Assert.Null(store.Install(Zip(commit: "abc1234")));   // branch feat/x
+        var source = new FakeSource(_ => new(RunPhase.Done, 1), () => Zip(commit: "def5678")) { Head = "abc1234" + new string('0', 33) };
+        var job = Job(store, source);
+        Assert.False(await job.CheckAsync(default));          // same commit: nothing to do
+        Assert.Equal("feat/x", source.HeadBranch);            // it watches the branch of the capture
+        Assert.Equal(0, source.Starts);
+
+        source.Head = "def5678" + new string('0', 33);
+        Assert.True(await job.CheckAsync(default));
+        Assert.True(job.Status().Auto);
+        await job.Idle();
+        Assert.Equal("done", job.Status().State);
+        Assert.Equal("def5678", job.Status().Current?.Commit);
+        Assert.False(await job.CheckAsync(default));          // the new capture is the head
+
+        var bad = new FakeSource(_ => new(RunPhase.Failed, Error: "capture.run_failed")) { Head = "9999999" + new string('0', 33) };
+        var failing = Job(store, bad);
+        Assert.True(await failing.CheckAsync(default)); await failing.Idle();
+        Assert.False(await failing.CheckAsync(default));      // the same head is not tried again
+        Assert.Equal(1, bad.Starts);
+        bad.Head = "8888888" + new string('0', 33);
+        Assert.True(await failing.CheckAsync(default));       // a new head is
+        await failing.Idle();
+    }
+
+    [Fact]
+    public async Task The_watch_does_nothing_without_a_token_or_a_readable_head_or_while_a_job_runs()
+    {
+        var noToken = Job(new CaptureStore(Path.Combine(_root, "none")), new FakeSource(_ => new(RunPhase.Done, 1)) { Head = new string('a', 40) });
+        Assert.False(await noToken.CheckAsync(default));
+        var unreadable = Job(Store(), new FakeSource(_ => new(RunPhase.Done, 1)) { Head = null });
+        Assert.False(await unreadable.CheckAsync(default));
+        var gate = new TaskCompletionSource();
+        var busy = new CaptureJob(Store(), new FakeSource(_ => new(RunPhase.Done, 1)) { Head = new string('b', 40) }, (_, ct) => gate.Task, TimeSpan.Zero);
+        busy.Start("dev");
+        Assert.False(await busy.CheckAsync(default));
+        gate.SetResult(); await busy.Idle();
     }
 }

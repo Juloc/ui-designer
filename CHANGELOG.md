@@ -2,7 +2,13 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
-## 0.2.0-dev.7 (on dev)
+## 0.2.0-dev.8 (on dev)
+
+- Stage: the bare address of the stage opens where this browser was last (app, page, view; kept in `localStorage`), the first time on "Basis". The address stays short.
+- The new state comes by itself: the app looks every two minutes at the head of the base branch of the newest capture (`dev` when there is none) with the stored token and starts a capture when the head differs from the capture's commit (one job at a time, a failed head is not tried again until it moves). The stage shows "Neuer Stand wird geladen ..." meanwhile and draws the frames again when it is in. The button stays as the manual way.
+- Capture polling every 3 s instead of 5 s. The workflow itself measured 71 s on GitHub (no change needed).
+
+## 0.2.0-dev.7
 
 - Stage, "Basis": the button "Neu einlesen" with a branch field (default `dev`). The server starts the workflow `capture-base.yml` on GitHub Actions, which builds the base's StartApp of that branch on a throwaway database and uploads the pages; the app downloads them into its data volume (`/data/capture`) and the stage serves them before the copy in the image. Live steps, one job at a time, the old capture stays until the new one is checked whole. No new image, version or deploy for a new look of the base. Needs once a GitHub token (docs/DEPLOY.md, step 6).
 - `scripts/live/capture-compare.sh`: `CAP_SRC`, `CAP_COMMIT`, `CAP_DEST` for a capture from a folder already checked out.
