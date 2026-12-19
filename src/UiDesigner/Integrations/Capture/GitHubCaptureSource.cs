@@ -12,17 +12,26 @@ namespace UiDesigner.Capture;
 /// </summary>
 public sealed class GitHubCaptureSource(CaptureStore store, HttpMessageHandler? handler = null) : ICaptureSource
 {
-    private const string Repo = "Juloc/ui-designer", Workflow = "capture-base.yml", Ref = "dev", Api = "https://api.github.com";
+    private const string Repo = "Juloc/ui-designer", BaseRepo = "Juloc/base", Workflow = "capture-base.yml", Ref = "dev", Api = "https://api.github.com";
     private readonly HttpClient _http = new(handler ?? new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60) };
 
-    private HttpRequestMessage Req(HttpMethod m, string path)
+    private HttpRequestMessage Req(HttpMethod m, string path, string accept = "application/vnd.github+json")
     {
         var r = new HttpRequestMessage(m, Api + path);
         r.Headers.Authorization = new AuthenticationHeaderValue("Bearer", store.ReadToken() ?? "");
-        r.Headers.Accept.ParseAdd("application/vnd.github+json");
+        r.Headers.Accept.ParseAdd(accept);
         r.Headers.UserAgent.ParseAdd("ui-designer-capture");
         r.Headers.Add("X-GitHub-Api-Version", "2022-11-28");
         return r;
+    }
+
+    public async Task<string?> HeadAsync(string branch, CancellationToken ct)
+    {
+        if (!CaptureStore.BranchOk(branch)) return null;
+        using var res = await _http.SendAsync(Req(HttpMethod.Get, $"/repos/{BaseRepo}/commits/{branch}", "application/vnd.github.sha"), ct);
+        if (!res.IsSuccessStatusCode) return null;
+        var sha = (await res.Content.ReadAsStringAsync(ct)).Trim();
+        return sha.Length == 40 && sha.All(Uri.IsHexDigit) ? sha : null;
     }
 
     public async Task<string?> StartAsync(string branch, string job, CancellationToken ct)

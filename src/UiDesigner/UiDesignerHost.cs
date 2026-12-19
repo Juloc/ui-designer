@@ -46,6 +46,7 @@ public static class UiDesignerHost
         builder.Services.AddSingleton(new CaptureStore(captureRoot));
         builder.Services.TryAddSingleton<ICaptureSource>(sp => new GitHubCaptureSource(sp.GetRequiredService<CaptureStore>()));
         builder.Services.AddSingleton<CaptureJob>();
+        builder.Services.AddHostedService<UiDesigner.Workers.CaptureWatcher>();   // looks at the base branch every two minutes and starts a capture when it moved
         var app = builder.Build();
         app.UseBase();
         app.MapBase();
