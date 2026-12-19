@@ -59,7 +59,7 @@ public static class StageFiles
         }
         if (!scope.Allows(Permission)) { await HttpErrors.WriteAsync(ctx, Error.Forbidden()); return; }
 
-        var file = Find(root, relative);
+        var file = ctx.RequestServices.GetService<UiDesigner.Capture.CaptureStore>()?.Find(relative) ?? Find(root, relative);   // the newest capture in the data volume first, then the image's own copy
         if (file is null) { await HttpErrors.WriteAsync(ctx, Error.NotFound()); return; }
         var response = ctx.Response;
         response.Headers.ContentSecurityPolicy = Csp;

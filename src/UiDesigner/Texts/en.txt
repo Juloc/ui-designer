@@ -1,2 +1,15 @@
 # The texts of the designer. The base brings the rest (the door, the account, the people, the settings).
 nav.stage = Stage
+err.capture.busy = A capture is already running.
+err.capture.no_token = Enter the GitHub token first.
+err.capture.bad_branch = That branch name is not allowed.
+err.capture.bad_token = That is not a GitHub token.
+err.capture.token_refused = GitHub refused the token (check the repository and the rights Actions read and write).
+err.capture.start_failed = The capture could not be started on GitHub.
+err.capture.run_failed = The capture on GitHub failed (does the branch exist? The old capture stays).
+err.capture.no_artifact = GitHub delivered no capture.
+err.capture.timeout = The capture took too long; the old one stays.
+err.capture.unreachable = GitHub cannot be reached.
+err.capture.bad_zip = The capture cannot be read; the old one stays.
+err.capture.too_big = The capture is too big; the old one stays.
+err.capture.incomplete = The capture is incomplete; the old one stays.

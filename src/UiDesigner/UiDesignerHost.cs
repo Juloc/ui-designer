@@ -3,6 +3,8 @@ using Base.Core;
 using Base.Service;
 using Base.Ui;
 using Base.Web;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using UiDesigner.Capture;
 using UiDesigner.Stage;
 
 namespace UiDesigner;
@@ -39,6 +41,11 @@ public static class UiDesignerHost
         var builder = WebApplication.CreateSlimBuilder(args);
         configure?.Invoke(builder);
         builder.AddBase(Options);
+        // the live capture of the base's StartApp ("Neu einlesen"): kept in the data volume, made on GitHub Actions (docs/HOW.md)
+        var captureRoot = Path.Combine(builder.Configuration["BASE_DATA"] ?? "data", "capture");
+        builder.Services.AddSingleton(new CaptureStore(captureRoot));
+        builder.Services.TryAddSingleton<ICaptureSource>(sp => new GitHubCaptureSource(sp.GetRequiredService<CaptureStore>()));
+        builder.Services.AddSingleton<CaptureJob>();
         var app = builder.Build();
         app.UseBase();
         app.MapBase();

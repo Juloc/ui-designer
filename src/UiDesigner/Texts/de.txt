@@ -1,2 +1,15 @@
 # Die Texte des Designers. Das Übrige (Tür, Konto, Personen, Einstellungen) bringt die Basis mit.
 nav.stage = Bühne
+err.capture.busy = Es läuft schon eine Aufnahme.
+err.capture.no_token = Zuerst das GitHub-Token eintragen.
+err.capture.bad_branch = Dieser Zweigname ist nicht erlaubt.
+err.capture.bad_token = Das ist kein GitHub-Token.
+err.capture.token_refused = GitHub hat das Token abgelehnt (Repository, Rechte Actions lesen und schreiben prüfen).
+err.capture.start_failed = Die Aufnahme konnte bei GitHub nicht gestartet werden.
+err.capture.run_failed = Die Aufnahme bei GitHub ist fehlgeschlagen (Zweig vorhanden? Die alte Aufnahme bleibt).
+err.capture.no_artifact = GitHub hat keine Aufnahme geliefert.
+err.capture.timeout = Die Aufnahme hat zu lange gedauert; die alte bleibt.
+err.capture.unreachable = GitHub ist nicht erreichbar.
+err.capture.bad_zip = Die Aufnahme ist unlesbar; die alte bleibt.
+err.capture.too_big = Die Aufnahme ist zu groß; die alte bleibt.
+err.capture.incomplete = Die Aufnahme ist unvollständig; die alte bleibt.
