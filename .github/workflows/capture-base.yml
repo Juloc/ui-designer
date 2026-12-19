@@ -1,0 +1,62 @@
+# "Neu einlesen" in the running app: captures the pages of the base's StartApp from a base branch with throwaway data and uploads them as the artifact "capture",
+# which the app downloads into its data volume (docs/HOW.md). Started by the app through the API (workflow_dispatch) with the token the owner put in; no image, no deploy.
+# Runs on GitHub's runner: nothing is built on the server. The base is a public repository, so no token is needed to read it.
+name: capture-base
+
+run-name: capture ${{ inputs.job }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch of Juloc/base to capture
+        default: dev
+        required: true
+      job:
+        description: A random word the app uses to find this run
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: The inputs are plain words
+        env:
+          BRANCH: ${{ inputs.branch }}
+          JOB: ${{ inputs.job }}
+        run: |
+          [[ "$BRANCH" =~ ^[A-Za-z0-9._/-]{1,100}$ && "$BRANCH" != -* && "$BRANCH" != *..* ]] || { echo "bad branch name"; exit 1; }
+          [[ "$JOB" =~ ^[a-f0-9]{6,32}$ ]] || { echo "bad job word"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Juloc/base
+          ref: ${{ inputs.branch }}
+          path: base-src
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: base-src/global.json
+      - name: Capture the StartApp
+        env:
+          CAP_SRC: ${{ github.workspace }}/base-src
+          CAP_DEST: ${{ github.workspace }}/capture-out
+          CAP_BRANCH: ${{ inputs.branch }}
+          CAP_SEED: samples/StartApp/walkthrough-seed.sql
+          CAP_PG_IMAGE: postgres:18-alpine
+        run: |
+          export CAP_COMMIT="$(git -C base-src rev-parse --short HEAD)"
+          # git prints no source folder of its own into the capture; the checkout's .git is left out by capture-compare.sh's copy of the tree
+          rm -rf base-src/.git
+          scripts/live/capture-compare.sh base-start base capture.sh samples/StartApp \
+            "overview=/overview items=/ timeline=/timeline item=/items/00000000-0000-7000-8000-000000000001 new=/items/new settings=/settings account=/account appearance=/settings/appearance"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: capture
+          path: capture-out
+          if-no-files-found: error
+          retention-days: 3
