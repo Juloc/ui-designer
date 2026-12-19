@@ -2,13 +2,13 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
-## Unreleased (branch feat/recapture-live)
+## 0.2.0-dev.7 (on dev)
 
 - Stage, "Basis": the button "Neu einlesen" with a branch field (default `dev`). The server starts the workflow `capture-base.yml` on GitHub Actions, which builds the base's StartApp of that branch on a throwaway database and uploads the pages; the app downloads them into its data volume (`/data/capture`) and the stage serves them before the copy in the image. Live steps, one job at a time, the old capture stays until the new one is checked whole. No new image, version or deploy for a new look of the base. Needs once a GitHub token (docs/DEPLOY.md, step 6).
 - `scripts/live/capture-compare.sh`: `CAP_SRC`, `CAP_COMMIT`, `CAP_DEST` for a capture from a folder already checked out.
 - docs/DEPLOY.md: step 5, sign-in through JulOS (the live design address asked for its own name and password because the app was never connected to the centre).
 
-## 0.2.0-dev.6 (on dev)
+## 0.2.0-dev.6
 
 - Same as dev.5 with the stage site rebuilt (the dev.5 build failed on a stale designer/site).
 
