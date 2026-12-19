@@ -1,0 +1,64 @@
+/* Basis: owner-pickable variants of TABLE ROWS (html[data-rows]) and CHARTS (html[data-charts]), for the base's StartApp capture (live/base-start).
+   They only restyle (colour, shadow, radius, spacing); nothing moves. They use the base's own tokens (--raised, --set-in-fill, --shadow-field, --surface, --accent ...), so the chosen one
+   goes into the base once: rows into src/Base.Ui/Components/Table/Table.css and the list rules, charts into Components/Chart/Chart.css (series colours as tokens). 14 Dec: vivid colours, more contrast, less grey. */
+
+/* ---------- TABLE ROWS ---------- */
+/* what the rows are: the Liste table (.t-explorer .table.rich tr.t-row), the cards' lists (.list > li > .row, Neueste Einträge, Dateien) */
+
+/* 1 Ruhige Liste: like the item page's key/value rows: no zebra, no lines, airy, a soft hover */
+html[data-rows="1"] .t-explorer .table.rich tr.t-row > td { background: transparent !important; border-block: 0 !important; padding-block: 12px; }
+html[data-rows="1"] .t-explorer .table.rich tr.t-row:hover > td { background: var(--accent-soft) !important; }
+html[data-rows="1"] .t-explorer .table.rich tr.t-row:is(.opened, .selected) > td { background: var(--accent-soft) !important; }
+html[data-rows="1"] .list > li > .row, html[data-rows="1"] .list > li:nth-child(even) > .row:not(.danger, .late) { background: transparent; box-shadow: none; padding-block: 12px; }
+html[data-rows="1"] .list > li > a.row:hover, html[data-rows="1"] .list > li:nth-child(even) > a.row:not(.danger, .late):hover { background: var(--accent-soft); }
+
+/* 2 Karten-Zeilen: every row a small white raised card with a gap */
+html[data-rows="2"] .t-explorer .table.rich { border-collapse: separate; border-spacing: 0 8px; }
+html[data-rows="2"] .t-explorer .table.rich tr.t-row > td { background: var(--surface) !important; box-shadow: var(--raised); border-block: 0 !important; }
+html[data-rows="2"] .t-explorer .table.rich tr.t-row > td:first-child { border-radius: 14px 0 0 14px; }
+html[data-rows="2"] .t-explorer .table.rich tr.t-row > td:last-child { border-radius: 0 14px 14px 0; }
+html[data-rows="2"] .t-explorer .table.rich tr.t-row:hover > td { background: var(--surface-1) !important; }
+html[data-rows="2"] .t-explorer .table.rich tr.t-row:is(.opened, .selected) > td { background: var(--accent-soft) !important; }
+html[data-rows="2"] .list > li > .row, html[data-rows="2"] .list > li:nth-child(even) > .row:not(.danger, .late) { background: var(--surface); box-shadow: var(--raised); border-radius: 14px; margin-block: 4px; }
+html[data-rows="2"] .list > li > a.row:hover, html[data-rows="2"] .list > li:nth-child(even) > a.row:not(.danger, .late):hover { background: var(--surface-1); }
+
+/* 3 Eingelassen: the rows lie on a set-in surface and are told apart by thin separators */
+html[data-rows="3"] .t-explorer .table.rich tr.t-row > td { background: var(--set-in-fill) !important; border-block: 0 !important; box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--text) 8%, transparent); }
+html[data-rows="3"] .t-explorer .table.rich tr.t-row:last-child > td { box-shadow: none; }
+html[data-rows="3"] .t-explorer .table.rich tr.t-row:hover > td { background: var(--surface-2) !important; }
+html[data-rows="3"] .t-explorer .table.rich tr.t-row:is(.opened, .selected) > td { background: var(--accent-soft) !important; }
+html[data-rows="3"] .list { background: var(--set-in-fill); box-shadow: var(--shadow-field); border-radius: 16px; padding: 4px; }
+html[data-rows="3"] .list > li > .row, html[data-rows="3"] .list > li:nth-child(even) > .row:not(.danger, .late) { background: transparent; box-shadow: none; border-radius: 12px; }
+html[data-rows="3"] .list > li + li { box-shadow: 0 -1px 0 color-mix(in oklab, var(--text) 8%, transparent); }
+html[data-rows="3"] .list > li > a.row:hover, html[data-rows="3"] .list > li:nth-child(even) > a.row:not(.danger, .late):hover { background: var(--surface-2); }
+
+/* ---------- CHARTS ---------- */
+/* The Übersicht chart is an area chart (b-chart, svg layers .ch-layer; the legend swatches share the series classes). Bars (.ch-bar, a bar chart of the base) are styled too, for a later capture. */
+html[data-charts] .ch-sok { --ch-c: oklch(0.7 0.22 150); }
+html[data-charts] .ch-s0 { --ch-c: oklch(from var(--accent-base) 0.62 0.24 h); }
+html[data-charts] .ch-s1 { --ch-c: oklch(0.74 0.2 55); }
+html[data-charts] .ch-s2 { --ch-c: oklch(0.66 0.25 350); }
+html[data-charts] .ch-s3 { --ch-c: oklch(0.7 0.16 200); }
+
+/* 1 Kräftig 3D: vivid colours, lifted layers (a shadow below, like the raised material), a set-in track behind */
+html[data-charts="1"] .ch-svg { background: var(--set-in-fill); box-shadow: var(--shadow-field); border-radius: 14px; }
+html[data-charts="1"] .ch-layer { fill-opacity: 0.9; stroke-width: 2; filter: drop-shadow(0 3px 2px color-mix(in oklab, var(--ch-c) 55%, transparent)); }
+html[data-charts="1"] .ch-bar { fill-opacity: 1; filter: drop-shadow(0 3px 2px color-mix(in oklab, var(--ch-c) 55%, transparent)); }
+html[data-charts="1"] .ch-guide { stroke: color-mix(in oklab, var(--text) 12%, transparent); }
+html[data-charts="1"] .ch-swatch { width: 12px; height: 12px; border-radius: 4px; box-shadow: var(--raised); }
+
+/* 2 Kräftig flach: vivid, flat, no shadow and no track; a soft dotted grid */
+html[data-charts="2"] .ch-layer { fill-opacity: 0.82; stroke-width: 2.5; filter: none; }
+html[data-charts="2"] .ch-bar { fill-opacity: 1; }
+html[data-charts="2"] .ch-guide { stroke: color-mix(in oklab, var(--text) 16%, transparent); stroke-dasharray: 1 5; stroke-linecap: round; }
+html[data-charts="2"] .ch-swatch { border-radius: 50%; }
+
+/* 3 Ton in Ton: shades of the accent colour only (dark to light), calm and quiet */
+html[data-charts="3"] .ch-sok, html[data-charts="3"] .ch-s0 { --ch-c: var(--accent); }
+html[data-charts="3"] .ch-sok { --ch-c: oklch(from var(--accent-base) 0.8 0.11 h); }
+html[data-charts="3"] .ch-s0 { --ch-c: oklch(from var(--accent-base) 0.5 0.2 h); }
+html[data-charts="3"] .ch-s1 { --ch-c: oklch(from var(--accent-base) 0.66 0.16 h); }
+html[data-charts="3"] .ch-s2 { --ch-c: oklch(from var(--accent-base) 0.74 0.12 h); }
+html[data-charts="3"] .ch-layer { fill-opacity: 0.6; stroke-width: 2; filter: none; }
+html[data-charts="3"] .ch-bar { fill-opacity: 0.9; }
+html[data-charts="3"] .ch-guide { stroke: color-mix(in oklab, var(--accent-base) 22%, transparent); }

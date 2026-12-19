@@ -297,8 +297,9 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .cmpcols{display:flex;gap:16px;align-items:flex-start;justify-content:center}
 .cmpcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
 .cmpcol .sw2{align-self:center}
+.cmpcol .bvsw{max-width:100%}
 .cmpw{font-size:12px;color:var(--ink2);margin-top:-4px}
-.cmpsw button[aria-pressed="true"]::before{content:"\25CF\00a0"}   /* the active choice reads without colour: a dot and aria-pressed */
+.cmpsw button[aria-pressed="true"]::before,.bvsw button[aria-pressed="true"]::before{content:"\25CF\00a0"}   /* the active choice reads without colour: a dot and aria-pressed */
 .cmpdesk{width:100%;height:max(600px,calc(100vh - 220px));border-radius:24px;overflow:hidden;box-shadow:var(--sh);position:relative}
 .cmpdesk .liveframe{width:900px;transform-origin:0 0}
 .cmpcol .phone{flex:none;width:min(375px,100%)}
