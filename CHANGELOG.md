@@ -2,6 +2,10 @@
 
 Versions follow SemVer. The version stands in `Directory.Build.props`.
 
+## 0.2.0-dev.10 (pre-release)
+
+- The newest shared base (2.0.1-dev.135): one look with the other apps, back leads where you came from, and a refused permission says why.
+
 ## 0.2.0-dev.9 (on dev)
 
 - Stage made simple (owner, 19 Dec): row 1 holds only the apps and the tab "Alle Elemente" (the catalogue of the kit examples). Row 2: the page chips of the app, **Neu | Beide | Alt**, **Handy | Computer**, **Hell | Dunkel** and a menu "Mehr". One status line says what is shown ("Neu: feat/look-pages · Stand ea00107 · vor 3 Min"). The choice stays in the address and in this browser.
