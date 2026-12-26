@@ -61,6 +61,8 @@ jobs:
           git diff --exit-code --stat -- designer/site || { echo "designer/site is not what designer/src makes"; exit 1; }
 
       - name: Build and test the code
+        # A dev version (v1.2.3-dev.4) is not tested a second time here: the build run of the same commit on dev tests it at the same time. A release is.
+        if: ${{ !contains(github.ref_name, '-dev.') }}
         run: |
           dotnet build UiDesigner.slnx
           dotnet test --project tests/UiDesigner.Tests/UiDesigner.Tests.csproj --no-build
