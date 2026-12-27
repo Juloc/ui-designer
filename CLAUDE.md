@@ -1,13 +1,35 @@
-# UI Designer: working rules
+# UI Designer: start here
 
-Built on the shared base of the app family. base version: **2.0.1-dev.135** (the copy in `base/`).
+Shows every part and screen of every app of the family, phone and computer, light and dark, in any colour, so the owner sees a screen before it is built.
 
-**Before any work in this repository read `docs/WORKING-RULES.md` (the full rules and the map) and `docs/STATE.md`. Look rules up by number in `base/RULES-INDEX.md` when it exists, else `grep -n 'RULE-ID' base/RULES.md`; never read RULES.md, GUIDE.md or DECISIONS.md whole.**
+Built on the shared framework. base version: **2.0.1-dev.135** (the copy in `base/`, never edited here).
 
-- **`docs/UI-RULES.md` is the family's UI rulebook** (the owner's decision, 2026-12-08): every screen of every app follows it, and every remark of the owner on the look is written into it (rule and log) the same day.
-- Nothing private in the repository (SEC-06); never type a real password, test accounts are throwaway values on localhost.
-- `base/` is a copy and is never edited here (CODE-07); changes go through the base repository and `scripts/sync-base.sh`.
-- No new packages, no build step in the browser, no variables in the Compose file (CODE-02, CODE-06, OPS-02).
-- Verify by running (TEST-02) and say what was not checked.
-- Before every push run `base/tools/check.sh` (TEST-03); push when its last line is `check: green`.
-- Work goes to `dev` without asking; a release (`dev` into `main`, tag, GitHub Release) needs the owner's yes.
+**Read first:** [base/START.md](base/START.md) (how an app is built; until this copy has it, [base/RULES-INDEX.md](base/RULES-INDEX.md)), then [docs/STATE.md](docs/STATE.md) (what runs, what is open).
+
+## Special here
+
+- `designer/site` is generated: change `designer/src`, run `python3 -I designer/src/build.py` and commit both.
+- The app keeps no data (no tables); the stage is served behind the sign-in with its own content policy (`StageFiles.cs`).
+- Every screen shows made-up data only, also the captures of real apps (`scripts/live`, `designer/src/live`).
+- `docs/UI-RULES.md` collects the owner's remarks on the look of all apps: write a new one there, rule and log, the same day.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `designer/src` | stage, kit, app screens, `build.py` |
+| `designer/src/apps` | one file per app with its screens (`docs/HOW.md`) |
+| `designer/src/live` | captured real pages |
+| `designer/src/compare` | variants for comparing looks |
+| `designer/site` | what `build.py` makes |
+| `scripts/live` | captures the apps' pages |
+| `src/UiDesigner/Pages/Stage` | serves the stage |
+| `deploy/stack` | the Compose stack |
+
+## Look up when needed
+
+- [docs/UI-RULES.md](docs/UI-RULES.md): look and behaviour rules of the family
+- [docs/HOW.md](docs/HOW.md): how to add an app's screens
+- [docs/DECISIONS.md](docs/DECISIONS.md): why things are as they are
+- [docs/DEPLOY.md](docs/DEPLOY.md): deploying
+- [docs/proposals/2026-12-16-design-values.md](docs/proposals/2026-12-16-design-values.md): design values, waiting for the owner
