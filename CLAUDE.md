@@ -2,7 +2,7 @@
 
 Shows every part and screen of every app of the family, phone and computer, light and dark, in any colour, so the owner sees a screen before it is built.
 
-Built on the shared framework. base version: **2.0.1-dev.135** (the copy in `base/`, never edited here).
+Built on the shared framework. base version: **2.0.1-dev.142** (the copy in `base/`, never edited here).
 
 **Read first:** [base/START.md](base/START.md) (how an app is built; until this copy has it, [base/RULES-INDEX.md](base/RULES-INDEX.md)), then [docs/STATE.md](docs/STATE.md) (what runs, what is open).
 
