@@ -6,7 +6,7 @@ ARG BASE_DIR=base
 
 # The designer's pages (the stage, the kit, the live pages) are made from designer/src by build.py. Python lives in this stage only: the finished files
 # are copied into the build stage below and Python itself never reaches the image. (designer/site in the repository is not used here; .dockerignore leaves it out.)
-FROM python:3.15.2-alpine AS site
+FROM python:3.15.3-alpine AS site
 WORKDIR /designer
 COPY designer/src src
 RUN python3 -I src/build.py
